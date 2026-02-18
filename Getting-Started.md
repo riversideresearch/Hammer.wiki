@@ -1,6 +1,6 @@
 # Getting Started
 
-This page walks you through installing the Hammer parsing combinator library and verifying your setup. Once Hammer is installed, you can dive into any of the [protocol examples](./Examples.md).
+Install the Hammer parsing combinator library and verify your setup. Once done, you can dive into any of the [protocol examples](Examples).
 
 ---
 
@@ -17,11 +17,9 @@ This page walks you through installing the Hammer parsing combinator library and
 
 ## Installing Hammer
 
-Hammer must be built from source. It is not available in most system package managers.
+Hammer must be built from source. It is not in most system package managers.
 
 ### 1. Install SCons
-
-SCons is the build system Hammer uses:
 
 ```bash
 pip install scons
@@ -41,7 +39,7 @@ sudo ldconfig    # refresh the dynamic linker cache (Linux only)
 
 ### 3. Verify the installation
 
-Hammer installs a pkg-config file. Verify it's found:
+Hammer installs a pkg-config file. Check that it's found:
 
 ```bash
 pkg-config --cflags --libs libhammer
@@ -53,7 +51,7 @@ You should see output like:
 -I/usr/local/include -L/usr/local/lib -lhammer
 ```
 
-If this command fails, double-check that `scons install` completed without errors and that `/usr/local/lib/pkgconfig` is in your `PKG_CONFIG_PATH`.
+If this fails, make sure `scons install` completed without errors and that `/usr/local/lib/pkgconfig` is in your `PKG_CONFIG_PATH`.
 
 ---
 
@@ -89,7 +87,5 @@ my_parser: my_parser.c
 
 ## Next Steps
 
-You're ready to learn how Hammer works:
-
-1. **[Hammer Fundamentals](./Hammer-Fundamentals.md)** — Understand the core concepts.
-2. **[Protocol Examples](./Examples.md)** — Pick a protocol and build a parser.
+1. **[Hammer Fundamentals](Hammer-Fundamentals)** - Understand the core concepts.
+2. **[Protocol Examples](Examples)** - Pick a protocol and build a parser.

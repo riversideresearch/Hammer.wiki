@@ -1,23 +1,23 @@
 # NTP: Assembling the Complete Parser
 
-We've built parsers for every component of an NTP packet: the [header](./NTP-Parsing-the-Header.md), the [data fields](./NTP-Parsing-Data-Fields.md), the [extension fields, and the MAC](./NTP-Extension-Fields-and-MAC.md). Now it's time to wire them together into a complete parser and connect it to `main()`.
+We've built parsers for every component of an NTP packet: the [header](NTP-Parsing-the-Header), the [data fields](NTP-Parsing-Data-Fields), the [extension fields, and the MAC](NTP-Extension-Fields-and-MAC). Now we wire them together into a complete parser and connect it to `main()`.
 
-> **Source file:** [`ntp.c`](../ntp.c), lines 49–57 and [`main.c`](../main.c)
+> **Source file:** [`ntp.c`](../ntp.c), lines 49-57 and [`main.c`](../main.c)
 >
-> **Hammer concepts:** [`h_choice`](./Hammer-Quick-Reference.md#choice-and-filtering) · [`h_left`](./Hammer-Quick-Reference.md#choice-and-filtering) · [`h_end_p`](./Hammer-Quick-Reference.md#choice-and-filtering)
+> **Hammer concepts:** [`h_choice`](Hammer-Quick-Reference#choice-and-filtering) · [`h_left`](Hammer-Quick-Reference#choice-and-filtering) · [`h_end_p`](Hammer-Quick-Reference#choice-and-filtering)
 
 ---
 
 ## NTP Packet Types
 
-An NTP packet always starts with the essential fields. After that, it may or may not have extension fields and/or a MAC. This gives us two possible packet shapes:
+An NTP packet always starts with the essential fields. After that, it may or may not have extension fields and/or a MAC. Two possible shapes:
 
 | Type | Structure |
 |------|-----------|
 | Type 1 | `essential_fields` + `ext_fields` (zero or more) |
 | Type 2 | `essential_fields` + `ext_fields` (zero or more) + `mac` |
 
-> **Note:** Because `ext_fields` uses `h_many` (which matches *zero* or more), Type 1 covers packets with no extensions as well as packets with extensions but no MAC. Type 2 covers every case that includes a MAC.
+> Because `ext_fields` uses `h_many` (which matches *zero* or more), Type 1 covers packets with no extensions as well as packets with extensions but no MAC. Type 2 covers every case that includes a MAC.
 
 ---
 
@@ -27,9 +27,9 @@ Each type is a sequence that ends with `h_end_p()`:
 
 ### `h_end_p()`
 
-A parser that **succeeds only if there is no more input** to consume. It doesn't read any bytes — it's a *zero-width assertion*. By placing it at the end of a sequence, we ensure the parser accounts for **every byte** in the input.
+A parser that **succeeds only if there is no more input** to consume. It doesn't read any bytes; it's a *zero-width assertion*. By placing it at the end of a sequence, we ensure the parser accounts for **every byte** in the input.
 
-Without `h_end_p()`, a parser could match a prefix of the input and silently ignore trailing garbage. That's almost never what you want for protocol validation.
+Without `h_end_p()`, a parser could match a prefix of the input and silently ignore trailing garbage.
 
 ```c
 // Type 1: essential fields + optional extension fields + end of input
@@ -43,41 +43,37 @@ H_RULE(type2, h_sequence(essential_fields, ext_fields, mac, h_end_p(), NULL));
 
 ## Choosing Between Types with `h_choice`
 
-We need the parser to try Type 1 and Type 2 and succeed on whichever matches. That's `h_choice`:
+We need the parser to try Type 1 and Type 2 and succeed on whichever matches.
 
 ### `h_choice(p1, p2, ..., NULL)`
 
 Tries each parser **in order** from left to right. Returns the result of the **first** parser that succeeds. If none succeed, the entire choice fails.
 
-**Order matters.** `h_choice` uses backtracking — if `p1` partially matches but ultimately fails, the input position resets and `p2` gets a fresh start. However, if `p1` succeeds (consuming all input), `p2` is never tried.
+**Order matters.** `h_choice` uses backtracking. If `p1` partially matches but ultimately fails, the input position resets and `p2` gets a fresh start.
 
-> **Why is `type1` listed before `type2`?** Consider a packet with extensions but no MAC. `type1` matches because `ext_fields` consumes the extensions and `h_end_p()` confirms there's nothing left. `type2` would also try, but it would fail because after extensions it expects a MAC that isn't there. Since `type1` succeeds first, `type2` is never attempted.
->
-> For a packet *with* a MAC, `type1` fails because after `ext_fields` consumes the extensions, `h_end_p()` sees the remaining MAC bytes and rejects. Backtracking kicks in, `type2` tries, and it succeeds because it parses the MAC before asserting end-of-input.
+> **Why is `type1` listed before `type2`?** For a packet with extensions but no MAC, `type1` matches because `ext_fields` consumes the extensions and `h_end_p()` confirms there's nothing left. For a packet *with* a MAC, `type1` fails because `h_end_p()` sees the remaining MAC bytes and rejects. Backtracking kicks in, `type2` tries, and it succeeds because it parses the MAC before asserting end-of-input.
 
 ---
 
-## `h_left` — Keep Left, Discard Right
+## `h_left` - Keep Left, Discard Right
 
 ### `h_left(left, right)`
 
 Parses `left`, then `right`, but **only returns `left`'s result**. `right`'s result is discarded.
 
-This is useful when you want to assert something (like end-of-input) without including it in the result tree:
+Useful when you want to assert something (like end-of-input) without including it in the result tree:
 
 ```c
 HParser *ntp = h_left(h_choice(type1, type2, NULL), h_end_p());
 ```
 
-Wait — there's already an `h_end_p()` inside each type. Why another one outside?
-
-This is a **defensive pattern**. The outer `h_end_p()` ensures that whatever `h_choice` returns has fully consumed the input. It's technically redundant here (since both types already end with `h_end_p()`), but it acts as a safety net — if someone later adds a new type and forgets the inner `h_end_p()`, the outer one catches it.
+There's already an `h_end_p()` inside each type. The outer one is a **defensive pattern**: if someone later adds a new type and forgets the inner `h_end_p()`, the outer one catches it.
 
 ---
 
 ## The Complete `ntpParser()` Function
 
-Here is the entire parser definition from [`ntp.c`](../ntp.c), all in one view:
+The entire parser definition from [`ntp.c`](../ntp.c):
 
 ```c
 HParsedToken *opt_ext_len(const HParseResult *p, void *user_data) {
@@ -140,11 +136,7 @@ HParser *ntpParser() {
 
 ## Wiring Into `main()`
 
-The [`main.c`](../main.c) file is intentionally simple. Its only job is to:
-
-1. Read raw bytes from stdin or a file
-2. Run the parser
-3. Print the result
+[`main.c`](../main.c) is intentionally simple. It reads raw bytes, runs the parser, and prints the result:
 
 ```c
 #include "hex.c"
@@ -178,17 +170,17 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-### Key points:
+Key points:
 
-- **`ntpParser()`** returns an `HParser *` — the top-level parser we just built.
-- **`h_parse()`** takes the parser, a byte array, and its length. It returns `NULL` on failure. (See [Hammer Fundamentals](./Hammer-Fundamentals.md#running-a-parser-with-h_parse) for details.)
-- The input is **raw bytes**, not hex strings. See [Running and Testing](./NTP-Running-and-Testing.md) for how to provide input in different formats.
+- **`ntpParser()`** returns an `HParser *`, the top-level parser we just built.
+- **`h_parse()`** takes the parser, a byte array, and its length. Returns `NULL` on failure. (See [Hammer Fundamentals](Hammer-Fundamentals#running-a-parser-with-h_parse).)
+- The input is **raw bytes**, not hex strings. See [Running and Testing](NTP-Running-and-Testing) for how to provide input in different formats.
 
 ---
 
-## The Mental Model
+## The Full Parser Structure
 
-Here's the full picture of how the parser is structured, from top to bottom:
+Top-to-bottom view of how the parser is organized:
 
 ```
 h_left
@@ -229,7 +221,7 @@ h_left
 
 ---
 
-## Key Takeaways
+## Summary
 
 | Combinator | Purpose in This Parser |
 |------------|----------------------|
@@ -245,6 +237,6 @@ h_left
 
 ---
 
-**Next:** [Hex Input Preprocessing](./NTP-Hex-Input-Preprocessing.md) — A bonus parser that converts hex strings to bytes.
+**Next:** [Hex Input Preprocessing](NTP-Hex-Input-Preprocessing) - A bonus parser that converts hex strings to bytes.
 
-**Previous:** [Extension Fields and MAC](./NTP-Extension-Fields-and-MAC.md)
+**Previous:** [Extension Fields and MAC](NTP-Extension-Fields-and-MAC)

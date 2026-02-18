@@ -1,10 +1,10 @@
 # NTP: Hex Input Preprocessing
 
-This page covers a bonus parser in [`hex.c`](../hex.c) that demonstrates additional Hammer techniques: parsing character-level input with `h_ch_range`, exact repetition with `h_repeat_n`, and semantic actions with `H_ARULE`. While the current `main.c` reads raw binary input directly, this hex parser is a useful example of Hammer's versatility beyond binary protocols.
+This page covers a bonus parser in [`hex.c`](../hex.c) that demonstrates additional Hammer techniques: parsing character-level input with `h_ch_range`, exact repetition with `h_repeat_n`, and semantic actions with `H_ARULE`. While the current `main.c` reads raw binary input directly, this hex parser shows Hammer's versatility beyond binary protocols.
 
 > **Source file:** [`hex.c`](../hex.c)
 >
-> **Hammer concepts:** [`h_ch_range`](./Hammer-Quick-Reference.md#character-matching) · [`h_repeat_n`](./Hammer-Quick-Reference.md#sequencing-and-repetition) · [`H_ARULE`](./Hammer-Quick-Reference.md#macros-from-glueh) · [parse tree manipulation](./Hammer-Quick-Reference.md#parse-tree-manipulation-for-action-functions)
+> **Hammer concepts:** [`h_ch_range`](Hammer-Quick-Reference#character-matching) · [`h_repeat_n`](Hammer-Quick-Reference#sequencing-and-repetition) · [`H_ARULE`](Hammer-Quick-Reference#macros-from-glueh) · [parse tree manipulation](Hammer-Quick-Reference#parse-tree-manipulation-for-action-functions)
 
 ---
 
@@ -25,7 +25,7 @@ Output:  0xE3  0x00  0x03  0xFA  ...   (byte values)
 
 ---
 
-## New Combinators Introduced
+## New Combinators
 
 | Combinator | Purpose |
 |------------|---------|
@@ -47,7 +47,7 @@ A single hex digit is either `0-9` or `a-f`. We combine both ranges with `h_choi
 h_choice(h_ch_range('0', '9'), h_ch_range('a', 'f'), NULL)
 ```
 
-This parser matches exactly one hex character.
+This matches exactly one hex character.
 
 ---
 
@@ -57,7 +57,7 @@ This parser matches exactly one hex character.
 
 Matches `parser` exactly `count` times. The result is a sequence of `count` parsed values.
 
-Each byte is encoded as exactly **two** hex characters (one pair = one byte). We use `h_repeat_n` with a count of 2:
+Each byte is encoded as two hex characters. We use `h_repeat_n` with a count of 2:
 
 ```c
 H_RULE(hex_octet, h_repeat_n(h_choice(h_ch_range('0', '9'), h_ch_range('a', 'f'), NULL), 2));
@@ -69,43 +69,43 @@ H_RULE(hex_octet, h_repeat_n(h_choice(h_ch_range('0', '9'), h_ch_range('a', 'f')
 
 ## Step 3: Many Octets Then End
 
-A complete hex string is zero or more hex octets followed by the end of input:
+A complete hex string is zero or more hex octets followed by end of input:
 
 ```c
 H_RULE(hex_string, h_left(h_many(hex_octet), h_end_p()));
 ```
 
 This uses:
-- `h_many(hex_octet)` — match octets as many times as possible (see [Extension Fields](./NTP-Extension-Fields-and-MAC.md#repeating-extension-fields-with-h_many))
-- `h_left(..., h_end_p())` — ensure we've consumed everything, but only keep the left result (see [Assembling the Parser](./NTP-Assembling-the-Parser.md#h_left--keep-left-discard-right))
+- `h_many(hex_octet)` to match octets as many times as possible (see [Extension Fields](NTP-Extension-Fields-and-MAC#repeating-extension-fields-with-h_many))
+- `h_left(..., h_end_p())` to ensure we've consumed everything, keeping only the left result (see [Assembling the Parser](NTP-Assembling-the-Parser#h_left--keep-left-discard-right))
 
 ---
 
 ## Step 4: Semantic Actions with `H_ARULE`
 
-At this point, `hex_string` produces a sequence of sequences of ASCII character values. For example, input `"e3ff"` would produce:
+At this point, `hex_string` produces a sequence of sequences of ASCII character values. For input `"e3ff"`:
 
 ```
 [ ['e', '3'], ['f', 'f'] ]
 ```
 
-But we want actual byte values: `[0xE3, 0xFF]`. We need a **semantic action** — a C function that transforms the parse tree.
+But we want actual byte values: `[0xE3, 0xFF]`. We need a **semantic action**, a C function that transforms the parse tree.
 
 ### `H_ARULE(name, definition)`
 
-`H_ARULE` is like `H_RULE`, but it automatically looks for a function named `act_<name>` and attaches it as a semantic action. The naming convention is **mandatory** — Hammer's `glue.h` macros rely on it.
+`H_ARULE` is like `H_RULE`, but it automatically looks for a function named `act_<name>` and attaches it as a semantic action. The `act_` prefix naming convention is **mandatory** since `glue.h` macros rely on it.
 
 ```c
 H_ARULE(hex_to_dec, hex_string);
 ```
 
-This tells Hammer: "When `hex_string` succeeds, run the function `act_hex_to_dec` on its result." The prefix `act_` is prepended to the rule name automatically.
+This tells Hammer: "When `hex_string` succeeds, run the function `act_hex_to_dec` on its result."
 
 ---
 
 ## Step 5: The Action Function
 
-Here's the `act_hex_to_dec` function that converts hex character pairs into byte values:
+The `act_hex_to_dec` function converts hex character pairs into byte values:
 
 ```c
 HParsedToken *act_hex_to_dec(const HParseResult *p, void *user_data) {
@@ -138,7 +138,7 @@ HParsedToken *act_hex_to_dec(const HParseResult *p, void *user_data) {
 
 ### Walking the Parse Tree
 
-This function introduces several Hammer APIs for working with parse results:
+This function uses several Hammer APIs for working with parse results:
 
 | API | Purpose |
 |-----|---------|
@@ -154,12 +154,12 @@ This function introduces several Hammer APIs for working with parse results:
 
 For each hex octet (pair of characters):
 
-1. **Extract the high nibble:** Read the first character's ASCII value. If it's > `'9'`, it's a letter (`a`–`f`), so subtract `'a'` and add 10. Otherwise subtract `'0'`.
-2. **Extract the low nibble:** Same logic for the second character.
+1. **High nibble:** Read the first character's ASCII value. If it's > `'9'`, it's a letter (`a`-`f`), so subtract `'a'` and add 10. Otherwise subtract `'0'`.
+2. **Low nibble:** Same logic for the second character.
 3. **Combine:** Shift the high nibble left by 4 bits and OR with the low nibble.
 
 ```
-'e' → 14,  '3' → 3  →  (14 << 4) | 3  =  0xE3 = 227
+'e' -> 14,  '3' -> 3  ->  (14 << 4) | 3  =  0xE3 = 227
 ```
 
 ---
@@ -176,11 +176,11 @@ HParser *topDownParse() {
 }
 ```
 
-Three rules. That's it. The semantic action does the heavy lifting of transforming the parsed structure.
+Three rules. The semantic action does the heavy lifting of transforming the parsed structure.
 
 ---
 
-## Key Takeaways
+## Summary
 
 | Concept | Hammer Function | When to Use |
 |---------|-----------------|-------------|
@@ -192,6 +192,6 @@ Three rules. That's it. The semantic action does the heavy lifting of transformi
 
 ---
 
-**Next:** [Running and Testing](./NTP-Running-and-Testing.md) — Build, run, and test with real and synthetic packets.
+**Next:** [Running and Testing](NTP-Running-and-Testing) - Build, run, and test with real and synthetic packets.
 
-**Previous:** [Assembling the Parser](./NTP-Assembling-the-Parser.md)
+**Previous:** [Assembling the Parser](NTP-Assembling-the-Parser)

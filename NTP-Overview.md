@@ -1,8 +1,8 @@
 # Example: NTP (Network Time Protocol)
 
-This example builds a complete parser for NTP packets (RFC 5905) using Hammer. By the end you'll have a working validator that accepts or rejects raw NTP packets. Along the way, you'll learn most of Hammer's key combinators through practical use.
+This example builds a complete parser for NTP packets (RFC 5905) using Hammer. By the end you'll have a working validator that accepts or rejects raw NTP packets, and you'll have used most of Hammer's key combinators along the way.
 
-> **Prerequisites:** Make sure you've completed [Getting Started](./Getting-Started.md) and have Hammer installed.
+> **Prerequisites:** Make sure you've completed [Getting Started](Getting-Started) and have Hammer installed.
 
 ---
 
@@ -61,12 +61,12 @@ The first 48 bytes are mandatory. After that, there may be zero or more extensio
 
 NTP exercises a wide range of Hammer features:
 
-- **Sub-byte fields** — LI (2 bits), VN (3 bits), Mode (3 bits) require `h_bits`
-- **Value validation** — Version must be 1–4, requiring `h_int_range`
-- **Fixed-point numbers** — Root Delay/Dispersion aren't standard integers
-- **Variable-length data** — Extension fields use length-prefixed values
-- **Repetition** — Zero or more extension fields need `h_many`
-- **Alternatives** — Packets with/without a MAC need `h_choice`
+- **Sub-byte fields** - LI (2 bits), VN (3 bits), Mode (3 bits) require `h_bits`
+- **Value validation** - Version must be 1-4, requiring `h_int_range`
+- **Fixed-point numbers** - Root Delay/Dispersion aren't standard integers
+- **Variable-length data** - Extension fields use length-prefixed values
+- **Repetition** - Zero or more extension fields need `h_many`
+- **Alternatives** - Packets with/without a MAC need `h_choice`
 
 ---
 
@@ -74,7 +74,7 @@ NTP exercises a wide range of Hammer features:
 
 ```
 ntp_parser/
-├── main.c          # Entry point — reads input and runs the parser
+├── main.c          # Entry point: reads input and runs the parser
 ├── ntp.c           # NTP protocol grammar defined with Hammer
 ├── hex.c           # Hex-string-to-bytes preprocessing parser
 ├── Makefile        # Build system
@@ -97,7 +97,7 @@ ntp_parser/
 #include "ntp.c"
 ```
 
-> **Why `#include` C files?** This is a simple single-translation-unit approach for small projects. In a larger project you would use separate compilation with header files. This tutorial focuses on the *parsing* logic, not build architecture.
+> **Why `#include` C files?** This is a simple single-translation-unit approach for small projects. In a larger project you'd use separate compilation with header files. This tutorial focuses on the *parsing* logic, not build architecture.
 
 ---
 
@@ -141,19 +141,19 @@ If you see this, everything is wired up and you're ready to walk through the par
 
 ## Walkthrough Pages
 
-Follow these pages in order for the full tutorial experience:
+Follow these pages in order for the full tutorial:
 
 | # | Page | Hammer Concepts |
 |---|------|-----------------|
-| 1 | [Parsing the Header](./NTP-Parsing-the-Header.md) | `h_bits`, `h_int_range`, `h_sequence` |
-| 2 | [Parsing Data Fields](./NTP-Parsing-Data-Fields.md) | `h_sequence` for fixed-point and timestamps |
-| 3 | [Extension Fields and MAC](./NTP-Extension-Fields-and-MAC.md) | `h_put_value`, `h_free_value`, `h_action`, `h_length_value`, `h_many` |
-| 4 | [Assembling the Parser](./NTP-Assembling-the-Parser.md) | `h_choice`, `h_left`, `h_end_p` |
-| 5 | [Hex Input Preprocessing](./NTP-Hex-Input-Preprocessing.md) | `h_ch_range`, `h_repeat_n`, `H_ARULE`, parse tree walking |
-| 6 | [Running and Testing](./NTP-Running-and-Testing.md) | Build, run, test with real and synthetic packets |
+| 1 | [Parsing the Header](NTP-Parsing-the-Header) | `h_bits`, `h_int_range`, `h_sequence` |
+| 2 | [Parsing Data Fields](NTP-Parsing-Data-Fields) | `h_sequence` for fixed-point and timestamps |
+| 3 | [Extension Fields and MAC](NTP-Extension-Fields-and-MAC) | `h_put_value`, `h_free_value`, `h_action`, `h_length_value`, `h_many` |
+| 4 | [Assembling the Parser](NTP-Assembling-the-Parser) | `h_choice`, `h_left`, `h_end_p` |
+| 5 | [Hex Input Preprocessing](NTP-Hex-Input-Preprocessing) | `h_ch_range`, `h_repeat_n`, `H_ARULE`, parse tree walking |
+| 6 | [Running and Testing](NTP-Running-and-Testing) | Build, run, test with real and synthetic packets |
 
 ---
 
-**Next:** [Parsing the Header](./NTP-Parsing-the-Header.md)
+**Next:** [Parsing the Header](NTP-Parsing-the-Header)
 
-**Back to:** [Examples Index](./Examples.md) · [Hammer Fundamentals](./Hammer-Fundamentals.md)
+**Back to:** [Examples Index](Examples) · [Hammer Fundamentals](Hammer-Fundamentals)

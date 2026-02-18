@@ -1,6 +1,6 @@
 # Hammer Fundamentals
 
-This page covers the core building blocks of the Hammer library. Everything you build with Hammer — regardless of the protocol — uses these primitives.
+These are the core building blocks of the Hammer library. Everything you build with Hammer uses these primitives, regardless of the protocol.
 
 ---
 
@@ -8,7 +8,7 @@ This page covers the core building blocks of the Hammer library. Everything you 
 
 A **parsing combinator** library lets you build parsers by *combining* small, reusable parsers into larger ones. Instead of writing procedural code that manually reads bytes and checks values, you **declare** what valid input looks like and Hammer figures out the rest.
 
-Think of it like building with LEGO bricks:
+Think of it like LEGO:
 
 - You start with tiny bricks: "parse one byte", "parse a 16-bit integer".
 - You snap bricks together: "parse this, *then* that" (sequence).
@@ -30,47 +30,43 @@ Every file that uses Hammer needs these headers:
 
 ---
 
-## `HParser` — The Parser Type
+## `HParser` - The Parser Type
 
-Every combinator function returns a pointer to an `HParser`. An `HParser` is an opaque object that knows how to recognize a specific pattern in a byte stream.
+Every combinator function returns a pointer to an `HParser`. This is an opaque object that knows how to recognize a specific pattern in a byte stream.
 
 ```c
 HParser *my_parser = h_uint8();   // A parser that reads one unsigned byte
 ```
 
-You never look inside an `HParser` — you just compose them and eventually hand one to `h_parse()`.
+You never look inside an `HParser`. You just compose them and eventually hand one to `h_parse()`.
 
 ---
 
-## `H_RULE` — Naming Your Parsers
+## `H_RULE` - Naming Your Parsers
 
 The `H_RULE` macro is syntactic sugar for declaring an `HParser *` variable:
 
 ```c
 H_RULE(name, definition);
-```
 
-This expands to:
-
-```c
+// expands to:
 HParser *name = definition;
 ```
 
 Using `H_RULE` is the idiomatic way to define parsers in Hammer. It makes your grammar read like a specification:
 
 ```c
-H_RULE(stratum, h_uint8());                          // "stratum is a uint8"
+H_RULE(stratum, h_uint8());
 H_RULE(header, h_sequence(leap, version, mode, stratum, poll, precision, NULL));
-//              ^ "header is a sequence of these fields"
 ```
 
-> **Convention:** We'll use `H_RULE` throughout this wiki. You'll see it in every example.
+We use `H_RULE` throughout this wiki.
 
 ---
 
 ## Data Type Parsers
 
-Hammer provides parsers for standard integer types. Each one consumes the appropriate number of bits from the input and produces a parsed value.
+Hammer provides parsers for standard integer types. Each one consumes the appropriate number of bits from the input.
 
 | Parser | Bits | Signed? | Notes |
 |--------|------|---------|-------|
@@ -92,13 +88,13 @@ H_RULE(ref_id, h_uint32());        // Parse an unsigned 32-bit integer
 H_RULE(leap, h_bits(2, false));    // Parse exactly 2 bits (unsigned)
 ```
 
-See these used in practice in the [NTP Header example](./NTP-Parsing-the-Header.md).
+See these in practice in the [NTP Header example](NTP-Parsing-the-Header).
 
 ---
 
 ## Running a Parser with `h_parse()`
 
-Once you've built a parser, you execute it by calling `h_parse()`:
+Once you've built a parser, run it with `h_parse()`:
 
 ```c
 HParseResult *result = h_parse(parser, input_bytes, input_length);
@@ -112,63 +108,63 @@ HParseResult *result = h_parse(parser, input_bytes, input_length);
 
 ### Return Value
 
-`h_parse()` returns a pointer to an `HParseResult`, or **`NULL`** if the input didn't match the parser's grammar. This makes checking success straightforward:
+`h_parse()` returns a pointer to an `HParseResult`, or **`NULL`** if the input didn't match the grammar:
 
 ```c
 HParseResult *result = h_parse(my_parser, input, input_size);
 
 if (result) {
-    printf("Input accepted\n");    // Parse succeeded
+    printf("Input accepted\n");
 } else {
-    printf("Input rejected\n");    // Input didn't match the grammar
+    printf("Input rejected\n");
 }
 ```
 
-The `HParseResult` contains an `ast` field (of type `HParsedToken *`) holding the parsed data tree. We'll explore this more in the [NTP Hex Preprocessing example](./NTP-Hex-Input-Preprocessing.md) where we walk the parse tree.
+The `HParseResult` contains an `ast` field (of type `HParsedToken *`) holding the parsed data tree. We explore this more in the [NTP Hex Preprocessing example](NTP-Hex-Input-Preprocessing).
 
 ---
 
 ## Key Combinators (Preview)
 
-Here's a preview of the most important combinators. Each one is covered in detail in the [protocol examples](./Examples.md) and the [Quick Reference](./Hammer-Quick-Reference.md).
+Here's a preview of the most important combinators. Each one is covered in detail in the [protocol examples](Examples) and the [Quick Reference](Hammer-Quick-Reference).
 
 ### Sequencing and Structure
 
 | Combinator | Purpose | Example Usage |
 |------------|---------|---------------|
-| `h_sequence(a, b, ..., NULL)` | Match `a` then `b` then ... in order | [NTP Header](./NTP-Parsing-the-Header.md) |
-| `h_many(p)` | Match `p` zero or more times | [NTP Extensions](./NTP-Extension-Fields-and-MAC.md) |
-| `h_repeat_n(p, n)` | Match `p` exactly `n` times | [NTP Hex Preprocessing](./NTP-Hex-Input-Preprocessing.md) |
+| `h_sequence(a, b, ..., NULL)` | Match `a` then `b` then ... in order | [NTP Header](NTP-Parsing-the-Header) |
+| `h_many(p)` | Match `p` zero or more times | [NTP Extensions](NTP-Extension-Fields-and-MAC) |
+| `h_repeat_n(p, n)` | Match `p` exactly `n` times | [NTP Hex Preprocessing](NTP-Hex-Input-Preprocessing) |
 
 ### Choice and Filtering
 
 | Combinator | Purpose | Example Usage |
 |------------|---------|---------------|
-| `h_choice(a, b, ..., NULL)` | Try `a`; if it fails, try `b`; ... | [NTP Assembling](./NTP-Assembling-the-Parser.md) |
-| `h_int_range(p, lo, hi)` | Match `p` only if its value is in `[lo, hi]` | [NTP Header](./NTP-Parsing-the-Header.md) |
-| `h_left(a, b)` | Match `a` then `b`, keep only `a`'s result | [NTP Assembling](./NTP-Assembling-the-Parser.md) |
-| `h_end_p()` | Assert end of input (consumes nothing) | [NTP Assembling](./NTP-Assembling-the-Parser.md) |
+| `h_choice(a, b, ..., NULL)` | Try `a`; if it fails, try `b`; ... | [NTP Assembling](NTP-Assembling-the-Parser) |
+| `h_int_range(p, lo, hi)` | Match `p` only if its value is in `[lo, hi]` | [NTP Header](NTP-Parsing-the-Header) |
+| `h_left(a, b)` | Match `a` then `b`, keep only `a`'s result | [NTP Assembling](NTP-Assembling-the-Parser) |
+| `h_end_p()` | Assert end of input (consumes nothing) | [NTP Assembling](NTP-Assembling-the-Parser) |
 
 ### Character Matching
 
 | Combinator | Purpose | Example Usage |
 |------------|---------|---------------|
-| `h_ch_range(lo, hi)` | Match a single byte in `[lo, hi]` | [NTP Hex Preprocessing](./NTP-Hex-Input-Preprocessing.md) |
+| `h_ch_range(lo, hi)` | Match a single byte in `[lo, hi]` | [NTP Hex Preprocessing](NTP-Hex-Input-Preprocessing) |
 
 ### Data-Dependent Parsing
 
 | Combinator | Purpose | Example Usage |
 |------------|---------|---------------|
-| `h_put_value(p, name)` | Parse with `p` and store the result under `name` | [NTP Extensions](./NTP-Extension-Fields-and-MAC.md) |
-| `h_free_value(name)` | Retrieve a stored value (and free the binding) | [NTP Extensions](./NTP-Extension-Fields-and-MAC.md) |
-| `h_length_value(len, p)` | Use `len`'s result as a count, then parse `p` that many times | [NTP Extensions](./NTP-Extension-Fields-and-MAC.md) |
-| `h_action(p, fn, user_data)` | Parse with `p`, then transform the result with `fn` | [NTP Extensions](./NTP-Extension-Fields-and-MAC.md) |
+| `h_put_value(p, name)` | Parse with `p` and store the result under `name` | [NTP Extensions](NTP-Extension-Fields-and-MAC) |
+| `h_free_value(name)` | Retrieve a stored value (and free the binding) | [NTP Extensions](NTP-Extension-Fields-and-MAC) |
+| `h_length_value(len, p)` | Use `len`'s result as a count, then parse `p` that many times | [NTP Extensions](NTP-Extension-Fields-and-MAC) |
+| `h_action(p, fn, user_data)` | Parse with `p`, then transform the result with `fn` | [NTP Extensions](NTP-Extension-Fields-and-MAC) |
 
 ---
 
-## Putting It All Together (Conceptually)
+## The Overall Flow
 
-The entire flow of a Hammer-based program is:
+Every Hammer-based program follows this pattern:
 
 ```
 1. DEFINE    small parsers for individual fields     (h_uint8, h_bits, ...)
@@ -178,18 +174,16 @@ The entire flow of a Hammer-based program is:
 5. CHECK     the result                              (NULL = failure)
 ```
 
-That's the mental model you'll need for every protocol you parse.
-
 ---
 
 ## Next Steps
 
 Pick a protocol example and see these concepts in action:
 
-- **[NTP (Network Time Protocol)](./NTP-Overview.md)** — A complete walkthrough covering beginner to intermediate Hammer usage.
+- **[NTP (Network Time Protocol)](NTP-Overview)** - A complete walkthrough from beginner to intermediate Hammer usage.
 
-Or browse the full list at the **[Examples Index](./Examples.md)**.
+Or browse the full list at the **[Examples Index](Examples)**.
 
 ---
 
-**Previous:** [Getting Started](./Getting-Started.md)
+**Previous:** [Getting Started](Getting-Started)

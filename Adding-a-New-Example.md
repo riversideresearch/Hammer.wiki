@@ -1,17 +1,15 @@
 # Adding a New Example
 
-Want to add a parser for another protocol? This page provides a template and guidelines to keep examples consistent across the wiki.
+Want to add a parser for another protocol? This page provides a template and guidelines to keep examples consistent.
 
 ---
 
 ## What Makes a Good Example
 
-A good Hammer tutorial example should:
-
-- **Parse a real protocol** — Readers learn better from practical, recognizable formats.
-- **Introduce new concepts** — Or demonstrate familiar concepts in a different context.
-- **Be self-contained** — A reader should be able to follow the example without reading other examples first (though linking to [Hammer Fundamentals](./Hammer-Fundamentals.md) is encouraged).
-- **Include test data** — Provide sample packets or inputs so readers can run the parser immediately.
+- **Parse a real protocol.** Readers learn better from practical, recognizable formats.
+- **Introduce new concepts** or demonstrate familiar concepts in a different context.
+- **Be self-contained.** A reader should be able to follow the example without reading other examples first (linking to [Hammer Fundamentals](Hammer-Fundamentals) is encouraged).
+- **Include test data.** Provide sample packets or inputs so readers can run the parser immediately.
 
 ---
 
@@ -27,7 +25,7 @@ Each protocol example should have at minimum:
 
 ### Naming Convention
 
-Prefix all pages for your protocol with the protocol name:
+Prefix all pages with the protocol name:
 
 ```
 NTP-Overview.md
@@ -39,7 +37,7 @@ DNS-Parsing-the-Header.md
 DNS-Running-and-Testing.md
 ```
 
-This keeps pages grouped when sorted alphabetically and avoids name collisions.
+This keeps pages grouped alphabetically and avoids name collisions.
 
 ---
 
@@ -52,7 +50,7 @@ Use this template for your Overview page:
 
 Brief description of the protocol and what the parser does.
 
-> **Prerequisites:** [Getting Started](./Getting-Started.md) — Hammer installed.
+> **Prerequisites:** [Getting Started](Getting-Started) - Hammer installed.
 
 ---
 
@@ -84,14 +82,14 @@ Command + expected output.
 
 | # | Page | Hammer Concepts |
 |---|------|-----------------|
-| 1 | [Page Title](./Link.md) | Concepts covered |
+| 1 | [Page Title](Link) | Concepts covered |
 | ... | ... | ... |
 
 ---
 
-**Next:** [First walkthrough page](./Link.md)
+**Next:** [First walkthrough page](Link)
 
-**Back to:** [Examples Index](./Examples.md)
+**Back to:** [Examples Index](Examples)
 ```
 
 ---
@@ -100,17 +98,17 @@ Command + expected output.
 
 Each walkthrough page should:
 
-1. **Start with the protocol context** — Show the relevant part of the packet format.
-2. **Introduce the Hammer concepts needed** — Explain each combinator with a parameter table.
-3. **Show the actual code** — Use code blocks from the source files.
-4. **Include a worked example** — Trace through sample input bytes to show what happens.
-5. **End with a summary table** — Quick recap of concepts → combinators → when to use.
-6. **Link to the next page** — Use Previous/Next navigation at the bottom.
+1. **Start with the protocol context.** Show the relevant part of the packet format.
+2. **Introduce the Hammer concepts needed.** Explain each combinator with a parameter table.
+3. **Show the actual code.** Use code blocks from the source files.
+4. **Include a worked example.** Trace through sample input bytes to show what happens.
+5. **End with a summary table.** Quick recap of concepts, combinators, and when to use them.
+6. **Link to the next page.** Use Previous/Next navigation at the bottom.
 
 ### Cross-Linking
 
-- Link to [Hammer Fundamentals](./Hammer-Fundamentals.md) when explaining concepts that are covered there.
-- Link to the [Quick Reference](./Hammer-Quick-Reference.md) for function signatures.
+- Link to [Hammer Fundamentals](Hammer-Fundamentals) when explaining concepts covered there.
+- Link to the [Quick Reference](Hammer-Quick-Reference) for function signatures.
 - Link to other examples when the same combinator is used differently.
 
 ---
@@ -119,10 +117,10 @@ Each walkthrough page should:
 
 After creating your example pages:
 
-1. **Add an entry to [Examples.md](./Examples.md)** — Include protocol name, difficulty, and concepts covered.
-2. **Update [_Sidebar.md](./_Sidebar.md)** — Add your protocol under the "Protocol Examples" section.
-3. **Update [Hammer Quick Reference](./Hammer-Quick-Reference.md)** — Add "Used In" links for any new combinator usages.
+1. **Add an entry to [Examples.md](Examples)** with protocol name, difficulty, and concepts covered.
+2. **Update [_Sidebar.md](_Sidebar)** with your protocol under "Protocol Examples".
+3. **Update [Hammer Quick Reference](Hammer-Quick-Reference)** with "Used In" links for any new combinator usages.
 
 ---
 
-**Back to:** [Examples Index](./Examples.md) · [Home](./Home.md)
+**Back to:** [Examples Index](Examples) · [Home](Home)

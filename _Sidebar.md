@@ -1,27 +1,35 @@
-### [Home](./Home.md)
+### [Home](Home)
 
 ---
 
 **Learn Hammer**
 
-1. [Getting Started](./Getting-Started.md)
-2. [Hammer Fundamentals](./Hammer-Fundamentals.md)
+1. [Getting Started](Getting-Started)
+2. [Hammer Fundamentals](Hammer-Fundamentals)
 
 **Protocol Examples**
 
-- [Examples Index](./Examples.md)
+- [Examples Index](Examples)
 
 **NTP**
 
-1. [NTP Overview](./NTP-Overview.md)
-2. [Parsing the Header](./NTP-Parsing-the-Header.md)
-3. [Parsing Data Fields](./NTP-Parsing-Data-Fields.md)
-4. [Extension Fields and MAC](./NTP-Extension-Fields-and-MAC.md)
-5. [Assembling the Parser](./NTP-Assembling-the-Parser.md)
-6. [Hex Input Preprocessing](./NTP-Hex-Input-Preprocessing.md)
-7. [Running and Testing](./NTP-Running-and-Testing.md)
+1. [NTP Overview](NTP-Overview)
+2. [Parsing the Header](NTP-Parsing-the-Header)
+3. [Parsing Data Fields](NTP-Parsing-Data-Fields)
+4. [Extension Fields and MAC](NTP-Extension-Fields-and-MAC)
+5. [Assembling the Parser](NTP-Assembling-the-Parser)
+6. [Hex Input Preprocessing](NTP-Hex-Input-Preprocessing)
+7. [Running and Testing](NTP-Running-and-Testing)
+
+**DNS** *(Coming Soon)*
+
+1. [DNS Overview](DNS-Overview)
+
+**TFTP** *(Coming Soon)*
+
+1. [TFTP Overview](TFTP-Overview)
 
 **Reference**
 
-- [Hammer Quick Reference](./Hammer-Quick-Reference.md)
-- [Adding a New Example](./Adding-a-New-Example.md)
+- [Hammer Quick Reference](Hammer-Quick-Reference)
+- [Adding a New Example](Adding-a-New-Example)

@@ -1,10 +1,10 @@
 # NTP: Parsing Data Fields
 
-After the 4-byte [header](./NTP-Parsing-the-Header.md), every NTP packet contains a fixed block of data fields: Root Delay, Root Dispersion, Reference Identifier, and four 64-bit timestamps. This page shows how to parse them and group them with the header into a single `essential_fields` rule.
+After the 4-byte [header](NTP-Parsing-the-Header), every NTP packet contains a fixed block of data fields: Root Delay, Root Dispersion, Reference Identifier, and four 64-bit timestamps. This page shows how to parse them and group everything into a single `essential_fields` rule.
 
-> **Source file:** [`ntp.c`](../ntp.c), lines 22–32
+> **Source file:** [`ntp.c`](../ntp.c), lines 22-32
 >
-> **Hammer concepts:** [`h_sequence`](./Hammer-Quick-Reference.md#sequencing-and-repetition) (continued) · splitting non-standard types
+> **Hammer concepts:** [`h_sequence`](Hammer-Quick-Reference#sequencing-and-repetition) (continued) · splitting non-standard types
 
 ---
 
@@ -46,30 +46,26 @@ Total: 4 (header) + 4 + 4 + 4 + 8 + 8 + 8 + 8 = **48 bytes**.
 
 ## Root Delay and Root Dispersion (32-bit Fixed-Point)
 
-According to the NTP spec, Root Delay and Root Dispersion are **32-bit signed fixed-point numbers** (16 bits integer part, 16 bits fraction part). Hammer only provides integer parsers, not fixed-point parsers.
-
-### The Workaround: Split Into Two 16-bit Integers
-
-We read each 32-bit fixed-point number as **two consecutive 16-bit signed integers**:
+The NTP spec defines Root Delay and Root Dispersion as **32-bit signed fixed-point numbers** (16 bits integer, 16 bits fraction). Hammer doesn't have a fixed-point parser, so we split each one into two 16-bit integers:
 
 ```c
 H_RULE(root_delay, h_sequence(h_int16(), h_int16(), NULL)); // 32 bits
 H_RULE(root_disp, h_sequence(h_int16(), h_int16(), NULL));  // 32 bits
 ```
 
-The first `h_int16()` captures the integer portion and the second captures the fractional portion. A consumer of the parsed data can reconstruct the fixed-point value by combining them:
+The first `h_int16()` captures the integer portion, the second captures the fractional portion. A consumer of the parsed data can reconstruct the value:
 
 ```
 fixed_point_value = integer_part + (fractional_part / 65536.0)
 ```
 
-> **Why not just `h_uint32()`?** You *could* read 32 bits as a single integer, but splitting preserves the semantic meaning — the integer and fractional parts are separate values. This makes downstream processing easier.
+> **Why not just `h_uint32()`?** You *could* read 32 bits as a single integer, but splitting preserves the semantic meaning. The integer and fractional parts are separate values, which makes downstream processing easier.
 
 ---
 
 ## Reference Identifier (32-bit)
 
-The Reference Identifier is a plain unsigned 32-bit integer. No tricks needed:
+A plain unsigned 32-bit integer. Nothing special:
 
 ```c
 H_RULE(ref_id, h_uint32());  // 32 bits
@@ -79,7 +75,7 @@ H_RULE(ref_id, h_uint32());  // 32 bits
 
 ## Timestamps (64-bit)
 
-NTP timestamps are 64 bits: a **32-bit unsigned** seconds count followed by a **32-bit signed** fraction. Like the fixed-point fields, we split each timestamp into two halves:
+NTP timestamps are 64 bits: a **32-bit unsigned** seconds count followed by a **32-bit signed** fraction. Same splitting technique:
 
 ```c
 H_RULE(ref_ts, h_sequence(h_uint32(), h_int32(), NULL));  // 64 bits
@@ -88,19 +84,19 @@ H_RULE(rec_ts, h_sequence(h_uint32(), h_int32(), NULL));  // 64 bits
 H_RULE(xmt_ts, h_sequence(h_uint32(), h_int32(), NULL));  // 64 bits
 ```
 
-All four timestamps follow the same pattern: `h_sequence(h_uint32(), h_int32(), NULL)`.
+All four timestamps follow the same pattern. You could extract this into a reusable rule:
 
-> **Pattern recognition:** When you see the same combinator pattern repeated, that's a sign you could extract it into a reusable rule. For instance:
-> ```c
-> H_RULE(ntp_timestamp, h_sequence(h_uint32(), h_int32(), NULL));
-> ```
-> Then use `ntp_timestamp` four times. The current code keeps them separate for clarity, but both approaches are valid.
+```c
+H_RULE(ntp_timestamp, h_sequence(h_uint32(), h_int32(), NULL));
+```
+
+The current code keeps them separate for clarity, but both approaches work.
 
 ---
 
 ## Grouping Into `essential_fields`
 
-Just like we grouped the six header sub-fields into a `header` rule ([previous page](./NTP-Parsing-the-Header.md#step-4-combine-fields-with-h_sequence)), we group all the required fields into one rule:
+Just like we grouped the header sub-fields ([previous page](NTP-Parsing-the-Header#step-4-combine-fields-with-h_sequence)), we group all required fields into one rule:
 
 ```c
 H_RULE(essential_fields,
@@ -108,7 +104,7 @@ H_RULE(essential_fields,
                   ref_ts, org_ts, rec_ts, xmt_ts, NULL));
 ```
 
-This single rule parses the entire **48-byte mandatory portion** of an NTP packet. Notice how `header` (itself a sequence of 6 fields) nests cleanly inside the outer sequence — combinators compose naturally.
+This single rule parses the entire **48-byte mandatory portion** of an NTP packet. Notice how `header` (itself a sequence of 6 fields) nests cleanly inside the outer sequence. Combinators compose naturally.
 
 ### The Nesting Structure
 
@@ -134,7 +130,7 @@ essential_fields
 
 ## Complete Data Fields Code
 
-Here is the full code from [`ntp.c`](../ntp.c) for the essential fields:
+From [`ntp.c`](../ntp.c):
 
 ```c
 // Essential fields
@@ -153,17 +149,17 @@ H_RULE(essential_fields,
 
 ---
 
-## Key Takeaways
+## Summary
 
 | Situation | Approach |
 |-----------|----------|
 | Fixed-point numbers | Split into two integer halves using `h_sequence` |
 | Large timestamps | Split into seconds + fraction, same technique |
 | Many related fields | Group with `h_sequence` into a named rule |
-| Repeated patterns | Consider extracting into a shared rule for DRY code |
+| Repeated patterns | Consider extracting into a shared rule |
 
 ---
 
-**Next:** [Extension Fields and MAC](./NTP-Extension-Fields-and-MAC.md) — Variable-length optional fields and the most advanced Hammer techniques.
+**Next:** [Extension Fields and MAC](NTP-Extension-Fields-and-MAC) - Variable-length optional fields.
 
-**Previous:** [Parsing the Header](./NTP-Parsing-the-Header.md)
+**Previous:** [Parsing the Header](NTP-Parsing-the-Header)

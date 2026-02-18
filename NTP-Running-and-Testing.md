@@ -1,6 +1,6 @@
 # NTP: Running and Testing
 
-This page covers how to build, run, and test the NTP parser with both real captured packets and hand-crafted test inputs.
+How to build, run, and test the NTP parser with both real captured packets and hand-crafted test inputs.
 
 ---
 
@@ -10,7 +10,7 @@ This page covers how to build, run, and test the NTP parser with both real captu
 make
 ```
 
-This produces the `ntp_parser` executable. See [Getting Started](./Getting-Started.md) for prerequisites.
+This produces the `ntp_parser` executable. See [Getting Started](Getting-Started) for prerequisites.
 
 To clean and rebuild:
 
@@ -22,7 +22,7 @@ make clean && make
 
 ## Input Modes
 
-The parser accepts **raw bytes** (not hex strings). There are two ways to provide input:
+The parser accepts **raw bytes** (not hex strings). Two ways to provide input:
 
 ### 1. File Input
 
@@ -42,21 +42,21 @@ cat packet/ntp_stream.bin | ./ntp_parser
 
 ### Converting Hex Strings to Raw Bytes
 
-If you have a hex string (common when working with protocol specs or packet captures), convert it to raw bytes with `xxd`:
+If you have a hex string (common when working with protocol specs or packet captures), convert it with `xxd`:
 
 ```bash
 echo -n "e30003fa000100000001000000000000000000000000000000000000000000000000000000000000ec17ee223f54e6a6" | xxd -r -p | ./ntp_parser
 ```
 
 The flags:
-- `echo -n` — no trailing newline
-- `xxd -r -p` — reverse hex dump, plain (no line numbers)
+- `echo -n` - no trailing newline
+- `xxd -r -p` - reverse hex dump, plain (no line numbers)
 
 ---
 
 ## Quick Test with the Included Packet
 
-The Makefile includes a convenience target that runs the parser against a real captured NTP packet:
+The Makefile includes a convenience target:
 
 ```bash
 make testp
@@ -79,7 +79,7 @@ Packet accepted
 
 ## Test Cases
 
-### Minimal Valid Packet (48 bytes — essential fields only)
+### Minimal Valid Packet (48 bytes, essential fields only)
 
 The smallest valid NTP packet is exactly 48 bytes: header + data fields, no extensions, no MAC.
 
@@ -108,15 +108,15 @@ Expected: **`Packet accepted`**
 
 ### Invalid Packet (bad version number)
 
-Change the first byte so the version number is out of range (1–4):
+Change the first byte so the version number is out of range (1-4):
 
 ```bash
-# First byte 0x03: LI=0, VN=0, Mode=3 — VN=0 is invalid (must be 1-4)
+# First byte 0x03: LI=0, VN=0, Mode=3 -- VN=0 is invalid (must be 1-4)
 echo -n "030003fa000100000001000000000000000000000000000000000000000000000000000000000000ec17ee223f54e6a6" \
   | xxd -r -p | ./ntp_parser
 ```
 
-Expected: **`Packet rejected`** (version 0 is outside the valid range 1–4)
+Expected: **`Packet rejected`** (version 0 is outside the valid range 1-4)
 
 ### Packet With Trailing Garbage
 
@@ -127,7 +127,7 @@ echo -n "e30003fa000100000001000000000000000000000000000000000000000000000000000
   | xxd -r -p | ./ntp_parser
 ```
 
-Expected: **`Packet rejected`** — the `h_end_p()` combinator detects unconsumed bytes.
+Expected: **`Packet rejected`** - the `h_end_p()` combinator detects unconsumed bytes.
 
 ### Truncated Packet
 
@@ -137,13 +137,13 @@ Send fewer than 48 bytes:
 echo -n "e30003fa00010000" | xxd -r -p | ./ntp_parser
 ```
 
-Expected: **`Packet rejected`** — not enough data for the mandatory fields.
+Expected: **`Packet rejected`** - not enough data for the mandatory fields.
 
 ---
 
 ## Capturing Your Own NTP Packets
 
-If you want to test with real network traffic, follow the steps in [`packet/steps.md`](../packet/steps.md):
+To test with real network traffic, follow the steps in [`packet/steps.md`](../packet/steps.md):
 
 ### 1. Capture an NTP packet
 
@@ -175,8 +175,6 @@ xxd -r -p ntp_stream.hex > ntp_stream.bin
 
 ## Understanding Parser Output
 
-The parser currently outputs one of two messages:
-
 | Output | Meaning |
 |--------|---------|
 | `Packet accepted` | The input matched the NTP grammar (exit code 0) |
@@ -192,14 +190,14 @@ You can use the exit code in scripts:
 
 ## Debugging Tips
 
-1. **Check byte count:** An NTP packet must be at least 48 bytes. Count your hex characters — you need at least 96 hex chars (2 per byte).
+1. **Check byte count:** An NTP packet must be at least 48 bytes. You need at least 96 hex characters (2 per byte).
 
 2. **Check the first byte:** Decode it manually to verify LI, VN, and Mode are in range:
    ```
    Byte: 0xE3 = 11100011 binary
-   LI   = 11 (binary) = 3  ✓ (0-3)
-   VN   = 100 (binary) = 4 ✓ (1-4)
-   Mode = 011 (binary) = 3 ✓ (0-7)
+   LI   = 11 (binary) = 3  (0-3)
+   VN   = 100 (binary) = 4 (1-4)
+   Mode = 011 (binary) = 3 (0-7)
    ```
 
 3. **Use `xxd` to inspect binary files:**
@@ -207,10 +205,10 @@ You can use the exit code in scripts:
    xxd packet/ntp_stream.bin | head
    ```
 
-4. **Use `h_pprint` for debugging:** During development, you can temporarily add `h_pprint(stdout, result->ast, 0, 4);` after a successful parse to dump the entire parse tree. This is invaluable for verifying that fields were split correctly.
+4. **Use `h_pprint` for debugging:** You can temporarily add `h_pprint(stdout, result->ast, 0, 4);` after a successful parse to dump the entire parse tree. This is useful for verifying that fields were split correctly.
 
 ---
 
-**Back to:** [NTP Overview](./NTP-Overview.md) · [Examples Index](./Examples.md)
+**Back to:** [NTP Overview](NTP-Overview) · [Examples Index](Examples)
 
-**Previous:** [Hex Input Preprocessing](./NTP-Hex-Input-Preprocessing.md)
+**Previous:** [Hex Input Preprocessing](NTP-Hex-Input-Preprocessing)

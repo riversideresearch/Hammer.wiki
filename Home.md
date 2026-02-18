@@ -1,46 +1,34 @@
-# Hammer Parsing Library — Tutorial Wiki
+# Hammer Parsing Library
 
-Welcome! This wiki teaches you how to use the [Hammer](https://github.com/UpstandingHackers/hammer) parsing combinator library by building real protocol parsers in C. Hammer lets you **declare** what valid binary input looks like and handles the low-level parsing for you.
+This wiki teaches you how to use the [Hammer](https://github.com/UpstandingHackers/hammer) parsing combinator library by building real protocol parsers in C. Hammer lets you **declare** what valid binary input looks like and handles the low-level parsing for you.
 
 ---
 
-## Learn Hammer
+## Recommended Reading Order
 
-Start here to understand the library itself — these pages are protocol-agnostic.
+If you're new to Hammer, go through these in order:
 
-| Page | What You'll Learn |
-|------|-------------------|
-| [Getting Started](./Getting-Started.md) | Installing Hammer, verifying your setup |
-| [Hammer Fundamentals](./Hammer-Fundamentals.md) | Core concepts — `HParser`, `H_RULE`, data types, `h_parse()`, combinator overview |
-| [Hammer Quick Reference](./Hammer-Quick-Reference.md) | Cheat sheet of every Hammer function and macro |
+1. [Getting Started](Getting-Started) - Install Hammer and verify your setup.
+2. [Hammer Fundamentals](Hammer-Fundamentals) - Core concepts: `HParser`, `H_RULE`, data types, combinators.
+3. Pick an example (start with [NTP](NTP-Overview)) and follow it page by page.
+4. Keep the [Quick Reference](Hammer-Quick-Reference) open as a companion.
+
+If you already know the basics, jump straight to an example or use the [Quick Reference](Hammer-Quick-Reference) to look up specific functions.
 
 ---
 
 ## Protocol Examples
 
-Each example walks you through a complete, working parser for a real network protocol. The Hammer concepts are taught in context — you'll see exactly how each combinator is used and why.
+Each example walks through a complete, working parser for a real network protocol.
 
-| Protocol | Difficulty | Concepts Covered |
-|----------|------------|------------------|
-| [NTP (Network Time Protocol)](./NTP-Overview.md) | Beginner–Intermediate | `h_bits`, `h_int_range`, `h_sequence`, `h_choice`, `h_many`, `h_put_value`, `h_length_value`, `h_action`, `H_ARULE`, parse tree walking |
+| Protocol | Difficulty | Status |
+|----------|------------|--------|
+| [NTP (Network Time Protocol)](NTP-Overview) | Beginner | Complete |
+| [DNS (Domain Name System)](DNS-Overview) | Intermediate | Coming Soon |
+| [TFTP (Trivial File Transfer Protocol)](TFTP-Overview) | Beginner | Coming Soon |
 
-> **Want to add a new protocol example?** See [Adding a New Example](./Adding-a-New-Example.md) for guidelines and a template.
-
----
-
-## How to Use This Wiki
-
-**If you're new to Hammer:**
-
-1. Read [Getting Started](./Getting-Started.md) to install Hammer.
-2. Read [Hammer Fundamentals](./Hammer-Fundamentals.md) for the mental model.
-3. Pick an example (start with [NTP](./NTP-Overview.md)) and follow it page by page.
-4. Keep the [Quick Reference](./Hammer-Quick-Reference.md) open as a companion.
-
-**If you already know Hammer basics:**
-
-Jump straight to an example, or use the [Quick Reference](./Hammer-Quick-Reference.md) to look up specific functions.
+> **Want to add a new protocol example?** See [Adding a New Example](Adding-a-New-Example).
 
 ---
 
-> **Tip:** Use the [sidebar](./_Sidebar.md) to navigate between pages, or follow the "Next" / "Previous" links at the bottom of each page.
+> **Tip:** Use the sidebar to navigate between pages, or follow the "Next" / "Previous" links at the bottom of each page.

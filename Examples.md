@@ -1,16 +1,16 @@
 # Protocol Examples
 
-Each example walks you through building a complete, working parser for a real network protocol using Hammer. The examples are self-contained — each one introduces Hammer concepts as they're needed, with links back to the [Fundamentals](./Hammer-Fundamentals.md) and [Quick Reference](./Hammer-Quick-Reference.md) for deeper explanation.
+Each example walks through building a complete, working parser for a real network protocol using Hammer. The examples are self-contained and introduce Hammer concepts as they're needed, with links back to the [Fundamentals](Hammer-Fundamentals) and [Quick Reference](Hammer-Quick-Reference) for more detail.
 
 ---
 
 ## Available Examples
 
-### [NTP (Network Time Protocol)](./NTP-Overview.md)
+### [NTP (Network Time Protocol)](NTP-Overview)
 
 | | |
 |-|-|
-| **Difficulty** | Beginner–Intermediate |
+| **Difficulty** | Beginner |
 | **Source** | [`ntp.c`](../ntp.c), [`hex.c`](../hex.c), [`main.c`](../main.c) |
 | **Packet size** | 48 bytes minimum, variable with extensions |
 | **What you'll build** | A validator for NTP packets (RFC 5905) |
@@ -31,26 +31,36 @@ Each example walks you through building a complete, working parser for a real ne
 
 **Pages:**
 
-1. [NTP Overview](./NTP-Overview.md) — Protocol intro, project structure, quick start
-2. [Parsing the Header](./NTP-Parsing-the-Header.md) — `h_bits`, `h_int_range`, `h_sequence`
-3. [Parsing Data Fields](./NTP-Parsing-Data-Fields.md) — Timestamps, fixed-point numbers
-4. [Extension Fields and MAC](./NTP-Extension-Fields-and-MAC.md) — `h_put_value`, `h_length_value`, `h_many`
-5. [Assembling the Parser](./NTP-Assembling-the-Parser.md) — `h_choice`, `h_left`, `h_end_p`
-6. [Hex Input Preprocessing](./NTP-Hex-Input-Preprocessing.md) — `h_ch_range`, `h_repeat_n`, `H_ARULE`
-7. [Running and Testing](./NTP-Running-and-Testing.md) — Build, run, test with real packets
+1. [NTP Overview](NTP-Overview) - Protocol intro, project structure, quick start
+2. [Parsing the Header](NTP-Parsing-the-Header) - `h_bits`, `h_int_range`, `h_sequence`
+3. [Parsing Data Fields](NTP-Parsing-Data-Fields) - Timestamps, fixed-point numbers
+4. [Extension Fields and MAC](NTP-Extension-Fields-and-MAC) - `h_put_value`, `h_length_value`, `h_many`
+5. [Assembling the Parser](NTP-Assembling-the-Parser) - `h_choice`, `h_left`, `h_end_p`
+6. [Hex Input Preprocessing](NTP-Hex-Input-Preprocessing) - `h_ch_range`, `h_repeat_n`, `H_ARULE`
+7. [Running and Testing](NTP-Running-and-Testing) - Build, run, test with real packets
+
+---
+
+### [DNS (Domain Name System)](DNS-Overview) *(Coming Soon)*
+
+| | |
+|-|-|
+| **Difficulty** | Intermediate |
+| **Packet size** | Variable |
+| **What you'll build** | A parser for DNS query and response packets (RFC 1035) |
+
+---
+
+### [TFTP (Trivial File Transfer Protocol)](TFTP-Overview) *(Coming Soon)*
+
+| | |
+|-|-|
+| **Difficulty** | Beginner |
+| **Packet size** | Variable (up to 516 bytes for data packets) |
+| **What you'll build** | A parser for TFTP request and data packets (RFC 1350) |
 
 ---
 
 ## Adding Your Own Example
 
-Have a protocol you'd like to parse with Hammer? See [Adding a New Example](./Adding-a-New-Example.md) for a template and guidelines.
-
-<!-- 
-## Future Examples (planned)
-
-### DNS
-- TBD
-
-### ICMP  
-- TBD
--->
+Have a protocol you'd like to parse with Hammer? See [Adding a New Example](Adding-a-New-Example) for a template and guidelines.
