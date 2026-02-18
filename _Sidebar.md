@@ -1,7 +1,5 @@
 ### [Home](Home)
 
----
-
 **Learn Hammer**
 
 1. [Getting Started](Getting-Started)
