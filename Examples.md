@@ -1,5 +1,3 @@
-# Protocol Examples
-
 Each example walks through building a complete, working parser for a real network protocol using Hammer. The examples are self-contained and introduce Hammer concepts as they're needed, with links back to the [Fundamentals](Hammer-Fundamentals) and [Quick Reference](Hammer-Quick-Reference) for more detail.
 
 ---

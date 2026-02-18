@@ -1,5 +1,3 @@
-# NTP: Parsing the Header
-
 The NTP header is the first 32 bits of every NTP packet. It packs six fields into a single 4-byte row, three of which are *sub-byte* (fewer than 8 bits). This makes it a good place to learn `h_bits`, `h_int_range`, and `h_sequence`.
 
 > **Source file:** [`ntp.c`](../ntp.c), lines 11-20

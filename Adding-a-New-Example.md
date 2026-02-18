@@ -1,5 +1,3 @@
-# Adding a New Example
-
 Want to add a parser for another protocol? This page provides a template and guidelines to keep examples consistent.
 
 ---

@@ -1,5 +1,3 @@
-# NTP: Running and Testing
-
 How to build, run, and test the NTP parser with both real captured packets and hand-crafted test inputs.
 
 ---

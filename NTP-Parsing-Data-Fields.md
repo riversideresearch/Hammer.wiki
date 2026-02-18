@@ -1,5 +1,3 @@
-# NTP: Parsing Data Fields
-
 After the 4-byte [header](NTP-Parsing-the-Header), every NTP packet contains a fixed block of data fields: Root Delay, Root Dispersion, Reference Identifier, and four 64-bit timestamps. This page shows how to parse them and group everything into a single `essential_fields` rule.
 
 > **Source file:** [`ntp.c`](../ntp.c), lines 22-32

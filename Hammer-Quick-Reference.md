@@ -1,5 +1,3 @@
-# Hammer Quick Reference
-
 Cheat sheet of every Hammer function and macro used in this wiki's examples, organized by category. Links jump to the page where each one is explained.
 
 ---

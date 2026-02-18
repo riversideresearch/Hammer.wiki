@@ -1,5 +1,3 @@
-# NTP: Extension Fields and MAC
-
 This is the most advanced section of the NTP example. NTP packets can optionally include **extension fields** (variable-length, zero or more) and a **MAC** (message authentication code). Parsing these requires new combinators: `h_put_value`, `h_free_value`, `h_action`, `h_length_value`, and `h_many`.
 
 > **Source file:** [`ntp.c`](../ntp.c), lines 34-47

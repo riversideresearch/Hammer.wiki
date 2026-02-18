@@ -1,5 +1,3 @@
-# Example: NTP (Network Time Protocol)
-
 This example builds a complete parser for NTP packets (RFC 5905) using Hammer. By the end you'll have a working validator that accepts or rejects raw NTP packets, and you'll have used most of Hammer's key combinators along the way.
 
 > **Prerequisites:** Make sure you've completed [Getting Started](Getting-Started) and have Hammer installed.

@@ -1,5 +1,3 @@
-# Getting Started
-
 Install the Hammer parsing combinator library and verify your setup. Once done, you can dive into any of the [protocol examples](Examples).
 
 ---

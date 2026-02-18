@@ -1,5 +1,3 @@
-# NTP: Assembling the Complete Parser
-
 We've built parsers for every component of an NTP packet: the [header](NTP-Parsing-the-Header), the [data fields](NTP-Parsing-Data-Fields), the [extension fields, and the MAC](NTP-Extension-Fields-and-MAC). Now we wire them together into a complete parser and connect it to `main()`.
 
 > **Source file:** [`ntp.c`](../ntp.c), lines 49-57 and [`main.c`](../main.c)

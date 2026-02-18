@@ -1,5 +1,3 @@
-# Hammer Fundamentals
-
 These are the core building blocks of the Hammer library. Everything you build with Hammer uses these primitives, regardless of the protocol.
 
 ---

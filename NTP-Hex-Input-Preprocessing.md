@@ -1,5 +1,3 @@
-# NTP: Hex Input Preprocessing
-
 This page covers a bonus parser in [`hex.c`](../hex.c) that demonstrates additional Hammer techniques: parsing character-level input with `h_ch_range`, exact repetition with `h_repeat_n`, and semantic actions with `H_ARULE`. While the current `main.c` reads raw binary input directly, this hex parser shows Hammer's versatility beyond binary protocols.
 
 > **Source file:** [`hex.c`](../hex.c)
