@@ -1,4 +1,4 @@
-### [Home](Home)
+**[Home](Home)**
 
 **Learn Hammer**
 
@@ -27,7 +27,7 @@
 
 1. [TFTP Overview](TFTP-Overview)
 
-**Reference**
+**References**
 
 - [Hammer Quick Reference](Hammer-Quick-Reference)
 - [Adding a New Example](Adding-a-New-Example)
