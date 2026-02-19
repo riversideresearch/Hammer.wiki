@@ -39,13 +39,33 @@ Each example walks through building a complete, working parser for a real networ
 
 ---
 
-### [DNS (Domain Name System)](DNS-Overview) *(Coming Soon)*
+### [DNS (Domain Name System)](DNS-Overview)
 
 | | |
 |-|-|
 | **Difficulty** | Intermediate |
-| **Packet size** | Variable |
-| **What you'll build** | A parser for DNS query and response packets (RFC 1035) |
+| **Source** | [`dns.c`](../dns.c), [`dns.h`](../dns.h), [`main.c`](../main.c) |
+| **Packet size** | 12-byte header + variable-length body|
+| **What you'll build** | A structural validator for DNS query and response packets [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035) |
+
+**Hammer concepts covered**
+| Concept | Combinator | What DNS Teaches You |
+|---------|-----------|----------------------|
+| Sub-byte fields | `h_bits` | Parsing packed DNS flag bits (QR, Opcode, AA, etc.) |
+| Grammar-level invariants | `h_attr_bool` | Enforcing reserved Z bits = 0, validating TYPE/CLASS |
+| Ordered fields | `h_sequence` | Composing header and resource record structure |
+| Alternatives | `h_choice` | Handling label-only, pointer-only, and label+pointer names |
+| Length-prefixed data | `h_length_value` | Parsing labels and RDATA fields |
+| Context-driven parsing | `h_action` | Storing header counts for body parsing |
+| Position awareness | `h_tell` | Validating compression pointer offsets |
+| Failure propagation | (automatic) | Rejecting malformed packets immediately |
+
+**Pages**
+1. [DNS Overview](DNS-Overview) - Protocol intro, project structure, quick start
+2. [Parsing the Header](DNS-Parsing-the-Header) - `h_bits`, `h_attr_bool`, `h_sequence`
+3. [Parsing the Body](DNS-Parsing-Data-Fields) - Labels, compression pointers, `h_length_value`, `h_repeat_n`
+4. [Assembling the Parser](DNS-Assembling-the-Parser) - Context wiring via `DNSContext`, `h_parse` flow
+5. [Running and Testing](DNS-Running-and-Testing) - Manual testing and automated suite with `runtests.py`
 
 ---
 

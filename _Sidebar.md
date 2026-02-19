@@ -19,9 +19,13 @@
 6. [Hex Input Preprocessing](NTP-Hex-Input-Preprocessing)
 7. [Running and Testing](NTP-Running-and-Testing)
 
-**DNS** *(Coming Soon)*
+**DNS** 
 
 1. [DNS Overview](DNS-Overview)
+2. [Parsing the Header](DNS-Parsing-the-Header)
+3. [Parsing the Body](DNS-Parsing-the-Body)
+5. [Assembling the Parser](DNS-Assembling-the-Parser)
+7. [Running and Testing](DNS-Running-and-Testing)
 
 **TFTP** *(Coming Soon)*
 
