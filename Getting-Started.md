@@ -15,15 +15,13 @@ Install the Hammer parsing combinator library and verify your setup. Once done, 
 
 ## Installing Hammer
 
-Hammer must be built from source. It is not in most system package managers.
+Hammer must be built from source. It is not in most system package managers (yet).
 
 ### 1. Install SCons
 
 ```bash
-pip install scons
+sudo apt install scons
 ```
-
-Or use your system package manager (`apt install scons`, `brew install scons`, etc.).
 
 ### 2. Clone and build Hammer
 
