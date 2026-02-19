@@ -24,7 +24,7 @@ Every file that uses Hammer needs these headers:
 #include <hammer/glue.h>     // Convenience macros: H_RULE, H_ARULE, H_MAKE_UINT, etc.
 ```
 
-[`hammer.h`](https://github.com/UpstandingHackers/hammer/blob/master/src/hammer.h) provides the combinator functions. [`glue.h`](https://github.com/UpstandingHackers/hammer/blob/master/src/glue.h) provides macros that reduce boilerplate.
+[`hammer.h`](https://github.com/riversideresearch/hammer/blob/microhammer/src/hammer.h) provides the combinator functions. [`glue.h`](https://github.com/riversideresearch/hammer/blob/microhammer/src/hammer.h) provides macros that reduce boilerplate.
 
 ---
 
@@ -66,17 +66,17 @@ We use `H_RULE` throughout this wiki.
 
 Hammer provides parsers for standard integer types. Each one consumes the appropriate number of bits from the input.
 
-| Parser | Bits | Signed? | Notes |
-|--------|------|---------|-------|
-| `h_bits(n, signed)` | *n* | configurable | Parse exactly *n* bits. The `signed` parameter is a `bool`. |
-| `h_int8()` | 8 | yes | |
-| `h_uint8()` | 8 | no | |
-| `h_int16()` | 16 | yes | |
-| `h_uint16()` | 16 | no | |
-| `h_int32()` | 32 | yes | |
-| `h_uint32()` | 32 | no | |
-| `h_int64()` | 64 | yes | |
-| `h_uint64()` | 64 | no | |
+| Parser              | Bits | Signed?      | Notes                                                       |
+| ------------------- | ---- | ------------ | ----------------------------------------------------------- |
+| `h_bits(n, signed)` | *n*  | configurable | Parse exactly *n* bits. The `signed` parameter is a `bool`. |
+| `h_int8()`          | 8    | yes          |                                                             |
+| `h_uint8()`         | 8    | no           |                                                             |
+| `h_int16()`         | 16   | yes          |                                                             |
+| `h_uint16()`        | 16   | no           |                                                             |
+| `h_int32()`         | 32   | yes          |                                                             |
+| `h_uint32()`        | 32   | no           |                                                             |
+| `h_int64()`         | 64   | yes          |                                                             |
+| `h_uint64()`        | 64   | no           |                                                             |
 
 ### Example
 
@@ -98,11 +98,11 @@ Once you've built a parser, run it with `h_parse()`:
 HParseResult *result = h_parse(parser, input_bytes, input_length);
 ```
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `parser` | `HParser *` | The parser to run |
-| `input_bytes` | `const uint8_t *` | Pointer to the raw input data |
-| `input_length` | `size_t` | Number of bytes in the input |
+| Parameter      | Type              | Description                   |
+| -------------- | ----------------- | ----------------------------- |
+| `parser`       | `HParser *`       | The parser to run             |
+| `input_bytes`  | `const uint8_t *` | Pointer to the raw input data |
+| `input_length` | `size_t`          | Number of bytes in the input  |
 
 ### Return Value
 
@@ -128,35 +128,35 @@ Here's a preview of the most important combinators. Each one is covered in detai
 
 ### Sequencing and Structure
 
-| Combinator | Purpose | Example Usage |
-|------------|---------|---------------|
-| `h_sequence(a, b, ..., NULL)` | Match `a` then `b` then ... in order | [NTP Header](NTP-Parsing-the-Header) |
-| `h_many(p)` | Match `p` zero or more times | [NTP Extensions](NTP-Extension-Fields-and-MAC) |
-| `h_repeat_n(p, n)` | Match `p` exactly `n` times | [NTP Hex Preprocessing](NTP-Hex-Input-Preprocessing) |
+| Combinator                    | Purpose                              | Example Usage                                        |
+| ----------------------------- | ------------------------------------ | ---------------------------------------------------- |
+| `h_sequence(a, b, ..., NULL)` | Match `a` then `b` then ... in order | [NTP Header](NTP-Parsing-the-Header)                 |
+| `h_many(p)`                   | Match `p` zero or more times         | [NTP Extensions](NTP-Extension-Fields-and-MAC)       |
+| `h_repeat_n(p, n)`            | Match `p` exactly `n` times          | [NTP Hex Preprocessing](NTP-Hex-Input-Preprocessing) |
 
 ### Choice and Filtering
 
-| Combinator | Purpose | Example Usage |
-|------------|---------|---------------|
-| `h_choice(a, b, ..., NULL)` | Try `a`; if it fails, try `b`; ... | [NTP Assembling](NTP-Assembling-the-Parser) |
-| `h_int_range(p, lo, hi)` | Match `p` only if its value is in `[lo, hi]` | [NTP Header](NTP-Parsing-the-Header) |
-| `h_left(a, b)` | Match `a` then `b`, keep only `a`'s result | [NTP Assembling](NTP-Assembling-the-Parser) |
-| `h_end_p()` | Assert end of input (consumes nothing) | [NTP Assembling](NTP-Assembling-the-Parser) |
+| Combinator                  | Purpose                                      | Example Usage                               |
+| --------------------------- | -------------------------------------------- | ------------------------------------------- |
+| `h_choice(a, b, ..., NULL)` | Try `a`; if it fails, try `b`; ...           | [NTP Assembling](NTP-Assembling-the-Parser) |
+| `h_int_range(p, lo, hi)`    | Match `p` only if its value is in `[lo, hi]` | [NTP Header](NTP-Parsing-the-Header)        |
+| `h_left(a, b)`              | Match `a` then `b`, keep only `a`'s result   | [NTP Assembling](NTP-Assembling-the-Parser) |
+| `h_end_p()`                 | Assert end of input (consumes nothing)       | [NTP Assembling](NTP-Assembling-the-Parser) |
 
 ### Character Matching
 
-| Combinator | Purpose | Example Usage |
-|------------|---------|---------------|
+| Combinator           | Purpose                           | Example Usage                                        |
+| -------------------- | --------------------------------- | ---------------------------------------------------- |
 | `h_ch_range(lo, hi)` | Match a single byte in `[lo, hi]` | [NTP Hex Preprocessing](NTP-Hex-Input-Preprocessing) |
 
 ### Data-Dependent Parsing
 
-| Combinator | Purpose | Example Usage |
-|------------|---------|---------------|
-| `h_put_value(p, name)` | Parse with `p` and store the result under `name` | [NTP Extensions](NTP-Extension-Fields-and-MAC) |
-| `h_free_value(name)` | Retrieve a stored value (and free the binding) | [NTP Extensions](NTP-Extension-Fields-and-MAC) |
-| `h_length_value(len, p)` | Use `len`'s result as a count, then parse `p` that many times | [NTP Extensions](NTP-Extension-Fields-and-MAC) |
-| `h_action(p, fn, user_data)` | Parse with `p`, then transform the result with `fn` | [NTP Extensions](NTP-Extension-Fields-and-MAC) |
+| Combinator                   | Purpose                                                       | Example Usage                                  |
+| ---------------------------- | ------------------------------------------------------------- | ---------------------------------------------- |
+| `h_put_value(p, name)`       | Parse with `p` and store the result under `name`              | [NTP Extensions](NTP-Extension-Fields-and-MAC) |
+| `h_free_value(name)`         | Retrieve a stored value (and free the binding)                | [NTP Extensions](NTP-Extension-Fields-and-MAC) |
+| `h_length_value(len, p)`     | Use `len`'s result as a count, then parse `p` that many times | [NTP Extensions](NTP-Extension-Fields-and-MAC) |
+| `h_action(p, fn, user_data)` | Parse with `p`, then transform the result with `fn`           | [NTP Extensions](NTP-Extension-Fields-and-MAC) |
 
 ---
 

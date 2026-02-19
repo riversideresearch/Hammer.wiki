@@ -26,7 +26,7 @@ sudo apt install scons
 ### 2. Clone and build Hammer
 
 ```bash
-git clone https://github.com/UpstandingHackers/hammer.git
+git clone https://github.com/riversideresearch/hammer.git
 cd hammer
 scons
 sudo scons install

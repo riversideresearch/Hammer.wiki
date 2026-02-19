@@ -1,4 +1,4 @@
-This wiki teaches you how to use the [Hammer](https://github.com/UpstandingHackers/hammer) parsing combinator library by building real protocol parsers in C. Hammer lets you **declare** what valid binary input looks like and handles the low-level parsing for you.
+This wiki teaches you how to use the [Hammer](https://github.com/riversideresearch/hammer) parsing combinator library by building real protocol parsers in C. Hammer lets you **declare** what valid binary input looks like and handles the low-level parsing for you.
 
 ---
 
