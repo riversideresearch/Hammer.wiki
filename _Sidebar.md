@@ -30,4 +30,6 @@
 **References**
 
 - [Hammer Quick Reference](Hammer-Quick-Reference)
+- [Unit Testing](Unit-Testing)
+- [Extending Hammer](Extending-Hammer)
 - [Adding a New Example](Adding-a-New-Example)
