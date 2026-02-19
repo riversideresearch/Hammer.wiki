@@ -47,7 +47,7 @@ NTP synchronizes clocks across networks. Every NTP message follows this structur
 |                       Key Identifier (optional)               |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                                               |
-|                    Message Digest (128, optional)              |
+|                    Message Digest (128, optional)             |
 |                                                               |
 |                                                               |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
