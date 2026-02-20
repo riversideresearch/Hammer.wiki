@@ -9,7 +9,7 @@ Each example walks through building a complete, working parser for a real networ
 | | |
 |-|-|
 | **Difficulty** | Beginner |
-| **Source** | [`ntp.c`](../ntp.c), [`hex.c`](../hex.c), [`main.c`](../main.c) |
+| **Source** | [`ntp.c`](../examples/ntp/ntp.c), [`hex.c`](../examples/ntp/hex.c), [`main.c`](../examples/ntp/main.c) |
 | **Packet size** | 48 bytes minimum, variable with extensions |
 | **What you'll build** | A validator for NTP packets (RFC 5905) |
 
@@ -44,11 +44,12 @@ Each example walks through building a complete, working parser for a real networ
 | | |
 |-|-|
 | **Difficulty** | Intermediate |
-| **Source** | [`dns.c`](../dns.c), [`dns.h`](../dns.h), [`main.c`](../main.c) |
+| **Source** | [`dns.c`](../examples/dns/dns.c), [`dns.h`](../examples/dns/dns.h), [`main.c`](../examples/dns/main.c), [`parser_api.c`](../examples/dns/parser_api.c) |
 | **Packet size** | 12-byte header + variable-length body|
 | **What you'll build** | A structural validator for DNS query and response packets [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035) |
 
-**Hammer concepts covered**
+**Hammer concepts covered:**
+
 | Concept | Combinator | What DNS Teaches You |
 |---------|-----------|----------------------|
 | Sub-byte fields | `h_bits` | Parsing packed DNS flag bits (QR, Opcode, AA, etc.) |
@@ -60,10 +61,11 @@ Each example walks through building a complete, working parser for a real networ
 | Position awareness | `h_tell` | Validating compression pointer offsets |
 | Failure propagation | (automatic) | Rejecting malformed packets immediately |
 
-**Pages**
+**Pages:**
+
 1. [DNS Overview](DNS-Overview) - Protocol intro, project structure, quick start
 2. [Parsing the Header](DNS-Parsing-the-Header) - `h_bits`, `h_attr_bool`, `h_sequence`
-3. [Parsing the Body](DNS-Parsing-Data-Fields) - Labels, compression pointers, `h_length_value`, `h_repeat_n`
+3. [Parsing the Body](DNS-Parsing-the-Body) - Labels, compression pointers, `h_length_value`, `h_repeat_n`
 4. [Assembling the Parser](DNS-Assembling-the-Parser) - Context wiring via `DNSContext`, `h_parse` flow
 5. [Running and Testing](DNS-Running-and-Testing) - Manual testing and automated suite with `runtests.py`
 

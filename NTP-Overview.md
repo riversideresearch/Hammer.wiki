@@ -71,7 +71,7 @@ NTP exercises a wide range of Hammer features:
 ## Project Structure
 
 ```
-ntp_parser/
+examples/ntp/
 ├── main.c          # Entry point: reads input and runs the parser
 ├── ntp.c           # NTP protocol grammar defined with Hammer
 ├── hex.c           # Hex-string-to-bytes preprocessing parser
@@ -84,9 +84,9 @@ ntp_parser/
 
 | File | Role |
 |------|------|
-| [`main.c`](../main.c) | Entry point. Reads input (stdin or file), calls `ntpParser()`, prints result. |
-| [`ntp.c`](../ntp.c) | Defines the NTP protocol grammar using Hammer combinators. This is where the parsing logic lives. |
-| [`hex.c`](../hex.c) | Utility parser that converts hex-encoded strings into raw bytes. |
+| [`main.c`](../examples/ntp/main.c) | Entry point. Reads input (stdin or file), calls `ntpParser()`, prints result. |
+| [`ntp.c`](../examples/ntp/ntp.c) | Defines the NTP protocol grammar using Hammer combinators. This is where the parsing logic lives. |
+| [`hex.c`](../examples/ntp/hex.c) | Utility parser that converts hex-encoded strings into raw bytes. |
 
 `main.c` pulls in the other files with `#include`:
 

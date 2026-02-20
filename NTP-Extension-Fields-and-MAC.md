@@ -1,6 +1,6 @@
 This is the most advanced section of the NTP example. NTP packets can optionally include **extension fields** (variable-length, zero or more) and a **MAC** (message authentication code). Parsing these requires new combinators: `h_put_value`, `h_free_value`, `h_action`, `h_length_value`, and `h_many`.
 
-> **Source file:** [`ntp.c`](../ntp.c), lines 34-47
+> **Source file:** [`ntp.c`](../examples/ntp/ntp.c), lines 34-47
 >
 > **Hammer concepts:** [`h_put_value`](Hammer-Quick-Reference#data-dependent-parsing) · [`h_free_value`](Hammer-Quick-Reference#data-dependent-parsing) · [`h_action`](Hammer-Quick-Reference#data-dependent-parsing) · [`h_length_value`](Hammer-Quick-Reference#data-dependent-parsing) · [`h_many`](Hammer-Quick-Reference#sequencing-and-repetition)
 
@@ -97,7 +97,7 @@ The stored length includes the 4-byte header (Field Type + Length), but we only 
 | `action_fn` | `HParsedToken *(*)(const HParseResult *, void *)` | A C function that transforms the parse result |
 | `user_data` | `void *` | Optional data passed to `action_fn` (usually `NULL`) |
 
-The action function receives the parse result and returns a new `HParsedToken`. From [`ntp.c`](../ntp.c):
+The action function receives the parse result and returns a new `HParsedToken`. From [`ntp.c`](../examples/ntp/ntp.c):
 
 ```c
 HParsedToken *opt_ext_len(const HParseResult *p, void *user_data) {

@@ -1,6 +1,6 @@
-This page covers a bonus parser in [`hex.c`](../hex.c) that demonstrates additional Hammer techniques: parsing character-level input with `h_ch_range`, exact repetition with `h_repeat_n`, and semantic actions with `H_ARULE`. While the current `main.c` reads raw binary input directly, this hex parser shows Hammer's versatility beyond binary protocols.
+This page covers a bonus parser in [`hex.c`](../examples/ntp/hex.c) that demonstrates additional Hammer techniques: parsing character-level input with `h_ch_range`, exact repetition with `h_repeat_n`, and semantic actions with `H_ARULE`. While the current `main.c` reads raw binary input directly, this hex parser shows Hammer's versatility beyond binary protocols.
 
-> **Source file:** [`hex.c`](../hex.c)
+> **Source file:** [`hex.c`](../examples/ntp/hex.c)
 >
 > **Hammer concepts:** [`h_ch_range`](Hammer-Quick-Reference#character-matching) · [`h_repeat_n`](Hammer-Quick-Reference#sequencing-and-repetition) · [`H_ARULE`](Hammer-Quick-Reference#macros-from-glueh) · [parse tree manipulation](Hammer-Quick-Reference#parse-tree-manipulation-for-action-functions)
 

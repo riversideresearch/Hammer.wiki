@@ -1,9 +1,7 @@
-# Running and Testing
-
-Once you’ve built the DNS validator, the next step is to **prove it behaves like a strict grammar checker**:
+Once you've built the DNS validator, the next step is to **prove it behaves like a strict grammar checker**:
 
 - **Good packets** should be accepted (`Packet Passed`)
-- **Bad packets** should be rejected (`Packet Failed` / “Bad header/body”)
+- **Bad packets** should be rejected (`Packet Failed`)
 
 This project supports two workflows:
 
@@ -20,19 +18,23 @@ This project supports two workflows:
 ```
 .
 ├── Makefile
+├── main.c
 ├── dns.c
 ├── dns.h
-├── main.c
-└── tests
-    ├── bad_packets/
-    ├── good_packets/
-    └── runtests.py
+├── parser_api.c
+├── parser_api.h
+├── tests/
+│   ├── good_packets/
+│   ├── bad_packets/
+│   └── runtests.py
+└── real_traffic/
 ```
 
 The test suite is intentionally split into:
 
 - `tests/good_packets/` — packets expected to be accepted
 - `tests/bad_packets/` — packets expected to be rejected
+- `real_traffic/` — captured real DNS packets (also tested by the runner)
 
 ---
 
@@ -44,7 +46,7 @@ From the project root:
 make
 ```
 
-This should produce the `dns_parser` executable in the project root.
+This should produce the `dnsparser` executable in the project root.
 
 ---
 
@@ -57,7 +59,7 @@ Manual testing is the fastest way to debug one specific failure.
 From the project root:
 
 ```bash
-./dns_parser tests/good_packets/1q_pass.bin
+./dnsparser tests/good_packets/1q_pass.bin
 ```
 
 Expected output:
@@ -69,27 +71,14 @@ Packet Passed
 ### Run a known-bad packet
 
 ```bash
-./dns_parser tests/bad_packets/truncated_header.bin
+./dnsparser tests/bad_packets/truncated_header.bin
 ```
 
-Expected output (one of these forms depending on where it fails):
-
-```
-Bad header, Packet Failed
-```
-
-or
-
-```
-Bad body, Packet Failed
-```
-
-or
+Expected output:
 
 ```
 Packet Failed
 ```
-
 
 ---
 
@@ -103,6 +92,8 @@ The repository includes a Python script that runs all packets in both directorie
   - expects `"Packet Passed"`
 - Runs every file in `tests/bad_packets/`
   - expects rejection (anything that is not `"Packet Passed"`)
+- Runs every file in `real_traffic/`
+  - expects `"Packet Passed"`
 
 The output is reported as:
 
@@ -129,6 +120,10 @@ Testing good packets...
 Testing bad packets...
 [PASS] (packet rejected) bad_packets/truncated_header.bin
 ...
+
+Testing real packets
+[PASS] (packet accepted) ../real_traffic/dns_packet_0.bin
+...
 ```
 
 ---
@@ -145,6 +140,7 @@ Good packets are designed to exercise valid grammar variations, such as:
 - Pointer-only names (`C0 0C` form)
 - Label + pointer names (`03 'www' C0 0C` form)
 - Mixed sections (answers + authorities + additionals)
+- AAAA queries and uppercase labels
 
 ### Bad packets (reject)
 
@@ -174,17 +170,15 @@ Bad packets are designed to trigger specific invariants, such as:
 - **Invalid flags**
   - `invalid_qr_flag.bin`
 
-
 ---
 
 ## Troubleshooting
 
-### “Everything fails”
+### "Everything fails"
 Common causes:
 
-- You didn’t run `make` first
-- You’re running from the wrong working directory (the script assumes it’s run inside `tests/`)
-
+- You didn't run `make` first
+- You're running from the wrong working directory (the script assumes it's run inside `tests/` and looks for `../dnsparser`)
 
 ---
 
@@ -193,7 +187,7 @@ Common causes:
 | Task | Command |
 |------|---------|
 | Build | `make` |
-| Run one packet | `./dns_parser tests/good_packets/<file>.bin` |
+| Run one packet | `./dnsparser tests/good_packets/<file>.bin` |
 | Run all tests | `cd tests && python3 runtests.py` |
 
 When everything is correct, all good packets are accepted and all bad packets are rejected — giving you a repeatable regression suite for future parser changes.

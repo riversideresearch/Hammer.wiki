@@ -1,5 +1,3 @@
-# Parsing the Header
-
 The DNS header is the first **12 bytes** of every DNS message. It contains a 16-bit transaction ID, a packed 16-bit flags field (with several *sub-byte* fields), and four 16-bit counters that determine how many records appear in the body.
 
 This makes the header a great place to practice:

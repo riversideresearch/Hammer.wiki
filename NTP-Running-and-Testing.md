@@ -141,7 +141,7 @@ Expected: **`Packet rejected`** - not enough data for the mandatory fields.
 
 ## Capturing Your Own NTP Packets
 
-To test with real network traffic, follow the steps in [`packet/steps.md`](../packet/steps.md):
+To test with real network traffic, follow the steps in [`packet/steps.md`](../examples/ntp/packet/steps.md):
 
 ### 1. Capture an NTP packet
 

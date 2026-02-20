@@ -1,6 +1,6 @@
 We've built parsers for every component of an NTP packet: the [header](NTP-Parsing-the-Header), the [data fields](NTP-Parsing-Data-Fields), the [extension fields, and the MAC](NTP-Extension-Fields-and-MAC). Now we wire them together into a complete parser and connect it to `main()`.
 
-> **Source file:** [`ntp.c`](../ntp.c), lines 49-57 and [`main.c`](../main.c)
+> **Source file:** [`ntp.c`](../examples/ntp/ntp.c), lines 49-57 and [`main.c`](../examples/ntp/main.c)
 >
 > **Hammer concepts:** [`h_choice`](Hammer-Quick-Reference#choice-and-filtering) · [`h_left`](Hammer-Quick-Reference#choice-and-filtering) · [`h_end_p`](Hammer-Quick-Reference#choice-and-filtering)
 
@@ -71,7 +71,7 @@ There's already an `h_end_p()` inside each type. The outer one is a **defensive 
 
 ## The Complete `ntpParser()` Function
 
-The entire parser definition from [`ntp.c`](../ntp.c):
+The entire parser definition from [`ntp.c`](../examples/ntp/ntp.c):
 
 ```c
 HParsedToken *opt_ext_len(const HParseResult *p, void *user_data) {
@@ -134,7 +134,7 @@ HParser *ntpParser() {
 
 ## Wiring Into `main()`
 
-[`main.c`](../main.c) is intentionally simple. It reads raw bytes, runs the parser, and prints the result:
+[`main.c`](../examples/ntp/main.c) is intentionally simple. It reads raw bytes, runs the parser, and prints the result:
 
 ```c
 #include "hex.c"

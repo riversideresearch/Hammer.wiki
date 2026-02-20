@@ -1,6 +1,6 @@
 The NTP header is the first 32 bits of every NTP packet. It packs six fields into a single 4-byte row, three of which are *sub-byte* (fewer than 8 bits). This makes it a good place to learn `h_bits`, `h_int_range`, and `h_sequence`.
 
-> **Source file:** [`ntp.c`](../ntp.c), lines 11-20
+> **Source file:** [`ntp.c`](../examples/ntp/ntp.c), lines 11-20
 >
 > **Hammer concepts:** [`h_bits`](Hammer-Quick-Reference#data-type-parsers) · [`h_int_range`](Hammer-Quick-Reference#choice-and-filtering) · [`h_sequence`](Hammer-Quick-Reference#sequencing-and-repetition)
 
@@ -118,7 +118,7 @@ If **any** step fails (e.g., `version` is 7, which is outside 1-4), the entire `
 
 ## Complete Header Code
 
-Putting it all together, from [`ntp.c`](../ntp.c):
+Putting it all together, from [`ntp.c`](../examples/ntp/ntp.c):
 
 ```c
 H_RULE(leap, h_int_range(h_bits(2, false), 0, 3));
