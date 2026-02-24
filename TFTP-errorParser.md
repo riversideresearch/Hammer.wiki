@@ -1,74 +1,92 @@
-# TFTP Error Message
-This page is a subset of the [TFTP wiki](TFTP-Overview).
+ERROR packets (opcode 5) report error conditions during a TFTP transfer. They contain an error code, a human-readable error message, and a terminating zero byte.
 
-Here we will introduce and learn to parse error messages for TFTP.
-
----
-
-### <p style="text-align: center;"><ins>**[RFC](https://www.rfc-editor.org/rfc/rfc1350) Definition**</ins></p>
-
-  
- ``` 
-    ------------------------------------------
-    | 2 bytes |  2 bytes   | string | 1 byte |
-    ------------------------------------------
-    | Opcode  |  ErrorCode | ErrMsg |    0   |
-    ------------------------------------------
- ```
- 
-
-Accoring to the RFC, a read and write request consists of 3 parts:
-* A 2 byte op code which is equal to 5.
-* An error Code which denotes the error, ranges from 0 to 7
-* An error string which describes the error. Written in netascii
-* A zero byte to terminate the string
-
+> **Source file:** `tftp.c`  
+> **Hammer concepts:** `h_int_range` · `h_ch_range` · `h_many1` · `h_sequence`
 
 ---
 
-### <p style="text-align: center;"><ins>**Creating the Parsers**</ins></p>
+## ERROR Packet Layout
 
-#### Op code
-
-```c
-    H_Rule(zbyt, h_int_range(h_uint8(), 5, 5));
 ```
-Valid on a two byte value of 5, invalid in all other situations.
-
-#### Error Code
-
-```c
-    H_RULE(errCode, h_int_range(h_uint16(), 0, 7));
-```
-A valid input for this parser is any 16 bits that has a value of 0 to 7. Anything else is invalid.
-
-#### Zero Byte
-
-```c
-    H_Rule(zbyt, h_int_range(h_uint8(), 0, 0));
+ 2 bytes    2 bytes      string    1 byte
++---------+---------+-----------+------+
+| Opcode  | ErrCode |  ErrMsg   |  0   |
++---------+---------+-----------+------+
 ```
 
-Will parse 8 bits looking for values from 0 to 0. If all 8 bits are 0 then we have a zero byte and the parse is succesful, otherwise fails.
+According to the [RFC](https://www.rfc-editor.org/rfc/rfc1350):
 
-#### Error Message
+- **Opcode** — 2 bytes, value 5
+- **ErrorCode** — 2 bytes, ranges from 0 to 7
+- **ErrMsg** — Variable-length error string in netascii, terminated by a zero byte (`\x00`)
 
-```c
-    H_RULE(validChars, h_ch_range(' ', '~'));
-    H_RULE(frmtChars, h_choice(h_ch_range('\x01','\x04'), 
-        h_ch_range('\x09', '\x0D'), NULL));      
-    H_RULE(errMsg, h_sequence(h_many1(h_choice(validChars, NULL)),  
-        zbyt, NULL));
-```
-For setting up a set of parsers to parse this string, special characters, lower and captical letters, as well as characters related to formatting must all be taken into account.
+---
 
-
-#### Finalized Parser
-
-Below is a parser for validating an Error Message packet
+## Step 1: Opcode
 
 ```c
-    H_RULE(errPacket, h_sequence(opc, errCode, errMsg, NULL));
+H_RULE(opc, h_int_range(h_uint16(), 5, 5));
 ```
-Next [TFTP Assembling The Parser](TFTP-Assembling-the-Parser)
 
-Previous [TFTP Data Parser](TFTP-dataparser)
+This only accepts a value of exactly 5.
+
+---
+
+## Step 2: Error Code
+
+```c
+H_RULE(errCode, h_int_range(h_uint16(), 0, 7));
+```
+
+The RFC defines error codes 0–7. Any value outside this range is invalid.
+
+---
+
+## Step 3: Zero Byte Terminator
+
+```c
+H_RULE(zbyt, h_int_range(h_uint8(), 0, 0));
+```
+
+The error message is terminated by a zero byte, same as in RRQ/WRQ packets.
+
+---
+
+## Step 4: Error Message with `h_ch_range`
+
+The error message is a netascii string. We define parsers for valid characters:
+
+```c
+H_RULE(validChars, h_ch_range(' ', '~'));
+H_RULE(frmtChars, h_choice(h_ch_range('\x01', '\x04'),
+    h_ch_range('\x09', '\x0D'), NULL));
+H_RULE(errMsg, h_sequence(h_many1(h_choice(validChars, frmtChars, NULL)),
+    zbyt, NULL));
+```
+
+`validChars` covers printable ASCII characters (space through tilde). `frmtChars` covers formatting control characters. The message must have at least one character (`h_many1`), followed by the zero byte.
+
+---
+
+## Step 5: Assemble the ERROR Parser
+
+```c
+H_RULE(errPacket, h_sequence(opc, errCode, errMsg, NULL));
+```
+
+---
+
+## Summary
+
+| Concept | Hammer Function | Why It Matters in TFTP |
+|---------|-----------------|------------------------|
+| Exact value match | `h_int_range(p, 5, 5)` | Opcode must be exactly 5 |
+| Bounded range | `h_int_range(p, 0, 7)` | Error codes are 0–7 |
+| Character classes | `h_ch_range` | Error messages use netascii |
+| One or more | `h_many1` | Error message must not be empty |
+
+---
+
+**Next:** [Assembling the Parser](TFTP-Assembling-the-Parser)
+
+**Previous:** [ACK Packets](TFTP-ackPacket)

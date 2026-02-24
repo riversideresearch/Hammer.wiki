@@ -71,13 +71,36 @@ Each example walks through building a complete, working parser for a real networ
 
 ---
 
-### [TFTP (Trivial File Transfer Protocol)](TFTP-Overview) *(Coming Soon)*
+### [TFTP (Trivial File Transfer Protocol)](TFTP-Overview)
 
 | | |
 |-|-|
 | **Difficulty** | Beginner |
+| **Source** | [`tftp.c`](../examples/tftp/tftp.c), [`main.c`](../examples/tftp/main.c) |
 | **Packet size** | Variable (up to 516 bytes for data packets) |
-| **What you'll build** | A parser for TFTP request and data packets (RFC 1350) |
+| **What you'll build** | A parser for TFTP request, data, ACK, and error packets ([RFC 1350](https://www.rfc-editor.org/rfc/rfc1350)) |
+
+**Hammer concepts covered:**
+
+| Concept | Combinator | What TFTP Teaches You |
+|---------|-----------|----------------------|
+| Value constraints | `h_int_range` | Validating opcodes, error codes, block numbers |
+| String matching | `h_token` | Matching exact mode strings (`"netascii"`, `"octet"`, `"mail"`) |
+| Character parsing | `h_ch_range` | Parsing printable ASCII filenames and error messages |
+| Variable-length data | `h_many`, `h_many1` | Filenames, error messages, data payloads |
+| Alternatives | `h_choice` | Dispatching to the correct packet type parser |
+| Null termination | `h_int_range(h_uint8(), 0, 0)` | Validating `\x00` terminators |
+| End-of-input | `h_end_p` | Ensuring all bytes are consumed |
+
+**Pages:**
+
+1. [TFTP Overview](TFTP-Overview) - Protocol intro, project structure, quick start
+2. [RRQ/WRQ Packets](TFTP-readWritePacket) - `h_int_range`, `h_ch_range`, `h_token`, `h_many1`
+3. [DATA Packets](TFTP-dataParser) - `h_many`, `h_end_p`
+4. [ACK Packets](TFTP-ackPacket) - `h_int_range`, `h_sequence`
+5. [ERROR Packets](TFTP-errorParser) - `h_ch_range`, `h_many1`
+6. [Assembling the Parser](TFTP-Assembling-the-Parser) - `h_choice`, `h_parse`
+7. [Running and Testing](TFTP-examplesTesting) - Build, run, and test
 
 ---
 

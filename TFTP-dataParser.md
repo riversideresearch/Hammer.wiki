@@ -1,60 +1,82 @@
-# TFTP Data Message
-This page is a subset of the [TFTP wiki](TFTP-Overview).
+DATA packets (opcode 3) carry the actual file contents during a TFTP transfer. Each DATA packet contains a block number and a variable-length payload.
 
-Here we will introduce and learn to parse the data messages for TFTP.
+> **Source file:** `tftp.c`  
+> **Hammer concepts:** `h_int_range` · `h_many` · `h_end_p` · `h_sequence`
 
 ---
 
-### <p style="text-align: center;"><ins>**[RFC](https://www.rfc-editor.org/rfc/rfc1350) Definition**</ins></p>
+## DATA Packet Layout
 
-  
- ``` 
-  -------------------------------
-  | 2 bytes | 2 bytes | n bytes |
-  ------------------------------- 
-  | Opcode  | Block # | Data    |
-  -------------------------------
+```
+ 2 bytes    2 bytes      n bytes
++---------+---------+--------------+
+| Opcode  | Block # |    Data      |
++---------+---------+--------------+
 ```
 
-* The op code is two bytes with a value of 3.
-* A two byte block number field that begins incrementing at 1 with a max value of 65535
-* A variable length data field that can range from 0 to 512 bytes
+According to the [RFC](https://www.rfc-editor.org/rfc/rfc1350):
+
+- **Opcode** — 2 bytes, value 3
+- **Block #** — 2 bytes, starts at 1 and increments with each packet (range 1–65535)
+- **Data** — 0 to 512 bytes of file content
+
+A DATA packet with fewer than 512 bytes of data signals the end of the transfer.
+
 ---
 
-### <p style="text-align: center;"><ins>**Creating the Parsers**</ins></p>
-
-#### Op code
+## Step 1: Opcode
 
 ```c
-    H_Rule(zbyt, h_int_range(h_uint8(), 3, 3));
+H_RULE(opc, h_int_range(h_uint16(), 3, 3));
 ```
-This parser looks for an op code value of only 3.
 
-#### Block number 
+This only accepts a value of exactly 3.
+
+---
+
+## Step 2: Block Number
 
 ```c
-    H_RULE(blockNum, h_int_range(h_uint16(), 1, UINT16_MAX));
+H_RULE(blockNum, h_int_range(h_uint16(), 1, UINT16_MAX));
 ```
-This parser validates that the block number is a value within the ranges of 1 and 65535.
 
-#### n bytes
+The block number starts at 1, so 0 is invalid. The maximum value is 65535 (`UINT16_MAX`).
+
+---
+
+## Step 3: Data Payload with `h_many` and `h_end_p`
+
+The data field contains zero or more bytes, followed by the end of input:
 
 ```c
-    H_RULE(dataBytes, h_sequence(h_many(h_uint8()), h_end_p(), NULL));
+H_RULE(dataBytes, h_sequence(h_many(h_uint8()), h_end_p(), NULL));
 ```
-Because the length of the data packet can be between 0 to 512 bytes, parsing must be handled in such a way where many sequences of 8 bits are parsed. **h_end_p()** is a no-argument parser that succeeds if there is no more input to parse. Essentially this dataBytes parser looks through the sequence until it ends and 
 
-**THIS ABOVE SECTION IS NOT CORRECT AND NEEDS TO BE CHANGED POST BUG FIX**
- <p style="text-align: center;"><ins>bug description</ins></p>
- Currently this parser does not enforce the bounding restraint of being capped at 512 bits. A packet with more than 512 bits would pass this parser, which is incorrect and should be rejected instead.
+`h_many` matches zero or more occurrences of `h_uint8()`, consuming all remaining bytes. `h_end_p()` then asserts there is no unconsumed input.
 
-#### Finalized Parser
+> **Note:** The RFC specifies that DATA payloads must not exceed 512 bytes. The current parser does not enforce this upper bound — it accepts any payload length. A stricter validator could use `h_repeat_n` or a length-checking `h_attr_bool` to enforce the 512-byte limit.
 
-Below is a parser for validating an TFTP Data packet
+---
+
+## Step 4: Assemble the DATA Parser
 
 ```c
-    H_RULE(dataPacket, h_sequence(opc, blockNum, dataBytes, NULL));
+H_RULE(dataPacket, h_sequence(opc, blockNum, dataBytes, NULL));
 ```
-Next [TFTP Error Parser](TFTP-errorParser)
 
-Previous [TFTP Acknowledgement Parser](TFTP-ackPacket)
+---
+
+## Summary
+
+| Concept | Hammer Function | Why It Matters in TFTP |
+|---------|-----------------|------------------------|
+| Exact value match | `h_int_range(p, 3, 3)` | Opcode must be exactly 3 |
+| Value range | `h_int_range(p, 1, MAX)` | Block number starts at 1 |
+| Zero or more | `h_many` | Data payload is variable length |
+| End-of-input | `h_end_p` | Ensures all bytes are consumed |
+
+---
+
+**Next:** [ACK Packets](TFTP-ackPacket)
+
+**Previous:** [RRQ/WRQ Packets](TFTP-readWritePacket)

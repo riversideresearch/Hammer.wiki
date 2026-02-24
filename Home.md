@@ -23,7 +23,7 @@ Each example walks through a complete, working parser for a real network protoco
 |----------|------------|--------|
 | [NTP (Network Time Protocol)](NTP-Overview) | Beginner | Complete |
 | [DNS (Domain Name System)](DNS-Overview) | Intermediate | Complete |
-| [TFTP (Trivial File Transfer Protocol)](TFTP-Overview) | Beginner | Coming Soon |
+| [TFTP (Trivial File Transfer Protocol)](TFTP-Overview) | Beginner | Complete |
 
 > **Want to add a new protocol example?** See [Adding a New Example](Adding-a-New-Example).
 

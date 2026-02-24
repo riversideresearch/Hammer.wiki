@@ -1,46 +1,119 @@
-# Example: TFTP (Trivial File Transport Protocol)
-This example builds a complete parser for TFTP packets using the Hammer library. By the end you will have a working validator that accepts or rejects raw TFTP packets. 
+This example builds a complete parser for **TFTP packets (RFC 1350)** using Hammer. By the end, you'll have a working validator that accepts or rejects raw TFTP packets based on grammar correctness and protocol constraints.
 
-A link to the RFC can be found [here](https://www.rfc-editor.org/rfc/rfc1350)
+TFTP is a simpler protocol than NTP or DNS, making it a great starting point for learning Hammer's core combinators.
+
+> **Prerequisites:** Make sure you've completed [Getting Started](Getting-Started) and have Hammer installed.
 
 ---
 
-### <p style="text-align: center;"><ins>**TFTP Introduction**</ins></p>
+## The TFTP Protocol
 
-This tutorial utilizes macros, if you're unfamiliar with Hammer macros, please refer to this [link](https://github.com/Lurk390/hammer-wiki/wiki/Hammer-Quick-Reference)
+TFTP (Trivial File Transfer Protocol) is a simple file transfer protocol built on top of UDP. Unlike FTP, it has no authentication, no directory listing, and no connection negotiation beyond the initial request.
 
-TFTP consists of 5 operations:
+A link to the full RFC can be found [here](https://www.rfc-editor.org/rfc/rfc1350).
 
-    Read Requests           (RRQ or rrq)
-    Write Requests          (WRQ or wrq)
-    Data steams             (data)
-    Acknowledgements        (ACK or ack)
-    Error messages          (Error)
+TFTP defines five packet types, each identified by a 2-byte opcode:
 
-Each operation corresponds to a specific definition for what a packet intends to do and how a packet might be formed.
+| Opcode | Packet Type | Description |
+|--------|-------------|-------------|
+| 1 | RRQ | Read Request |
+| 2 | WRQ | Write Request |
+| 3 | DATA | Data |
+| 4 | ACK | Acknowledgement |
+| 5 | ERROR | Error |
 
-These operation codes (op codes) are represented as two bytes of a packet, i.e. the first two bytes (16 bits) are dedicated to defining what a packets operation is.
+### TFTP Packet Formats
 
-Example: a rrq with an op code of 1 (\x00\x01) is distinct from an ack operation with an op code of 4 (\x00\x04)
-
-The op code can be parsed using the below parser
-```c
-H_RULE(opc, h_int_range(h_uint16(), 1, 2));
 ```
-This parser looks for a value within the range of the upper and lower bounds, in this case 2, within a defined range of unsigned 16 bits.
+RRQ/WRQ:
+ 2 bytes     string    1 byte    string   1 byte
++---------+-----------+------+-----------+------+
+| Opcode  | Filename  |  0   |   Mode    |  0   |
++---------+-----------+------+-----------+------+
 
-Once the operation of the packet is defined, packets become more varied. Below is a figure which shows each type of operation included in the TFTP RFC:
+DATA:
+ 2 bytes    2 bytes      n bytes
++---------+---------+--------------+
+| Opcode  | Block # |    Data      |
++---------+---------+--------------+
 
-  ![Alt text](image.png)
+ACK:
+ 2 bytes    2 bytes
++---------+---------+
+| Opcode  | Block # |
++---------+---------+
 
-  To learn more about how to parse each of the above messages, please follow the links below:
-  1. [RRQ/WRQ](TFTP-readWritePacket)
-  2. [DATA](TFTP-dataParser)
-  3. [ACK](TFTP-ackPacket)
-  4. [ERROR](TFTP-errorParser)
+ERROR:
+ 2 bytes    2 bytes      string    1 byte
++---------+---------+-----------+------+
+| Opcode  | ErrCode |  ErrMsg   |  0   |
++---------+---------+-----------+------+
+```
+
+### Why TFTP Is a Good Hammer Example
+
+TFTP exercises several Hammer features:
+
+- **Value constraints** — Opcodes must be in specific ranges (`h_int_range`)
+- **String matching** — Mode field must be one of `"netascii"`, `"octet"`, or `"mail"` (`h_token`)
+- **Character-level parsing** — Filenames use printable ASCII characters (`h_ch_range`)
+- **Variable-length data** — Data payloads use `h_many` with `h_end_p`
+- **Null-terminated fields** — Filenames and strings end with `0x00`
+- **Alternatives** — The top-level parser tries each packet type (`h_choice`)
 
 ---
 
-Next [RRQ/WRQ](TFTP-readWritePacket)
+## Project Structure
 
-Previous [Examples Index](https://github.com/Lurk390/hammer-wiki/wiki/Examples)
+```
+examples/tftp/
+├── main.c         # Entry point: defines test packets and runs the parser
+├── tftp.c         # TFTP protocol grammar defined with Hammer
+└── Makefile       # Build system
+```
+
+| File | Role |
+|------|------|
+| `main.c` | Entry point. Defines test packets, calls the parser, prints results. |
+| `tftp.c` | Defines the TFTP protocol grammar using Hammer combinators. |
+
+---
+
+## Building
+
+```bash
+make
+```
+
+This produces the `tftp` executable. The Makefile links against Hammer with `-lhammer`.
+
+## Quick Test
+
+Run the executable:
+
+```bash
+./tftp
+```
+
+Expected output shows each test case with a pass/fail result.
+
+---
+
+## Walkthrough Pages
+
+Follow these pages in order for the full tutorial:
+
+| # | Page | Hammer Concepts |
+|---|------|-----------------|
+| 1 | [RRQ/WRQ Packets](TFTP-readWritePacket) | `h_int_range`, `h_ch_range`, `h_token`, `h_many1`, `h_sequence` |
+| 2 | [DATA Packets](TFTP-dataParser) | `h_int_range`, `h_many`, `h_end_p` |
+| 3 | [ACK Packets](TFTP-ackPacket) | `h_int_range`, `h_sequence` |
+| 4 | [ERROR Packets](TFTP-errorParser) | `h_int_range`, `h_ch_range`, `h_many1` |
+| 5 | [Assembling the Parser](TFTP-Assembling-the-Parser) | `h_choice`, `h_parse` |
+| 6 | [Running and Testing](TFTP-examplesTesting) | Testing with valid and invalid packets |
+
+---
+
+**Next:** [RRQ/WRQ Packets](TFTP-readWritePacket)
+
+**Back to:** [Examples Index](Examples) · [Hammer Fundamentals](Hammer-Fundamentals)

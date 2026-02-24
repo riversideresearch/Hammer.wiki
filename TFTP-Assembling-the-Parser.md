@@ -1,29 +1,57 @@
-# Combining all TFTP Parasers
-This page is a subset of the [TFTP wiki](TFTP-Overview).
+We've built parsers for every TFTP packet type: [RRQ/WRQ](TFTP-readWritePacket), [DATA](TFTP-dataParser), [ACK](TFTP-ackPacket), and [ERROR](TFTP-errorParser). Now we wire them together into a single top-level parser using `h_choice`.
 
-Here we will introduce and learn to create our overall parser combinator.
+> **Source files:** `tftp.c`, `main.c`  
+> **Hammer concepts:** `h_choice` · `h_parse`
 
 ---
 
-Now that we've define all the smaller parts of what makes a valid TFTP parser, we can create a hammer function that combines them all together!
+## Choosing Between Packet Types with `h_choice`
 
-In our main.c file, we define a parser that when it receives a packet, it checks if it meets the criteria of any of our smaller defined parsers.
+Each TFTP packet starts with a 2-byte opcode that determines its type. Since each sub-parser already validates its own opcode, we can use `h_choice` to try each parser in order:
 
-    HParser *Parser = h_choice(rrqwrqParser(), dataParser(), ackParser(), errpktParser(), NULL);
+```c
+HParser *parser = h_choice(
+    rrqwrqParser(),
+    dataParser(),
+    ackParser(),
+    errpktParser(),
+    NULL
+);
+```
 
-Now, we have a function that we can call where we can pass in an input packet as well as the packets length. We setup this input by defining a result parser and then setting that equal to our defined complete parser, our input which is an array, and the length of our input. we call the h_parse function here which is a function to call a parser that has been built over some piece of input (of known size).
+### `h_choice(p1, p2, ..., NULL)`
 
-Note: in the example and in the TFTP code, we have to subtract 1 from the inputLength value because in a zero byte is appended to a char array in C. This isn't native to the packet and would cause our parser to act in unintended ways. There are many ways to handle input, but this is the way I was testing with this TFTP parser.
+Tries each parser in order from left to right. Returns the result of the first parser that succeeds. If none succeed, the entire parse fails.
 
-Before seeing our results, we have to follow these steps to compile our code:
+Because each sub-parser begins by checking for its specific opcode, a RRQ packet (opcode 1) will fail the `dataParser()` check (opcode 3) immediately, and `h_choice` will move on to the next option. This makes the ordering of parsers in `h_choice` flexible — any order works.
 
-    open a terminal where your code is. (can be done by pressing ctrl + shift + ~ keys, or clicking on at the bottom)
-    run: gcc -o tftp main.c -lhammer
-        tftp is the name of our file, and -lhammer links hammer
-    then run the file by typing "./tftp" without quotes in the terminal.
+---
 
-We can check the status of our result parser by using a conditional statement to determine whether or not it is a NULL value. If the value isn't null, the we have successfully parsed according to the constraints we've established in each part of our smaller parsers. We know which parser parsed correctly if we specifically know what information is being passed, in this case we know that it was a write packet that was passed and so it must have been our write request parser that handled the information correctly.
+## Running the Parser with `h_parse`
 
-**next:**  [TFTP Exampeles and Testing](TFTP-examplesTesting)
+In `main.c`, the parser is called against an input buffer:
 
-**Previous:** [TFTP Error](TFTP-errorParser)
+```c
+HParseResult *result = h_parse(parser, input, inputLength);
+```
+
+`h_parse` takes the top-level parser, a byte array, and its length. It returns a non-NULL `HParseResult` on success, or `NULL` on failure.
+
+If the result is non-NULL, the input matched one of the four TFTP packet types. If NULL, the packet was structurally invalid.
+
+---
+
+## Summary
+
+| Combinator | Purpose in This Parser |
+|------------|------------------------|
+| `h_choice(a, b, ..., NULL)` | Try each packet type until one matches |
+| `h_parse(parser, input, len)` | Run the assembled parser against raw bytes |
+
+The key insight is that each sub-parser is self-contained — it validates its own opcode, fields, and structure. The top-level `h_choice` simply dispatches to the right one.
+
+---
+
+**Next:** [Running and Testing](TFTP-examplesTesting)
+
+**Previous:** [ERROR Packets](TFTP-errorParser)

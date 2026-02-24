@@ -1,37 +1,23 @@
-# TFTP parser testing
-This page is a subset of the [TFTP wiki](TFTP-Overview).
+Once you've built the TFTP parser, the next step is to verify it correctly accepts valid packets and rejects invalid ones.
 
-Here we will introduce and learn to test the TFTP parser.
+- **Good packets** should be accepted (parse succeeds)
+- **Bad packets** should be rejected (parse fails)
 
----
-
-Once you've built the TFTP parser, the next step is to prove it behaves like a strict grammar checker:
-
-- **Good packets** should be accepted (`Packet Passed`)
-- **Bad packets** should be rejected (`Packet Failed`)
-
-This project currently tests vs hand typed valid and invalid TFTP packets. Test cases are located in the __main.c__ file.
-
-> **Source files:** `main.c`  
-> **Hammer concepts:** (not sure)
+> **Source file:** `main.c`  
+> **Hammer concepts:** `h_parse` failure propagation · structural validation
 
 ---
 
 ## Project Structure
 
 ```
-.
-├── Makefile
-├── main.c
-├── tftp.c
-├── README.md
+examples/tftp/
+├── Makefile       # Build system
+├── main.c         # Entry point with test packets
+└── tftp.c         # TFTP protocol grammar
 ```
 
-The test suite is intentionally split into:
-
-- packets of each message type expected to be accepted
-- `packets of each message expected to be rejected
-- _in the future_: captured real TFTP packets and test against them
+Test cases are currently defined inline in `main.c` as byte arrays representing valid and invalid TFTP packets.
 
 ---
 
@@ -43,29 +29,40 @@ From the project root:
 make
 ```
 
-This should produce the `tftp` executable in the project root.
+This produces the `tftp` executable.
 
 ---
 
-## Step 2: Run the executable (Manual Testing)
+## Step 2: Run the Tests
 
-Manual testing is the fastest way to debug one specific failure, and currently the only supported way of providing a test packet
+```bash
+./tftp
+```
 
-### Run a known-good packet
+The executable runs each test case and reports the result.
 
-Expected output:
+### Expected output for a passing test
 
 ```
 Test 'testnumber' parsed
 ```
 
-### Run a known-bad packet
-
-Expected output:
+### Expected output for a failing test
 
 ```
 Test 'testnumber' died
 ```
+
+---
+
+## What the Tests Cover
+
+The test suite exercises each packet type with both valid and invalid inputs:
+
+- **RRQ/WRQ** — Valid filenames and modes, invalid opcodes, missing terminators
+- **DATA** — Valid block numbers and payloads, invalid opcodes
+- **ACK** — Valid block numbers, invalid opcodes
+- **ERROR** — Valid error codes and messages, invalid error codes, missing terminators
 
 ---
 
@@ -74,11 +71,12 @@ Test 'testnumber' died
 | Task | Command |
 |------|---------|
 | Build | `make` |
-| Run the executable | `run the executable to parse the test packets` |
+| Run tests | `./tftp` |
 
-When everything is correct, all good packets are parsed and all bad packets are rejected — giving you a repeatable regression suite for future parser changes.
+When everything is correct, all valid packets are accepted and all invalid packets are rejected.
 
 ---
 
-**Previous:** [Assembling the Full Parser](TFTP-Assembling-the-Parser)  
+**Previous:** [Assembling the Parser](TFTP-Assembling-the-Parser)
+
 **Back to:** [Examples Index](Examples)

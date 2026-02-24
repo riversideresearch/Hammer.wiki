@@ -1,49 +1,66 @@
-# TFTP Acknowledgement Packet
-This page is a subset of the [TFTP wiki](TFTP-Overview).
+ACK packets (opcode 4) acknowledge the receipt of a DATA packet. They are the simplest TFTP packet type — just an opcode and a block number.
 
-Here we will introduce and learn to parse the acknowledgement packets for TFTP.
+> **Source file:** `tftp.c`  
+> **Hammer concepts:** `h_int_range` · `h_sequence`
 
 ---
 
-### <p style="text-align: center;"><ins>**[RFC](https://www.rfc-editor.org/rfc/rfc1350) Definition**</ins></p>
+## ACK Packet Layout
 
-  
- ``` 
-  ---------------------
-  | 2 bytes | 2 bytes |
-  ---------------------
-  | Opcode  | Block # |
-  ---------------------
+```
+ 2 bytes    2 bytes
++---------+---------+
+| Opcode  | Block # |
++---------+---------+
 ```
 
-* The op code is two bytes with a value of 4.
-* A two byte block number field that ranges from 0 to a max value of 65535
+According to the [RFC](https://www.rfc-editor.org/rfc/rfc1350):
+
+- **Opcode** — 2 bytes, value 4
+- **Block #** — 2 bytes, the block number being acknowledged (range 0–65535)
+
+A block number of 0 is used to acknowledge a WRQ before any DATA packets are sent.
+
 ---
 
-### <p style="text-align: center;"><ins>**Creating the Parsers**</ins></p>
-
-#### Op code
+## Step 1: Opcode
 
 ```c
-    H_Rule(zbyt, h_int_range(h_uint8(), 4, 4));
+H_RULE(opc, h_int_range(h_uint16(), 4, 4));
 ```
-This parser looks for an op code value of only 4.
 
-#### Block number 
+This only accepts a value of exactly 4.
+
+---
+
+## Step 2: Block Number
 
 ```c
-    H_RULE(blockNum, h_int_range(h_uint16(), 0, UINT16_MAX));
+H_RULE(blockNum, h_int_range(h_uint16(), 0, UINT16_MAX));
 ```
-This parser validates that the block number is a value within the ranges of 0 and 65535.
 
+Unlike DATA packets (which start at 1), ACK block numbers start at 0.
 
-#### Finalized Parser
+---
 
-Below is a parser for validating an TFTP Data packet
+## Step 3: Assemble the ACK Parser
 
 ```c
-    H_RULE(dataPacket, h_sequence(opc, blockNum, NULL));
+H_RULE(ackPacket, h_sequence(opc, blockNum, NULL));
 ```
-Next [TFTP Data Parser](TFTP-dataParser)
 
-Previous [TFTP Read/Write Parser](TFTP-readWritePacket)
+---
+
+## Summary
+
+| Concept | Hammer Function | Why It Matters in TFTP |
+|---------|-----------------|------------------------|
+| Exact value match | `h_int_range(p, 4, 4)` | Opcode must be exactly 4 |
+| Full range | `h_int_range(p, 0, MAX)` | Block number can be 0–65535 |
+| Parse in order | `h_sequence` | Opcode followed by block number |
+
+---
+
+**Next:** [ERROR Packets](TFTP-errorParser)
+
+**Previous:** [DATA Packets](TFTP-dataParser)

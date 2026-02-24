@@ -27,15 +27,15 @@
 4. [Assembling the Parser](DNS-Assembling-the-Parser)
 5. [Running and Testing](DNS-Running-and-Testing)
 
-**TFTP** *(Coming Soon)*
+**TFTP**
 
-1. [TFTP Overview](https://github.com/Lurk390/hammer-wiki/wiki/TFTP-Overview)
-2. [TFTP Read/Write Parser](TFTP-readWritePacket)
-3. [TFTP Acknowledgement Parser](TFTP-ackPacket)
-4. [TFTP Data Parser](TFTP-dataParser)
-5. [TFTP Error Parser](TFTP-errorParser)
-6. [TFTP Assembling The Parser](TFTP-Assemblind-the-Parser)
-7. [TFTP Examples and Testing](TFTP-examplesTesting)
+1. [TFTP Overview](TFTP-Overview)
+2. [RRQ/WRQ Packets](TFTP-readWritePacket)
+3. [DATA Packets](TFTP-dataParser)
+4. [ACK Packets](TFTP-ackPacket)
+5. [ERROR Packets](TFTP-errorParser)
+6. [Assembling the Parser](TFTP-Assembling-the-Parser)
+7. [Running and Testing](TFTP-examplesTesting)
 
 **References**
 
