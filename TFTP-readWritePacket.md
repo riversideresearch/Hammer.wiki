@@ -1,5 +1,5 @@
 # TFTP Read and Write Request
-This page is a subset of the [TFTP wiki](link).
+This page is a subset of the [TFTP wiki](TFTP-Overview).
 
 Here we will introduce and learn to parse the read and write request messages for TFTP.
 
@@ -17,7 +17,7 @@ Here we will introduce and learn to parse the read and write request messages fo
  ```
  
 
-Accoring to the RFC, a read and write request consists of 3 parts:
+According to the RFC, a read and write request consists of 3 parts:
 * An op code
     * 2 bytes (16 bits) which are equal to either 1 or 2 depending of if the request is a read (1) or write (2).
 * A file name
@@ -25,7 +25,7 @@ Accoring to the RFC, a read and write request consists of 3 parts:
     * written in netascii
     * terminated by a zero byte (/x00)
 * A mode string
-    * Is equal to one of the collowing values: "netascii", "octet", "mail"
+    * Is equal to one of the following values: "netascii", "octet", "mail"
     * terminated by a zero byte (/x00)
 
 All three of these sections must be valid for a RRQ/WRQ packet to be valid. So we'll need to write parsers to determine a valid op code, a valid file name, and a terminal byte.
@@ -40,13 +40,13 @@ All three of these sections must be valid for a RRQ/WRQ packet to be valid. So w
     H_Rule(zbyt, h_int_range(h_uint8(), 0, 0));
 ```
 
-Above is a single line of Hammer code that will parse 8 bits looking for values from 0 to 0. If all 8 bits are 0 then we have a zero byte and the parse is succesful
+Above is a single line of Hammer code that will parse 8 bits looking for values from 0 to 0. If all 8 bits are 0 then we have a zero byte and the parse is successful.
 
 #### File Name
 
-A string of characters in more complex than a simpmle sequence of bits, so we break down a string and parse its components.
+A string of characters in more complex than a simple sequence of bits, so we break down a string and parse its components.
 
-A file name for TFTP is a sequence of netascii bytes terminated by a zero byte. Here are the charcters we expect to see in our strings
+A file name for TFTP is a sequence of netascii bytes terminated by a zero byte. Here are the characters we expect to see in our strings
 
 ```c
     H_RULE(lcAlph, h_ch_range('a', 'z'));   // lower case letters
@@ -86,4 +86,5 @@ Below is a parser for validating an TFTP RRQ/WRQ packet
 ```c
     H_RULE(rrqwrq, h_sequence(opc, filename, mode, NULL));
 ```
-Next Previous
+Next [TFTP Data Parser](TFTP-dataParser)
+Previous [TFTP Overview](TFTP-Overview)
