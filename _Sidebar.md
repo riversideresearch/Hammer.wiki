@@ -29,7 +29,7 @@
 
 **TFTP** *(Coming Soon)*
 
-1. [TFTP Overview](TFTP-intro)
+1. [TFTP Overview](https://github.com/Lurk390/hammer-wiki/wiki/TFTP-Overview)
 2. [TFTP Read/Write Parser](TFTP-readWritePacket)
 3. [TFTP Acknowledgement Parser](TFTP-ackPacket)
 4. [TFTP Data Parser](TFTP-dataParser)
