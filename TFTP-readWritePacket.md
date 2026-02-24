@@ -86,6 +86,6 @@ Below is a parser for validating an TFTP RRQ/WRQ packet
 ```c
     H_RULE(rrqwrq, h_sequence(opc, filename, mode, NULL));
 ```
-Next [TFTP Data Parser](TFTP-dataParser)
+Next [TFTP Acknowledgement Parser](TFTP-ackPacket)
 
 Previous [TFTP Overview](TFTP-Overview)
