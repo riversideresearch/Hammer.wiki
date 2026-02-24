@@ -1,5 +1,5 @@
 # TFTP Data Message
-This page is a subset of the [TFTP wiki](link).
+This page is a subset of the [TFTP wiki](TFTP-Overview).
 
 Here we will introduce and learn to parse the data messages for TFTP.
 
@@ -55,6 +55,6 @@ Below is a parser for validating an TFTP Data packet
 ```c
     H_RULE(dataPacket, h_sequence(opc, blockNum, dataBytes, NULL));
 ```
-Next 
+Next [TFTP Acknowledgement Parser](TFTP-ackPacket)
 
-Previous
+Previous [TFTP Read/Write Parser](TFTP-readWritePacket)
