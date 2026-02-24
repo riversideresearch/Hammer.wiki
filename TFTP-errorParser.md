@@ -1,5 +1,5 @@
 # TFTP Error Message
-This page is a subset of the [TFTP wiki](link).
+This page is a subset of the [TFTP wiki](TFTP-Overview).
 
 Here we will introduce and learn to parse error messages for TFTP.
 
@@ -69,6 +69,6 @@ Below is a parser for validating an Error Message packet
 ```c
     H_RULE(errPacket, h_sequence(opc, errCode, errMsg, NULL));
 ```
-Next 
+Next [TFTP Data Parser](TFTP-dataparser)
 
-Previous
+Previous [TFTP Error Parser](TFTP-errorParser)
