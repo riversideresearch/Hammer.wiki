@@ -29,7 +29,7 @@
 
 **TFTP** *(Coming Soon)*
 
-1. [TFTP Intro](TFTP-intro)
+1. [TFTP Overview](TFTP-intro)
 2. [TFTP Read/Write Parser](TFTP-readWritePacket)
 3. [TFTP Acknowledgement Parser](TFTP-ackPacket)
 4. [TFTP Data Parser](TFTP-dataParser)
