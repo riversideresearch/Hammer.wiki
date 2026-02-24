@@ -1,5 +1,5 @@
 # Combining all TFTP Parasers
-This page is a subset of the [TFTP wiki](link).
+This page is a subset of the [TFTP wiki](TFTP-Overview).
 
 Here we will introduce and learn to create our overall parser combinator.
 
@@ -24,6 +24,6 @@ Before seeing our results, we have to follow these steps to compile our code:
 
 We can check the status of our result parser by using a conditional statement to determine whether or not it is a NULL value. If the value isn't null, the we have successfully parsed according to the constraints we've established in each part of our smaller parsers. We know which parser parsed correctly if we specifically know what information is being passed, in this case we know that it was a write packet that was passed and so it must have been our write request parser that handled the information correctly.
 
-Next: [TFTP Examples](examplesTesting_wiki)
+Next: [TFTP Examples](TFTP-examplesTesting)
 
-Previous: [Error Parser](errorParser_wiki)
+Previous: [Error Parser](TFTP-errorParser)
