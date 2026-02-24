@@ -34,13 +34,13 @@ Once the operation of the packet is defined, packets become more varied. Below i
   ![Alt text](image.png)
 
   To learn more about how to parse each of the above messages, please follow the links below:
-  1. [RRQ/WRQ](link)
-  2. [DATA](link)
-  3. [ACK](link)
-  4. [ERROR](link)
+  1. [RRQ/WRQ](TFTP-readWritePacket.md)
+  2. [DATA](TFTP-dataParser.md)
+  3. [ACK](TFTP-ackPacket.md)
+  4. [ERROR](TFTP-errorParser.md)
 
 ---
 
-Next [RRQ/WRQ](link)
+Next [RRQ/WRQ](TFTP-readWritePacket.md)
 
-Previous [Wiki Landing Page](link)
+Previous [Wiki Landing Page](https://github.com/Lurk390/hammer-wiki/wiki)
