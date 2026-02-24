@@ -55,6 +55,6 @@ Below is a parser for validating an TFTP Data packet
 ```c
     H_RULE(dataPacket, h_sequence(opc, blockNum, dataBytes, NULL));
 ```
-Next [TFTP Acknowledgement Parser](TFTP-ackPacket)
+Next [TFTP Error Parser](TFTP-errorParser)
 
-Previous [TFTP Read/Write Parser](TFTP-readWritePacket)
+Previous [TFTP Acknowledgement Parser](TFTP-ackPacket)
