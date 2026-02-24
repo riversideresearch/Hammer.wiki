@@ -43,4 +43,4 @@ Once the operation of the packet is defined, packets become more varied. Below i
 
 Next [RRQ/WRQ](TFTP-readWritePacket)
 
-Previous [Wiki Landing Page](https://github.com/Lurk390/hammer-wiki/wiki)
+Previous [Examples Index](https://github.com/Lurk390/hammer-wiki/wiki/Examples)
