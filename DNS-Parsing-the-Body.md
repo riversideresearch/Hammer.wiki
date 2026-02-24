@@ -125,9 +125,14 @@ A DNS name can legally be encoded as:
 
 We model this using `h_choice`.
 
-### `h_choice(p1, p2, ..., NULL)`
+#### `h_choice(p1, p2, ..., NULL)`
 
 Attempts each parser in order until one succeeds.
+
+### Repeating Label Fields with `h_many1`
+When labels are present, a DNS packet may have one or more labels. `h_many1` handles this:
+#### `h_many1(parser)`
+Matches `parser` one or more times, collecting results into a sequence. It's greedy: it keeps matching until `parser` fails, then succeeds with however many matches it found.
 
 ```c
 HParser *name_end = h_choice(name_termination, pointer, NULL);

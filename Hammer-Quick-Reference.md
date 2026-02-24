@@ -56,7 +56,7 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 |----------|-------------|---------------|
 | `h_sequence(a, b, ..., NULL)` | Parse `a`, `b`, ... in order; result is a `TT_SEQUENCE` | [NTP: Header](NTP-Parsing-the-Header#step-4-combine-fields-with-h_sequence) |
 | `h_many(p)` | Parse `p` **zero** or more times; result is a `TT_SEQUENCE` | [NTP: Extensions](NTP-Extension-Fields-and-MAC#repeating-extension-fields-with-h_many) |
-| `h_many1(p)` | Parse `p` **one** or more times; result is a `TT_SEQUENCE` | - |
+| `h_many1(p)` | Parse `p` **one** or more times; result is a `TT_SEQUENCE` | [DNS: Body](DNS-Parsing-the-Body#step-3-defining-a-dns-name) |
 | `h_repeat_n(p, n)` | Parse `p` exactly `n` times; result is a `TT_SEQUENCE` | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#step-2-grouping-hex-pairs-with-h_repeat_n) |
 | `h_sepBy(p, sep)` | Zero or more `p` separated by `sep`; results of `sep` are discarded | - |
 | `h_sepBy1(p, sep)` | One or more `p` separated by `sep`; results of `sep` are discarded | - |
