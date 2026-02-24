@@ -1,5 +1,5 @@
 # Example: TFTP (Trivial File Transport Protocol)
-This example builds a complete parser for TFTP packets using the Hammer libray. By the end you will have a working validator that accepts or rejects raw TFTP packets. 
+This example builds a complete parser for TFTP packets using the Hammer library. By the end you will have a working validator that accepts or rejects raw TFTP packets. 
 
 A link to the RFC can be found [here](https://www.rfc-editor.org/rfc/rfc1350)
 
@@ -7,7 +7,7 @@ A link to the RFC can be found [here](https://www.rfc-editor.org/rfc/rfc1350)
 
 ### <p style="text-align: center;"><ins>**TFTP Introduction**</ins></p>
 
-This tutorial usilizes macros, if you're unfamiliar with Hammer macros, please refere to this [link](https://github.com/Lurk390/hammer-wiki/wiki/Hammer-Quick-Reference)
+This tutorial utilizes macros, if you're unfamiliar with Hammer macros, please refer to this [link](https://github.com/Lurk390/hammer-wiki/wiki/Hammer-Quick-Reference)
 
 TFTP consists of 5 operations:
 
