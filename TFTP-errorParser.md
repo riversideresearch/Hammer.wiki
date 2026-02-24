@@ -69,6 +69,6 @@ Below is a parser for validating an Error Message packet
 ```c
     H_RULE(errPacket, h_sequence(opc, errCode, errMsg, NULL));
 ```
-Next [TFTP Assembling The Parser](TFTP-Assemblind-the-Parser)
+Next [TFTP Assembling The Parser](TFTP-Assembling-the-Parser)
 
 Previous [TFTP Data Parser](TFTP-dataparser)
