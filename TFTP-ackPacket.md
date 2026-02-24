@@ -1,5 +1,5 @@
 # TFTP Acknowledgement Packet
-This page is a subset of the [TFTP wiki](link).
+This page is a subset of the [TFTP wiki](TFTP-Overview).
 
 Here we will introduce and learn to parse the acknowledgement packets for TFTP.
 
@@ -44,6 +44,6 @@ Below is a parser for validating an TFTP Data packet
 ```c
     H_RULE(dataPacket, h_sequence(opc, blockNum, NULL));
 ```
-Next 
+Next [TFTP Data Parser](TFTP-dataParser)
 
-Previous
+Previous [TFTP Read/Write Parser](TFTP-readWritePacket)
