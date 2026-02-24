@@ -7,7 +7,7 @@ A link to the RFC can be found [here](https://www.rfc-editor.org/rfc/rfc1350)
 
 ### <p style="text-align: center;"><ins>**TFTP Introduction**</ins></p>
 
-This tutorial usilizes macros, if you're unfamiliar with Hammer macros, please refere to this [link](link)
+This tutorial usilizes macros, if you're unfamiliar with Hammer macros, please refere to this [link](https://github.com/Lurk390/hammer-wiki/wiki/Hammer-Quick-Reference)
 
 TFTP consists of 5 operations:
 
@@ -34,13 +34,13 @@ Once the operation of the packet is defined, packets become more varied. Below i
   ![Alt text](image.png)
 
   To learn more about how to parse each of the above messages, please follow the links below:
-  1. [RRQ/WRQ](TFTP-readWritePacket.md)
-  2. [DATA](TFTP-dataParser.md)
-  3. [ACK](TFTP-ackPacket.md)
-  4. [ERROR](TFTP-errorParser.md)
+  1. [RRQ/WRQ](TFTP-readWritePacket)
+  2. [DATA](TFTP-dataParser)
+  3. [ACK](TFTP-ackPacket)
+  4. [ERROR](TFTP-errorParser)
 
 ---
 
-Next [RRQ/WRQ](TFTP-readWritePacket.md)
+Next [RRQ/WRQ](TFTP-readWritePacket)
 
 Previous [Wiki Landing Page](https://github.com/Lurk390/hammer-wiki/wiki)
