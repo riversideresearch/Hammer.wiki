@@ -1,5 +1,5 @@
 # TFTP parser testing
-This page is a subset of the [TFTP wiki](link).
+This page is a subset of the [TFTP wiki](TFTP-Overview).
 
 Here we will introduce and learn to test the TFTP parser.
 
@@ -10,7 +10,7 @@ Once you've built the TFTP parser, the next step is to prove it behaves like a s
 - **Good packets** should be accepted (`Packet Passed`)
 - **Bad packets** should be rejected (`Packet Failed`)
 
-This project currently tests vs hand typed valid and invalid tftp packets. Test cases are located in the __main.c__ file.
+This project currently tests vs hand typed valid and invalid TFTP packets. Test cases are located in the __main.c__ file.
 
 > **Source files:** `main.c`  
 > **Hammer concepts:** (not sure)
