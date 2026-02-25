@@ -1,7 +1,7 @@
 DATA packets (opcode 3) carry the actual file contents during a TFTP transfer. Each DATA packet contains a block number and a variable-length payload.
 
 > **Source file:** `tftp.c`  
-> **Hammer concepts:** `h_int_range` · `h_many` · `h_end_p` · `h_sequence`
+> **Hammer concepts:** `h_int_range` · `h_many` · `h_end_p` · `h_sequence`· `h_tell()`· `h_atter_bool()`
 
 ---
 
@@ -49,12 +49,16 @@ The block number starts at 1, so 0 is invalid. The maximum value is 65535 (`UINT
 The data field contains zero or more bytes, followed by the end of input:
 
 ```c
-H_RULE(dataBytes, h_sequence(h_many(h_uint8()), h_end_p(), NULL));
+H_RULE(dataBytes, h_sequence(h_many(h_uint8()), h_attr_bool(h_tell(), validate_dataBytes, NULL), h_end_p(), NULL));
 ```
 
-`h_many` matches zero or more occurrences of `h_uint8()`, consuming all remaining bytes. `h_end_p()` then asserts there is no unconsumed input.
-
-> **Note:** The RFC specifies that DATA payloads must not exceed 512 bytes. The current parser does not enforce this upper bound — it accepts any payload length. A stricter validator could use `h_repeat_n` or a length-checking `h_attr_bool` to enforce the 512-byte limit.
+`h_many` matches zero or more occurrences of `h_uint8()`, consuming all remaining bytes. `h_attr_bool` attaches a predicate function, which returns true or false, to a parser. The function is evaluated over the parser's result, the parser in this example is `h_tell()`, and the function is `validate_dataBytes`. The parse only succeeds if the attribute function returns true. `h_tell()` returns the current location of the abstract syntax tree cursor as a `uint` number of bits. The Function `validate_dataBytes` takes the value of `h_tell()` and checks to see if that is within the acceptable range for a data packet's data field.
+```c
+bool validate_dataBytes(HParseResult *result, void* user_data){
+    return result && result->ast && ((result->ast->uint)-16) <= (512*8);
+}
+```
+16 bits are subtracted from the `h_tell()` value due to the leading 4 bytes of the packet being dedicated to packet identification. The max value of the data field is 512 bytes, which is equal to (512 * 8 bits). `h_end_p()` then asserts there is no unconsumed input. 
 
 ---
 
@@ -74,6 +78,8 @@ H_RULE(dataPacket, h_sequence(opc, blockNum, dataBytes, NULL));
 | Value range | `h_int_range(p, 1, MAX)` | Block number starts at 1 |
 | Zero or more | `h_many` | Data payload is variable length |
 | End-of-input | `h_end_p` | Ensures all bytes are consumed |
+| Parser Position| `h_tell()` | Determining how many bits have been parsed |
+| Functional Verification | `h_atter_bool()` | using conditional functions on parser output |
 
 ---
 
