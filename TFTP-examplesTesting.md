@@ -59,10 +59,10 @@ Test 'testnumber' died
 
 The test suite exercises each packet type with both valid and invalid inputs:
 
-- **RRQ/WRQ** — Valid filenames and modes, invalid opcodes, missing terminators
-- **DATA** — Valid block numbers and payloads, invalid opcodes
-- **ACK** — Valid block numbers, invalid opcodes
-- **ERROR** — Valid error codes and messages, invalid error codes, missing terminators
+- **RRQ/WRQ** - Valid filenames and modes, invalid opcodes, missing terminators
+- **DATA** - Valid block numbers and payloads, invalid opcodes
+- **ACK** - Valid block numbers, invalid opcodes
+- **ERROR** - Valid error codes and messages, invalid error codes, missing terminators
 
 ---
 

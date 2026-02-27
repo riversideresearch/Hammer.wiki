@@ -1,4 +1,4 @@
-ACK packets (opcode 4) acknowledge the receipt of a DATA packet. They are the simplest TFTP packet type — just an opcode and a block number.
+ACK packets (opcode 4) acknowledge the receipt of a DATA packet. They are the simplest TFTP packet type - just an opcode and a block number.
 
 > **Source file:** `tftp.c`  
 > **Hammer concepts:** `h_int_range` · `h_sequence`
@@ -16,8 +16,8 @@ ACK packets (opcode 4) acknowledge the receipt of a DATA packet. They are the si
 
 According to the [RFC](https://www.rfc-editor.org/rfc/rfc1350):
 
-- **Opcode** — 2 bytes, value 4
-- **Block #** — 2 bytes, the block number being acknowledged (range 0–65535)
+- **Opcode** - 2 bytes, value 4
+- **Block #** - 2 bytes, the block number being acknowledged (range 0–65535)
 
 A block number of 0 is used to acknowledge a WRQ before any DATA packets are sent.
 

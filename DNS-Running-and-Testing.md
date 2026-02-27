@@ -32,9 +32,9 @@ This project supports two workflows:
 
 The test suite is intentionally split into:
 
-- `tests/good_packets/` — packets expected to be accepted
-- `tests/bad_packets/` — packets expected to be rejected
-- `real_traffic/` — captured real DNS packets (also tested by the runner)
+- `tests/good_packets/` - packets expected to be accepted
+- `tests/bad_packets/` - packets expected to be rejected
+- `real_traffic/` - captured real DNS packets (also tested by the runner)
 
 ---
 
@@ -190,7 +190,7 @@ Common causes:
 | Run one packet | `./dnsparser tests/good_packets/<file>.bin` |
 | Run all tests | `cd tests && python3 runtests.py` |
 
-When everything is correct, all good packets are accepted and all bad packets are rejected — giving you a repeatable regression suite for future parser changes.
+When everything is correct, all good packets are accepted and all bad packets are rejected - giving you a repeatable regression suite for future parser changes.
 
 ---
 

@@ -16,9 +16,9 @@ Read Requests (RRQ, opcode 1) and Write Requests (WRQ, opcode 2) share the same 
 
 According to the [RFC](https://www.rfc-editor.org/rfc/rfc1350), a read or write request consists of:
 
-- **Opcode** — 2 bytes, value 1 (RRQ) or 2 (WRQ)
-- **Filename** — Variable-length string in netascii, terminated by a zero byte (`\x00`)
-- **Mode** — One of `"netascii"`, `"octet"`, or `"mail"`, terminated by a zero byte (`\x00`)
+- **Opcode** - 2 bytes, value 1 (RRQ) or 2 (WRQ)
+- **Filename** - Variable-length string in netascii, terminated by a zero byte (`\x00`)
+- **Mode** - One of `"netascii"`, `"octet"`, or `"mail"`, terminated by a zero byte (`\x00`)
 
 All three sections must be valid for the packet to pass.
 

@@ -54,12 +54,12 @@ ERROR:
 
 TFTP exercises several Hammer features:
 
-- **Value constraints** — Opcodes must be in specific ranges (`h_int_range`)
-- **String matching** — Mode field must be one of `"netascii"`, `"octet"`, or `"mail"` (`h_token`)
-- **Character-level parsing** — Filenames use printable ASCII characters (`h_ch_range`)
-- **Variable-length data** — Data payloads use `h_many` with `h_end_p`
-- **Null-terminated fields** — Filenames and strings end with `0x00`
-- **Alternatives** — The top-level parser tries each packet type (`h_choice`)
+- **Value constraints** - Opcodes must be in specific ranges (`h_int_range`)
+- **String matching** - Mode field must be one of `"netascii"`, `"octet"`, or `"mail"` (`h_token`)
+- **Character-level parsing** - Filenames use printable ASCII characters (`h_ch_range`)
+- **Variable-length data** - Data payloads use `h_many` with `h_end_p`
+- **Null-terminated fields** - Filenames and strings end with `0x00`
+- **Alternatives** - The top-level parser tries each packet type (`h_choice`)
 
 ---
 

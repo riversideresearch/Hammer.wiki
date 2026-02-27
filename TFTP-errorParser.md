@@ -16,9 +16,9 @@ ERROR packets (opcode 5) report error conditions during a TFTP transfer. They co
 
 According to the [RFC](https://www.rfc-editor.org/rfc/rfc1350):
 
-- **Opcode** — 2 bytes, value 5
-- **ErrorCode** — 2 bytes, ranges from 0 to 7
-- **ErrMsg** — Variable-length error string in netascii, terminated by a zero byte (`\x00`)
+- **Opcode** - 2 bytes, value 5
+- **ErrorCode** - 2 bytes, ranges from 0 to 7
+- **ErrMsg** - Variable-length error string in netascii, terminated by a zero byte (`\x00`)
 
 ---
 

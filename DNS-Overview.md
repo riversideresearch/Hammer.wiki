@@ -79,13 +79,13 @@ This means “jump to byte offset 12”.
 
 DNS exercises a wide range of Hammer features:
 
-- **Sub-byte fields** — QR, Opcode, and flag bits require `h_bits`
-- **Reserved bit validation** — Z bits must be zero (`h_attr_bool`)
-- **Length-prefixed data** — Labels and RDATA use `h_length_value`
-- **Pointer validation** — Compression requires contextual checks (`h_tell`)
-- **Repetition controlled by header counts** — `h_repeat_n`
-- **Alternatives in grammar** — Names may be label-based or pointer-based (`h_choice`)
-- **Context storage** — Section counts are saved using `h_action`
+- **Sub-byte fields** - QR, Opcode, and flag bits require `h_bits`
+- **Reserved bit validation** - Z bits must be zero (`h_attr_bool`)
+- **Length-prefixed data** - Labels and RDATA use `h_length_value`
+- **Pointer validation** - Compression requires contextual checks (`h_tell`)
+- **Repetition controlled by header counts** - `h_repeat_n`
+- **Alternatives in grammar** - Names may be label-based or pointer-based (`h_choice`)
+- **Context storage** - Section counts are saved using `h_action`
 
 DNS provides real-world complexity without requiring external state.
 

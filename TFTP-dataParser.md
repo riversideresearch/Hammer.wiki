@@ -16,9 +16,9 @@ DATA packets (opcode 3) carry the actual file contents during a TFTP transfer. E
 
 According to the [RFC](https://www.rfc-editor.org/rfc/rfc1350):
 
-- **Opcode** — 2 bytes, value 3
-- **Block #** — 2 bytes, starts at 1 and increments with each packet (range 1–65535)
-- **Data** — 0 to 512 bytes of file content
+- **Opcode** - 2 bytes, value 3
+- **Block #** - 2 bytes, starts at 1 and increments with each packet (range 1–65535)
+- **Data** - 0 to 512 bytes of file content
 
 A DATA packet with fewer than 512 bytes of data signals the end of the transfer.
 

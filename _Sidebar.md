@@ -43,3 +43,9 @@
 - [Unit Testing](Unit-Testing)
 - [Extending Hammer](Extending-Hammer)
 - [Adding a New Example](Adding-a-New-Example)
+
+**Further Reading**
+
+- [DARPA SafeDocs](https://www.darpa.mil/news/2023/safedocs)
+- [SafeDocs Talk (Sergey Bratus)](https://www.youtube.com/watch?v=lUBQsaQvqF0)
+- [LangSec](https://langsec.org/)

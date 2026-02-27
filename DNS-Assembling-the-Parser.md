@@ -37,7 +37,7 @@ typedef struct {
 | `packet_len` | `parser_api.c` | pointer validation | total message length in bytes |
 | `curr_storage` | body parser (`h_tell` + `h_action`) | pointer validation | "current position" used to validate compression pointers |
 
-> **Key idea:** the header parser doesn't just "recognize bytes" — it also *initializes state* the body parser depends on.
+> **Key idea:** the header parser doesn't just "recognize bytes" - it also *initializes state* the body parser depends on.
 
 ---
 

@@ -23,7 +23,7 @@ HParser *parser = h_choice(
 
 Tries each parser in order from left to right. Returns the result of the first parser that succeeds. If none succeed, the entire parse fails.
 
-Because each sub-parser begins by checking for its specific opcode, a RRQ packet (opcode 1) will fail the `dataParser()` check (opcode 3) immediately, and `h_choice` will move on to the next option. This makes the ordering of parsers in `h_choice` flexible — any order works.
+Because each sub-parser begins by checking for its specific opcode, a RRQ packet (opcode 1) will fail the `dataParser()` check (opcode 3) immediately, and `h_choice` will move on to the next option. This makes the ordering of parsers in `h_choice` flexible - any order works.
 
 ---
 
@@ -48,7 +48,7 @@ If the result is non-NULL, the input matched one of the four TFTP packet types. 
 | `h_choice(a, b, ..., NULL)` | Try each packet type until one matches |
 | `h_parse(parser, input, len)` | Run the assembled parser against raw bytes |
 
-The key insight is that each sub-parser is self-contained — it validates its own opcode, fields, and structure. The top-level `h_choice` simply dispatches to the right one.
+The key insight is that each sub-parser is self-contained - it validates its own opcode, fields, and structure. The top-level `h_choice` simply dispatches to the right one.
 
 ---
 
