@@ -2,9 +2,9 @@ These are the core building blocks of the Hammer library. Everything you build w
 
 ---
 
-## What Is a Parsing Combinator Library?
+## What Is a Parser Combinator Library?
 
-A **parsing combinator** library lets you build parsers by *combining* small, reusable parsers into larger ones. Instead of writing procedural code that manually reads bytes and checks values, you **declare** what valid input looks like and Hammer figures out the rest.
+A **parser combinator** library lets you build parsers by *combining* small, reusable parsers into larger ones. Instead of writing procedural code that manually reads bytes and checks values, you **declare** what valid input looks like and Hammer figures out the rest.
 
 Think of it like LEGO:
 
