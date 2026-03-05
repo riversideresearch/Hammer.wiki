@@ -193,7 +193,7 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_skip(nbits)` | Skip `nbits` bits; AST is `NULL` | - |
 | `h_seek(offset_bits, whence)` | Seek in bits (`SEEK_SET/SEEK_CUR/SEEK_END`); returns new position as `TT_UINT` | - |
 | `h_tell()` | Current bit position; returns `TT_UINT` | - |
-| `h_with_endianness(flags, p)` | Run `p` under endianness flags (`BYTE_* | BIT_*`) | - |
+| `h_with_endianness(flags, p)` | Run `p` under endianness flags (`BYTE_* OR BIT_*`) | - |
 ---
 
 ## Runtime API
