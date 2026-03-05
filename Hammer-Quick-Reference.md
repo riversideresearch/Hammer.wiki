@@ -23,20 +23,83 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `H_VADRULE(name, def, data)` | Validation *after* action, both receive `data` |
 | `H_AVDRULE(name, def, data)` | Validation *before* action, both receive `data` |
 
+### Semantic-action / validation helpers
+
+| Macro | Purpose | Docs |
+|-------|---------|-------|
+| `H_ACT_APPLY(myaction, paction, ...)` | Define `myaction` as a wrapper that calls parameterized action `paction(__VA_ARGS__, p, user_data)` | - |
+| `H_VALIDATE_APPLY(myvalidation, pvalidation, ...)` | Define `myvalidation` as a wrapper that calls parameterized predicate `pvalidation(__VA_ARGS__, p, user_data)` | - |
+
 ### Token Construction (for use inside action functions)
 
 | Macro | Purpose | Docs |
 |-------|---------|------|
-| `H_MAKE_UINT(val)` | Creates an `HParsedToken` with an unsigned int value | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#step-5-the-action-function) |
+| `H_ALLOC(TYP)` | Allocate `TYP` from `p->arena` | `((TYP *)h_arena_malloc(p->arena, sizeof(TYP)))` |
+| `H_MAKE(TYP, VAL)` | Create a token of custom type `TT_##TYP`.  Requires `TT_<type>` constant ≥ `TT_USER` | - |
 | `H_MAKE_SEQ()` | Creates an empty `HParsedToken` sequence | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#step-5-the-action-function) |
+| `H_MAKE_SEQN(N)` | Create empty `TT_SEQUENCE` with expected capacity `N` | - |
+| `H_MAKE_BYTES(ptr, len)` | Create `TT_BYTES` token | - |
+| `H_MAKE_SINT(val)` | Create `TT_SINT` token | - |
+| `H_MAKE_UINT(val)` | Creates an `HParsedToken` with an unsigned int value | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#step-5-the-action-function) |
+| `H_MAKE_DOUBLE(val)` | Create `TT_DOUBLE` token | - |
+| `H_MAKE_FLOAT(val)` | Create `TT_FLOAT` token | - |
 
----
+### Assertions / casts / indexing
+| Macro | Purpose | Docs |
+|-------|---------|------|
+| `h_assert_type(T, tok)` | Assert `tok->token_type == T` and return `tok` (expression) | - |
+| `H_ASSERT(TYP, tok)` | Assert custom token type `TT_##TYP` | - |
+| `H_ASSERT_SEQ(tok)` | Assert `TT_SEQUENCE` | - |
+| `H_ASSERT_BYTES(tok)` | Assert `TT_BYTES` | - |
+| `H_ASSERT_SINT(tok)` | Assert `TT_SINT` | - |
+| `H_ASSERT_UINT(tok)` | Assert `TT_UINT` | - |
+| `H_ASSERT_DOUBLE(tok)` | Assert `TT_DOUBLE` | - |
+| `H_ASSERT_FLOAT(tok)` | Assert `TT_FLOAT` | - |
+| `H_CAST(TYP, tok)` | Assert Custom type `TT_##TYP`, then return `(TYP*)tok->user` | - |
+| `H_CAST_SEQ(tok)` | Assert sequence, then return `tok->seq` | - |
+| `H_CAST_BYTES(tok)` | Assert bytes, then return `tok->bytes` | - |
+| `H_CAST_SINT(tok)` | Assert sint, then return `tok->sint` | - |
+| `H_CAST_UINT(tok)` | Assert uint, then return `tok->uint` | - |
+| `H_CAST_DOUBLE(tok)` | Assert double, then return `tok->dbl` | - |
+| `H_CAST_FLOAT(tok)` | Assert float, then return `tok->flt` | - |
+| `H_INDEX_TOKEN(seq, ...)` | Nested index access via `h_seq_index_path`. Terminates path with `-1` internally | - |
+| `H_INDEX(TYP, seq, ...)` | `H_CAST(TYP, H_INDEX_TOKEN(seq, ...))` Nested sequence access | - |
+| `H_INDEX_SEQ(seq, ...)` | Nested access returning sequence pointer | - |
+| `H_INDEX_BYTES(seq, ...)` | Nested access returning `.bytes` | - |
+| `H_INDEX_SINT(seq, ...)` | Nested access returning `.sint` | - |
+| `H_INDEX_UINT(seq, ...)` | Nested access returning `.uint` | - |
+| `H_INDEX_DOUBLE(seq, ...)` | Nested access returning `.dbl` | - |
+| `H_INDEX_FLOAT(seq, ...)` | Nested access returning `.flt` | - |
+| `H_FIELD_TOKEN(...)` | Like `H_INDEX_TOKEN` but uses `p->ast`. For action functions | - |
+| `H_FIELD(TYP, ...)` | Like `H_INDEX` but uses `p->ast`. For action functions | - |
+| `H_FIELD_SEQ(...)` | Like `H_INDEX_SEQ` but uses `p->ast` | - |
+| `H_FIELD_BYTES(...)` | Like `H_INDEX_BYTES` but uses `p->ast` | - |
+| `H_FIELD_SINT(...)` | Like `H_INDEX_SINT` but uses `p->ast` | - |
+| `H_FIELD_UINT(...)` | Like `H_INDEX_UINT` but uses `p->ast` | - |
+| `H_FIELD_DOUBLE(...)` | Like `H_INDEX_DOUBLE` but uses `p->ast` | - |
+| `H_FIELD_FLOAT(...)` | Like `H_INDEX_FLOAT` but uses `p->ast` | - |
+
+### Parser constructor convenience macros (`hammer.h`)
+
+| Macro | Purpose | Example Usage |
+|-------|---------|---------------|
+| `h_literal("str")` | Literal byte-string parser for string literals (expands to `h_token((uint8_t*)s, sizeof(s)-1)`) | - |
+| `h_drop_from(seq, ...)` | Convenience wrapper for `h_drop_from_` that auto-terminates the index list with `-1` | - |
+
+
+### Endianness flags (`hammer.h`)
+
+| Constant | Meaning |
+|----------|---------|
+| `BYTE_BIG_ENDIAN` / `BYTE_LITTLE_ENDIAN` | Byte order |
+| `BIT_BIG_ENDIAN` / `BIT_LITTLE_ENDIAN` | Bit order within bytes |
 
 ## Data Type Parsers
 
 | Function | Bits | Signed | Example Usage |
 |----------|------|--------|---------------|
 | `h_bits(n, signed)` | *n* | configurable | [NTP: Header](NTP-Parsing-the-Header#step-1-sub-byte-fields-with-h_bits) - LI (2 bits), VN (3 bits), Mode (3 bits) |
+| `h_bytes(len)` | `len*8` | - | `TT_BYTES` | - |
 | `h_int8()` | 8 | yes | [NTP: Header](NTP-Parsing-the-Header#step-3-define-each-header-field) - Poll, Precision |
 | `h_uint8()` | 8 | no | [NTP: Header](NTP-Parsing-the-Header#step-3-define-each-header-field) - Stratum |
 | `h_int16()` | 16 | yes | [NTP: Data Fields](NTP-Parsing-Data-Fields#root-delay-and-root-dispersion-32-bit-fixed-point) - Root Delay/Dispersion halves |
@@ -45,7 +108,6 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_uint32()` | 32 | no | [NTP: Data Fields](NTP-Parsing-Data-Fields#reference-identifier-32-bit) - Reference ID, Key ID |
 | `h_int64()` | 64 | yes | [NTP: Extensions](NTP-Extension-Fields-and-MAC#the-mac-message-authentication-code) - Message Digest |
 | `h_uint64()` | 64 | no | - |
-
 ---
 
 ## Combinators
@@ -60,6 +122,7 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_repeat_n(p, n)` | Parse `p` exactly `n` times; result is a `TT_SEQUENCE` | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#step-2-grouping-hex-pairs-with-h_repeat_n) |
 | `h_sepBy(p, sep)` | Zero or more `p` separated by `sep`; results of `sep` are discarded | - |
 | `h_sepBy1(p, sep)` | One or more `p` separated by `sep`; results of `sep` are discarded | - |
+| `h_permutation(a, b, ..., NULL)` | Match all parsers exactly once in any order; returns results in **argument order** | - |
 
 > **`h_many1` vs `h_sequence` + `h_many`:** `h_many1(p)` and `h_sequence(p, h_many(p), NULL)` match the same inputs, but their results differ. `h_many1` returns a flat sequence, while the `h_sequence` version returns a sequence whose second element is another sequence.
 
@@ -84,6 +147,7 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_middle(a, b, c)` | Parse `a`, `b`, `c` in order; return only `b`'s result | - |
 | `h_ignore(p)` | Parse with `p`; on success, return a `NULL` AST (elided from surrounding sequences) | - |
 | `h_whitespace(p)` | Consume and discard leading whitespace (space, tab, newline, etc.), then apply `p` | - |
+| `h_drop_from_(seq, i0, i1, ..., -1)` | Parse a sequence but drop specified indices from the result sequence | - |
 
 ### Token and Character Matching
 
@@ -110,25 +174,53 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_epsilon_p()` | Consume no input, always succeed. Result is non-`NULL` but AST is `NULL` |
 | `h_nothing_p()` | Always fail. Useful for stubbing out parsers during development |
 
-### Data-Dependent Parsing
+### Data-Dependent & State/Continuation
 
 | Function | Description | Example Usage |
 |----------|-------------|---------------|
 | `h_put_value(p, name)` | Parse with `p`; store result under `name` | [NTP: Extensions](NTP-Extension-Fields-and-MAC#step-2-parse-and-store-the-length-with-h_put_value) |
+| `h_get_value(name)` | Retrieve store value `name` without freeing | - |
 | `h_free_value(name)` | Retrieve stored value and free the binding | [NTP: Extensions](NTP-Extension-Fields-and-MAC#step-3-retrieve-the-length-with-h_free_value) |
 | `h_length_value(len_p, val_p)` | Parse `len_p` for a count *n*, then parse `val_p` *n* times | [NTP: Extensions](NTP-Extension-Fields-and-MAC#step-5-read-variable-length-data-with-h_length_value) |
 | `h_action(p, fn, data)` | Parse with `p`; transform result with C function `fn` | [NTP: Extensions](NTP-Extension-Fields-and-MAC#step-4-transform-the-length-with-h_action) |
+| `h_bind(p, k, env)` | Monadic bind for HParsers. Run p and call result x. Then run k(x, env). Fail if p fails or if k(env, x) fails or if k(env,x) is NULL. | - |
 | `h_indirect()` | Create a forward-declared parser for recursive grammars | [Hammer Fundamentals](Hammer-Fundamentals#indirect-binding-for-recursive-grammars) |
 | `h_bind_indirect(indirect, p)` | Bind a parser created with `h_indirect()` to an actual parser `p` | [Hammer Fundamentals](Hammer-Fundamentals#indirect-binding-for-recursive-grammars) |
 
+
+| Function | Description | Docs |
+|----------|-------------|------|
+| `h_skip(nbits)` | Skip `nbits` bits; AST is `NULL` | - |
+| `h_seek(offset_bits, whence)` | Seek in bits (`SEEK_SET/SEEK_CUR/SEEK_END`); returns new position as `TT_UINT` | - |
+| `h_tell()` | Current bit position; returns `TT_UINT` | - |
+| `h_with_endianness(flags, p)` | Run `p` under endianness flags (`BYTE_* | BIT_*`) | - |
 ---
 
 ## Runtime API
 
+### One shot parsing
 | Function | Description | Docs |
 |----------|-------------|------|
 | `h_parse(parser, data, len)` | Run `parser` on `data`; returns `HParseResult *` or `NULL` | [Hammer Fundamentals](Hammer-Fundamentals#running-a-parser-with-h_parse) |
+
+### Incremental parsing
+| Function | Description | Docs |
+|----------|-------------|------|
+| `h_parse_start(p)` | Start an incremental parse; returns `HSuspendedParser*` or `NULL` if unsupported. **Only supported by some backends** | - |
+| `h_parse_chunk(s, input, length)` | Feed a chunk; returns `true` if parser `s` is done (needs no more input) | - |
+| `h_parse_finish(s)` | Finish incremental parse; signals end-of-input; returns `HParseResult*` or `NULL` | - |
+
+### Result lifecycle
+| Function | Description | Docs |
+|----------|-------------|------|
+| `h_parse_result_free(result)` | Free an `HParseResult` when done | [DNS: Assembling](DNS-Assembling-the-Parser#5-cleanup) |
+
+### Debug printing / formatting
+| Function | Description | Docs |
+|----------|-------------|------|
 | `h_pprint(stream, tok, indent, delta)` | Pretty-print an `HParsedToken` tree to a `FILE *` stream | [Running and Testing](NTP-Running-and-Testing#debugging-tips) |
+| `h_pprintln(stream, tok)` | Pretty-print an `HParsedToken` to the given output. Print a trailing newline | - |
+| `h_write_result_unamb(tok)` | Pretty-print an `HParsedToken` in an unambiguous form. Returns string that must be freed | - |
 
 ---
 
@@ -138,30 +230,58 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 
 | `HTokenType` | Value | Union Field | Description |
 |--------------|-------|-------------|-------------|
+| `TT_INVALID` | 0 | - | Invalid token types (internal / sentinel) |
 | `TT_NONE` | 1 | - | No value (used by `h_optional` on failure, `h_end_p`, etc.) |
 | `TT_BYTES` | 2 | `.bytes` | Byte string with `.token` (pointer) and `.len` (length) |
 | `TT_SINT` | 4 | `.sint` | Signed integer (`int64_t`) |
 | `TT_UINT` | 8 | `.uint` | Unsigned integer (`uint64_t`) |
+| `TT_DOUBLE` | 12 | `.dbl` | Double-precision float |
+| `TT_FLOAT` | 13 | `.flt` | Single-precision float |
 | `TT_SEQUENCE` | 16 | `.seq` | Sequence of `HParsedToken *` elements |
-| `TT_USER` | 32+ | `.user` | User-defined type (`void *`). See [User-Defined Token Types](Hammer-Fundamentals#user-defined-token-types) |
+| `TT_ERR` | 32 | - | Error token type (backend / internal use) |
+| `TT_USER` | 64+ | `.user` | User-defined type (`void *`). See [User-Defined Token Types](Hammer-Fundamentals#user-defined-token-types) |
 
 ---
 
 ## Parse Tree Manipulation (for Action Functions)
 
+### Common struct fileds
 | API | Description | Example Usage |
 |-----|-------------|---------------|
 | `result->ast` | Root `HParsedToken *` of a parse result | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
 | `token->token_type` | The `HTokenType` discriminant indicating which union field is valid | [Hammer Fundamentals](Hammer-Fundamentals#parse-results-in-detail) |
-| `token->seq->used` | Number of elements in a sequence token | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
-| `token->uint` | Unsigned integer value of a token | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
-| `token->sint` | Signed integer value of a token | - |
 | `token->bytes.token` | Pointer to byte data in a `TT_BYTES` token | - |
 | `token->bytes.len` | Length of byte data in a `TT_BYTES` token | - |
-| `h_seq_index(seq, i)` | Get element at index `i` of a sequence | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
-| `h_seq_snoc(seq, elem)` | Append `elem` to sequence `seq` | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
-| `H_MAKE_UINT(val)` | Create a new uint token | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#step-5-the-action-function) |
-| `H_MAKE_SEQ()` | Create a new empty sequence token | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#step-5-the-action-function) |
+| `token->sint` | Signed integer value of a token | - |
+| `token->uint` | Unsigned integer value of a token | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
+| `token->dbl` | Value for `TT_DOUBLE` | - |
+| `token->flt` | Value for `TT_FLOAT` | - |
+| `token->seq->used` | Number of elements in a sequence token | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
+| `token->seq->elements[i]` | Element pointers (raw) | - |
+
+### Sequence helpers
+| API | Description | Example Usage |
+|-----|-------------|---------------|
+| `h_seq_len(tok)` | Length of a sequence token | - |
+| `h_seq_elements(tok)` | Pointer to element array | - |
+| `h_seq_index(tok, i)` | Get element at index `i` of a sequence | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
+| `h_seq_index_path(tok, i, ..., -1)` | Nested access by index path | - |
+| `h_seq_snoc(seq_tok, elem_tok)` | Append one element to a sequence | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
+| `h_seq_append(seq_tok, other_seq_tok)` | Append many elements from another sequence | - |
+| `h_seq_flatten(arena, tok)` | Flatten nested sequences into a single sequence | - |
+
+### Token constructors
+
+| API | Description | Example Usage |
+|-----|-------------|---------------|
+| `h_make(arena, type, value)` | Generic constructor | - |
+| `h_make_seq(arena)` | Empty sequence | - |
+| `h_make_seqn(arena, n)` | Empty sequence with expected size | - |
+| `h_make_bytes(arena, ptr, len)` | Bytes token | - |
+| `h_make_sint(arena, val)` | Signed int token | - |
+| `h_make_uint(arena, val)` | Unsigned int token | - |
+| `h_make_double(arena, val)` | Double token | - |
+| `h_make_float(arena, val)` | Float token | - |
 
 ---
 
@@ -177,6 +297,7 @@ Hammer provides ready-made action functions you can pass to `h_action` or use wi
 | `h_act_index(i, p, data)` | Given a sequence, return element at index `i`. Returns NULL AST if out of bounds |
 | `h_act_flatten` | Recursively flatten nested sequences into a single top-level sequence |
 | `h_act_ignore` | Replace the AST with `NULL` (action equivalent of the `h_ignore` combinator) |
+---
 
 ### Example
 
@@ -186,6 +307,83 @@ H_RULE(pair, h_sequence(h_uint8(), h_uint16(), NULL));
 HParser *first_only = h_action(pair, h_act_first, NULL);
 HParser *second_only = h_action(pair, h_act_second, NULL);
 ```
+---
+
+## Backend Management
+
+| Function | Description | Example Usage |
+|----------|-------------|---------------|
+| `h_is_backend_available(backend)` | Returns 1 if backend is available, else 0 | - |
+| `h_get_default_backend()` | Returns default backend (currently `PB_PACKRAT`) | - |
+| `h_get_default_backend_vtable()` | Returns default backend vtable | - |
+| `h_query_backend_by_name(name)` | Lookup backend enum by name; returns `PB_INVALID` if unknown | - |
+| `h_get_backend_with_params_by_name("lalr(1)")` | Parse backend specification string into a backend+params config | - |
+| `h_copy_backend_with_params(cfg)` | Copy a backend+params config | - |
+| `h_free_backend_with_params(cfg)` | Free a backend+params config | - |
+| `h_get_name_for_backend(backend)` | Get backend name (const; do not free) | - |
+| `h_get_name_for_backend_with_params(cfg)` | Get backend name string (allocated; must free) | - |
+| `h_get_descriptive_text_for_backend(backend)` | Get descriptive text (const; do not free) | - |
+| `h_get_descriptive_text_for_backend_with_params(cfg)` | Get descriptive text (allocated; must free) | - |
+
+---
+
+## Parser Compilation
+
+| Function | Description | Example Usage |
+|----------|-------------|---------------|
+| `h_compile(parser, backend, params)` | Compile a parser for a backend | - |
+| `h_compile_for_backend_with_params(parser, cfg)` | Compile using a backend config created from name+params | - |
+
+---
+
+## Bit Writer
+
+| Function | Description | Example Usage |
+|----------|-------------|---------------|
+| `h_bit_writer_new(mm__)` | Create a new `HBitWriter` | - |
+| `h_bit_writer_put(w, data, nbits)` | Append `nbits` bits of `data` into writer | - |
+| `h_bit_writer_get_buffer(w, &len)` | Get internal buffer pointer + length (bytes) | - |
+| `h_bit_writer_free(w)` | Free writer and buffer | - |
+
+---
+
+## Benchmarking 
+
+| Function | Description | Example Usage |
+|----------|-------------|---------------|
+| `h_benchmark(parser, testcases)` | Run parser against testcases across backends; returns results | - |
+| `h_benchmark_report(stream, results)` | Print a report | - |
+
+---
+
+## Result Buffer Printers 
+
+Low-level helpers used by some printers / registry functions.
+
+| Function | Description | Example Usage |
+|----------|-------------|---------------|
+| `h_append_buf(buf, input, len)` | Append string data to a result buffer | - |
+| `h_append_buf_c(buf, char)` | Append one char | - |
+| `h_append_buf_formatted(buf, fmt, ...)` | Append printf-style formatted text | - |
+
+---
+
+## Token Type Registry 
+
+| Function | Description | Example Usage |
+|----------|-------------|---------------|
+| `h_allocate_token_type(name)` | Allocate a new token type id | - |
+| `h_allocate_token_new(name, unamb_sub, pprint)` | Allocate token type with print functions | - |
+| `h_get_token_type_number(name)` | Lookup token type id by name | - |
+| `h_get_token_type_name(token_type)` | Lookup token type name by id | - |
+
+---
+
+## Allocators 
+
+| Function | Description | Example Usage |
+|----------|-------------|---------------|
+| `h_sloballoc(mem, size)` | Allocator backed by a fixed caller-provided memory region | - |
 
 ---
 
