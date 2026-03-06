@@ -46,8 +46,10 @@ Unlike DATA packets (which start at 1), ACK block numbers start at 0.
 ## Step 3: Assemble the ACK Parser
 
 ```c
-H_RULE(ackPacket, h_sequence(opc, blockNum, NULL));
+H_RULE(ackPacket, h_sequence(opc, blockNum, h_end_p(), NULL));
 ```
+
+`h_end_p()` ensures there are no extra bytes after the block number, since an ACK packet is exactly 4 bytes.
 
 ---
 

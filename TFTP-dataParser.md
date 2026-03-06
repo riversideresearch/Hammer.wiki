@@ -55,10 +55,10 @@ H_RULE(dataBytes, h_sequence(h_many(h_uint8()), h_attr_bool(h_tell(), validate_d
 `h_many` matches zero or more occurrences of `h_uint8()`, consuming all remaining bytes. `h_attr_bool` attaches a predicate function, which returns true or false, to a parser. The function is evaluated over the parser's result, the parser in this example is `h_tell()`, and the function is `validate_dataBytes`. The parse only succeeds if the attribute function returns true. `h_tell()` returns the current location of the abstract syntax tree cursor as a `uint` number of bits. The Function `validate_dataBytes` takes the value of `h_tell()` and checks to see if that is within the acceptable range for a data packet's data field.
 ```c
 bool validate_dataBytes(HParseResult *result, void* user_data){
-    return result && result->ast && ((result->ast->uint)-16) <= (512*8);
+    return result && result->ast && ((result->ast->uint)-32) <= (512*8);
 }
 ```
-16 bits are subtracted from the `h_tell()` value due to the leading 4 bytes of the packet being dedicated to packet identification. The max value of the data field is 512 bytes, which is equal to (512 * 8 bits). `h_end_p()` then asserts there is no unconsumed input. 
+32 bits are subtracted from the `h_tell()` value due to the leading 4 bytes of the packet (opcode + block number) being dedicated to packet identification (4 bytes × 8 bits = 32 bits). The max value of the data field is 512 bytes, which is equal to (512 * 8 bits). `h_end_p()` then asserts there is no unconsumed input. 
 
 ---
 

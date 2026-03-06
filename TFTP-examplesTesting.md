@@ -3,7 +3,7 @@ Once you've built the TFTP parser, the next step is to verify it correctly accep
 - **Good packets** should be accepted (parse succeeds)
 - **Bad packets** should be rejected (parse fails)
 
-> **Source file:** `main.c`  
+> **Source files:** `main.c`, `tests.c`, `tests.h`
 > **Hammer concepts:** `h_parse` failure propagation · structural validation
 
 ---
@@ -13,11 +13,13 @@ Once you've built the TFTP parser, the next step is to verify it correctly accep
 ```
 examples/tftp/
 ├── Makefile       # Build system
-├── main.c         # Entry point with test packets
+├── main.c         # Entry point, calls test runners
+├── tests.c        # Test cases for each packet type
+├── tests.h        # Test runner function declarations
 └── tftp.c         # TFTP protocol grammar
 ```
 
-Test cases are currently defined inline in `main.c` as byte arrays representing valid and invalid TFTP packets.
+Test cases are defined in `tests.c` as byte arrays representing valid and invalid TFTP packets. Each packet type has its own test runner function (`run_rrqwrq_tests`, `run_data_tests`, `run_ack_tests`, `run_error_tests`) declared in `tests.h` and called from `main.c`.
 
 ---
 
@@ -44,13 +46,19 @@ The executable runs each test case and reports the result.
 ### Expected output for a passing test
 
 ```
-Test 'testnumber' parsed
+RRQ/WRQ Test 1 (normal write request): PASSED ✓
 ```
 
-### Expected output for a failing test
+### Expected output for a failing test (correctly rejected invalid input)
 
 ```
-Test 'testnumber' died
+RRQ/WRQ Test 3 (invalid op code): PASSED ✓ (correctly rejected)
+```
+
+### Expected output when all tests pass
+
+```
+All tests passed!
 ```
 
 ---
