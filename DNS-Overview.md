@@ -94,19 +94,14 @@ DNS provides real-world complexity without requiring external state.
 ## Project Structure
 ```
 examples/dns/
-├── Makefile              # Build system (library + CLI + nfqueue targets)
+├── Makefile              # Build system (library + CLI)
 ├── main.c                # Entry point: reads input, calls dns_parse_packet()
 ├── dns.c                 # DNS protocol grammar defined with Hammer
 ├── dns.h                 # DNSContext and parser prototypes
-├── parser_api.c          # Orchestrates header + body parsing
-├── parser_api.h          # API: dns_parse_packet()
-├── dns_nfqueue.c         # NFQUEUE integration (optional)
 ├── tests/
 │   ├── good_packets/     # Structurally valid test packets
 │   ├── bad_packets/      # Structurally invalid test packets
 │   └── runtests.py       # Automated test runner
-├── real_traffic/         # Captured real DNS packets for testing
-└── live_test/            # Live client/server test scripts
 ```
 
 | File | Role |
@@ -114,10 +109,7 @@ examples/dns/
 | `main.c` | Entry point. Reads input (stdin or file), calls `dns_parse_packet()`, prints result. |
 | `dns.c` | Defines the DNS protocol grammar using Hammer combinators. |
 | `dns.h` | Defines `DNSContext` and parser declarations (`headerParser`, `bodyParser`). |
-| `parser_api.c` | Orchestrates parsing: initializes context, runs header then body parser. |
 | `tests/runtests.py` | Runs all good/bad/real-traffic packets and checks results. |
-
-`main.c` reads a packet and delegates to `dns_parse_packet()` (in `parser_api.c`), which initializes a `DNSContext`, parses the header, stores the section counts, and then parses the body.
 
 ---
 
@@ -129,17 +121,23 @@ make
 The Makefile uses `pkg-config` to find Hammer and builds a static library plus the CLI executable:
 ```makefile
 CC = gcc
-CFLAGS = -g -Wall -I./src $(shell pkg-config --cflags libhammer)
+CFLAGS = -g -Wall -I. $(shell pkg-config --cflags libhammer)
 LDFLAGS = $(shell pkg-config --libs libhammer)
 
-SRCDIR = src
-BUILDDIR = build
+TARGET = dns_parser
+SRCS = main.c dns.c
+OBJS = $(SRCS:.c=.o)
 
-LIB = libdnsparser.a
-LIBSRC = $(SRCDIR)/dns.c $(SRCDIR)/parser_api.c
+all: $(TARGET)
 
-TARGET = dnsparser
-CLISRC = $(SRCDIR)/main.c
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+
+%.o: %.c dns.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJS) $(TARGET)
 ```
 
 ## Quick Test
