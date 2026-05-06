@@ -6,7 +6,7 @@ These are the core building blocks of the Hammer library. Everything you build w
 
 A **parser combinator** library lets you build parsers by *combining* small, reusable parsers into larger ones. Instead of writing procedural code that manually reads bytes and checks values, you **declare** what valid input looks like and Hammer figures out the rest.
 
-Think of it like LEGO:
+Think of it like LEGO blocks:
 
 - You start with tiny bricks: "parse one byte", "parse a 16-bit integer".
 - You snap bricks together: "parse this, *then* that" (sequence).
