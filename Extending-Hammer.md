@@ -129,53 +129,9 @@ Cleans up anything that `.compile` created.
 
 ## Adding New Language Bindings
 
-Bindings live in `src/bindings/LANGUAGE/`. Each directory must have its own `SConscript`. Add the language name to the `bindings` list variable near the top of `SConstruct` (`vars.Add(ListVariable('bindings', ...))`).
+For a complete walkthrough — including SWIG typemaps, `SConscript` templates, test reporter integration, and a contributor checklist — see the dedicated guide:
 
-### SConscript Template
-
-#### Building
-
-Import the environment and add any needed symbols:
-
-```python
-Import('env libhammer_shared testruns targets')
-```
-
-Clone the environment so your changes don't affect other parts of the build:
-
-```python
-langenv = env.Clone(IMPLICIT_COMMAND_DEPENDENCIES = 0)
-langenv.Append(...)  # CPPPATH, CFLAGS, LDFLAGS, etc.
-```
-
-Set up and register the build target:
-
-```python
-langtarget = langenv.SharedLibrary(sources)
-Default(langtarget)
-```
-
-#### Testing
-
-Clone a test environment, set up a test target, and alias it to `test`:
-
-```python
-langtest = testenv.Alias("test", [langtesttarget], langtesttarget)
-AlwaysBuild(langtest)
-testruns.append(langtest)
-```
-
-`AlwaysBuild` ensures `scons test` always runs the tests, even if they're up to date.
-
-#### Installing
-
-Set up the install target using the language's native installation tools when possible (e.g., Python's `distutils`, Perl's `MakeMaker`) for cross-platform compatibility:
-
-```python
-langinstallexec = langenv.Command(...)
-langinstall = Alias('installlang', [langinstallexec], langinstallexec)
-targets.append(langinstall)
-```
+**[Adding a New Binding](Adding-a-New-Binding)**
 
 ---
 
