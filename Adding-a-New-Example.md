@@ -48,7 +48,7 @@ Use this template for your Overview page:
 
 Brief description of the protocol and what the parser does.
 
-> **Prerequisites:** [Getting Started](Getting-Started) - Hammer installed.
+> **Prerequisites:** [Getting Started](Getting-Started) - Hammer built in the checkout or installed system-wide.
 
 ---
 

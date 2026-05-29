@@ -1,7 +1,7 @@
 DATA packets (opcode 3) carry the actual file contents during a TFTP transfer. Each DATA packet contains a block number and a variable-length payload.
 
 > **Source file:** `tftp.c`  
-> **Hammer concepts:** `h_int_range` · `h_many` · `h_end_p` · `h_sequence`· `h_tell()`· `h_atter_bool()`
+> **Hammer concepts:** `h_int_range` · `h_many` · `h_end_p` · `h_sequence` · `h_tell()` · `h_attr_bool()`
 
 ---
 
@@ -78,8 +78,8 @@ H_RULE(dataPacket, h_sequence(opc, blockNum, dataBytes, NULL));
 | Value range | `h_int_range(p, 1, MAX)` | Block number starts at 1 |
 | Zero or more | `h_many` | Data payload is variable length |
 | End-of-input | `h_end_p` | Ensures all bytes are consumed |
-| Parser Position| `h_tell()` | Determining how many bits have been parsed |
-| Functional Verification | `h_atter_bool()` | using conditional functions on parser output |
+| Parser position | `h_tell()` | Determining how many bits have been parsed |
+| Functional verification | `h_attr_bool()` | Uses conditional functions on parser output |
 
 ---
 

@@ -21,20 +21,16 @@ This project supports two workflows:
 ├── main.c
 ├── dns.c
 ├── dns.h
-├── parser_api.c
-├── parser_api.h
-├── tests/
-│   ├── good_packets/
-│   ├── bad_packets/
-│   └── runtests.py
-└── real_traffic/
+└── tests/
+    ├── good_packets/
+    ├── bad_packets/
+    └── runtests.py
 ```
 
 The test suite is intentionally split into:
 
 - `tests/good_packets/` - packets expected to be accepted
 - `tests/bad_packets/` - packets expected to be rejected
-- `real_traffic/` - captured real DNS packets (also tested by the runner)
 
 ---
 
@@ -99,8 +95,6 @@ The repository includes a Python script that runs all packets in both directorie
   - expects `"Packet Passed"`
 - Runs every file in `tests/bad_packets/`
   - expects rejection (anything that is not `"Packet Passed"`)
-- Runs every file in `real_traffic/`
-  - expects `"Packet Passed"`
 
 The output is reported as:
 
@@ -126,10 +120,6 @@ Testing good packets...
 
 Testing bad packets...
 [PASS] (packet rejected) bad_packets/truncated_header.bin
-...
-
-Testing real packets
-[PASS] (packet accepted) ../real_traffic/dns_packet_0.bin
 ...
 ```
 

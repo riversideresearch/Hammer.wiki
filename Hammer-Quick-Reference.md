@@ -104,8 +104,8 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_uint8()` | 8 | no | [NTP: Header](NTP-Parsing-the-Header#step-3-define-each-header-field) - Stratum |
 | `h_int16()` | 16 | yes | [NTP: Data Fields](NTP-Parsing-Data-Fields#root-delay-and-root-dispersion-32-bit-fixed-point) - Root Delay/Dispersion halves |
 | `h_uint16()` | 16 | no | [NTP: Extensions](NTP-Extension-Fields-and-MAC#step-2-parse-and-store-the-length-with-h_put_value) - Extension length |
-| `h_int32()` | 32 | yes | [NTP: Data Fields](NTP-Parsing-Data-Fields#timestamps-64-bit) - Timestamp fractions |
-| `h_uint32()` | 32 | no | [NTP: Data Fields](NTP-Parsing-Data-Fields#reference-identifier-32-bit) - Reference ID, Key ID |
+| `h_int32()` | 32 | yes | - |
+| `h_uint32()` | 32 | no | [NTP: Data Fields](NTP-Parsing-Data-Fields#reference-identifier-32-bit) - Reference ID, timestamp halves, Key ID |
 | `h_int64()` | 64 | yes | [NTP: Extensions](NTP-Extension-Fields-and-MAC#the-mac-message-authentication-code) - Message Digest |
 | `h_uint64()` | 64 | no | - |
 ---

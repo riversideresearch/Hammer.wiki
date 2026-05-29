@@ -44,7 +44,7 @@ Each example walks through building a complete, working parser for a real networ
 | | |
 |-|-|
 | **Difficulty** | Intermediate |
-| **Source** | [`dns.c`](../examples/dns/dns.c), [`dns.h`](../examples/dns/dns.h), [`main.c`](../examples/dns/main.c), [`parser_api.c`](../examples/dns/parser_api.c) |
+| **Source** | [`dns.c`](../examples/dns/dns.c), [`dns.h`](../examples/dns/dns.h), [`main.c`](../examples/dns/main.c) |
 | **Packet size** | 12-byte header + variable-length body|
 | **What you'll build** | A structural validator for DNS query and response packets [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035) |
 

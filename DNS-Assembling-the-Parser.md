@@ -39,7 +39,7 @@ typedef struct {
 | `ancount` | header parser (`h_action`) | body parser (`h_repeat_n`) | number of Answer RRs |
 | `nscount` | header parser (`h_action`) | body parser (`h_repeat_n`) | number of Authority RRs |
 | `arcount` | header parser (`h_action`) | body parser (`h_repeat_n`) | number of Additional RRs |
-| `packet_len` | `parser_api.c` | pointer validation | total message length in bytes |
+| `packet_len` | `main.c` | pointer validation | total message length in bytes |
 | `curr_storage` | body parser (`h_tell` + `h_action`) | pointer validation | "current position" used to validate compression pointers |
 
 > **Key idea:** the header parser doesn't just "recognize bytes" - it also *initializes state* the body parser depends on.
@@ -184,13 +184,12 @@ What makes this assembly pattern work is the shared context:
 
 - The **header** parse validates the fixed structure and populates `DNSContext`
 - The **body** parse uses that stored information to validate variable-length sections
-- `dns_parse_packet()` accepts a packet only if both parses succeed
+- `main.c` accepts a packet only if both parses succeed
 
 This is a clean, practical approach for a *validator*:
 
 - It rejects invalid packets early
 - It keeps header and body logic modular
-- It wraps the two-phase flow behind a simple API (`dns_parse_packet`)
 - It uses the DNS spec's "counts drive structure" rule directly in the grammar
 
 

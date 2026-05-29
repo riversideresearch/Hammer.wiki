@@ -39,10 +39,10 @@ Output:  0xE3  0x00  0x03  0xFA  ...   (byte values)
 
 Matches a single input byte whose value is between `lower` and `upper` (inclusive). This works on **byte values**, so `h_ch_range('0', '9')` matches ASCII digits and `h_ch_range('a', 'f')` matches lowercase hex letters.
 
-A single hex digit is either `0-9` or `a-f`. We combine both ranges with `h_choice`:
+A single hex digit is either `0-9`, `a-f`, or `A-F`. We combine those ranges with `h_choice`:
 
 ```c
-h_choice(h_ch_range('0', '9'), h_ch_range('a', 'f'), NULL)
+h_choice(h_ch_range('0', '9'), h_ch_range('a', 'f'), h_ch_range('A', 'F'), NULL)
 ```
 
 This matches exactly one hex character.
@@ -58,7 +58,7 @@ Matches `parser` exactly `count` times. The result is a sequence of `count` pars
 Each byte is encoded as two hex characters. We use `h_repeat_n` with a count of 2:
 
 ```c
-H_RULE(hex_octet, h_repeat_n(h_choice(h_ch_range('0', '9'), h_ch_range('a', 'f'), NULL), 2));
+H_RULE(hex_octet, h_repeat_n(h_choice(h_ch_range('0', '9'), h_ch_range('a', 'f'), h_ch_range('A', 'F'), NULL), 2));
 ```
 
 `hex_octet` matches exactly two hex characters, e.g., `"e3"`, `"ff"`, `"00"`.
@@ -166,7 +166,7 @@ For each hex octet (pair of characters):
 
 ```c
 HParser *topDownParse() {
-    H_RULE(hex_octet, h_repeat_n(h_choice(h_ch_range('0', '9'), h_ch_range('a', 'f'), NULL), 2));
+    H_RULE(hex_octet, h_repeat_n(h_choice(h_ch_range('0', '9'), h_ch_range('a', 'f'), h_ch_range('A', 'F'), NULL), 2));
     H_RULE(hex_string, h_left(h_many(hex_octet), h_end_p()));
     H_ARULE(hex_to_dec, hex_string);
 

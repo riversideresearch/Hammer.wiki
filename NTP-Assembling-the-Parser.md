@@ -94,10 +94,10 @@ HParser *ntpParser() {
     H_RULE(root_delay, h_sequence(h_int16(), h_int16(), NULL));
     H_RULE(root_disp, h_sequence(h_int16(), h_int16(), NULL));
     H_RULE(ref_id, h_uint32());
-    H_RULE(ref_ts, h_sequence(h_uint32(), h_int32(), NULL));
-    H_RULE(org_ts, h_sequence(h_uint32(), h_int32(), NULL));
-    H_RULE(rec_ts, h_sequence(h_uint32(), h_int32(), NULL));
-    H_RULE(xmt_ts, h_sequence(h_uint32(), h_int32(), NULL));
+    H_RULE(ref_ts, h_sequence(h_uint32(), h_uint32(), NULL));
+    H_RULE(org_ts, h_sequence(h_uint32(), h_uint32(), NULL));
+    H_RULE(rec_ts, h_sequence(h_uint32(), h_uint32(), NULL));
+    H_RULE(xmt_ts, h_sequence(h_uint32(), h_uint32(), NULL));
 
     H_RULE(essential_fields,
            h_sequence(header, root_delay, root_disp, ref_id,
@@ -145,10 +145,10 @@ int main(int argc, char *argv[]) {
     FILE *f_input = stdin;
 
     if (argc > 1) {
-        f_input = fopen(argv[1], "rx");
+        f_input = fopen(argv[1], "rb");
         if (!f_input) {
             puts("ERR: cannot open file");
-            return 0;
+            return 1;
         }
     } else {
         puts("Reading from stdin");
@@ -195,10 +195,10 @@ h_left
 │   │   │   ├── root_delay       (h_int16 + h_int16)
 │   │   │   ├── root_disp        (h_int16 + h_int16)
 │   │   │   ├── ref_id           (h_uint32)
-│   │   │   ├── ref_ts           (h_uint32 + h_int32)
-│   │   │   ├── org_ts           (h_uint32 + h_int32)
-│   │   │   ├── rec_ts           (h_uint32 + h_int32)
-│   │   │   └── xmt_ts           (h_uint32 + h_int32)
+│   │   │   ├── ref_ts           (h_uint32 + h_uint32)
+│   │   │   ├── org_ts           (h_uint32 + h_uint32)
+│   │   │   ├── rec_ts           (h_uint32 + h_uint32)
+│   │   │   └── xmt_ts           (h_uint32 + h_uint32)
 │   │   ├── ext_fields: h_many
 │   │   │   └── ext_field: h_sequence
 │   │   │       ├── field_type   (h_int16)

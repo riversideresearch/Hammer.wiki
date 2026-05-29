@@ -95,7 +95,7 @@ DNS provides real-world complexity without requiring external state.
 ```
 examples/dns/
 ├── Makefile              # Build system (library + CLI)
-├── main.c                # Entry point: reads input, calls dns_parse_packet()
+├── main.c                # Entry point: reads input and runs the parser
 ├── dns.c                 # DNS protocol grammar defined with Hammer
 ├── dns.h                 # DNSContext and parser prototypes
 ├── tests/
@@ -106,10 +106,10 @@ examples/dns/
 
 | File | Role |
 |------|------|
-| `main.c` | Entry point. Reads input (stdin or file), calls `dns_parse_packet()`, prints result. |
+| `main.c` | Entry point. Reads input (stdin or file), runs the header and body parsers, prints result. |
 | `dns.c` | Defines the DNS protocol grammar using Hammer combinators. |
 | `dns.h` | Defines `DNSContext` and parser declarations (`headerParser`, `bodyParser`). |
-| `tests/runtests.py` | Runs all good/bad/real-traffic packets and checks results. |
+| `tests/runtests.py` | Runs all good and bad packet fixtures and checks results. |
 
 ---
 

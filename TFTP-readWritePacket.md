@@ -76,9 +76,9 @@ H_RULE(filename, h_sequence(h_many1(h_choice(lcAlph, ucAlph,
 The mode field must be exactly one of three strings. `h_token` matches a specific byte sequence:
 
 ```c
-H_RULE(netascii, h_token("netascii", 8));
-H_RULE(octet, h_token("octet", 5));
-H_RULE(mail, h_token("mail", 4));
+H_RULE(netascii, h_token((const uint8_t *)"netascii", 8));
+H_RULE(octet, h_token((const uint8_t *)"octet", 5));
+H_RULE(mail, h_token((const uint8_t *)"mail", 4));
 H_RULE(mode, h_sequence(h_choice(netascii, octet, mail, NULL),
     zbyt, NULL));
 ```

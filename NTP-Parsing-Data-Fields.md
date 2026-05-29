@@ -73,19 +73,19 @@ H_RULE(ref_id, h_uint32());  // 32 bits
 
 ## Timestamps (64-bit)
 
-NTP timestamps are 64 bits: a **32-bit unsigned** seconds count followed by a **32-bit signed** fraction. Same splitting technique:
+NTP timestamps are 64 bits: a **32-bit unsigned** seconds count followed by a **32-bit unsigned** fraction. Same splitting technique:
 
 ```c
-H_RULE(ref_ts, h_sequence(h_uint32(), h_int32(), NULL));  // 64 bits
-H_RULE(org_ts, h_sequence(h_uint32(), h_int32(), NULL));  // 64 bits
-H_RULE(rec_ts, h_sequence(h_uint32(), h_int32(), NULL));  // 64 bits
-H_RULE(xmt_ts, h_sequence(h_uint32(), h_int32(), NULL));  // 64 bits
+H_RULE(ref_ts, h_sequence(h_uint32(), h_uint32(), NULL));  // 64 bits
+H_RULE(org_ts, h_sequence(h_uint32(), h_uint32(), NULL));  // 64 bits
+H_RULE(rec_ts, h_sequence(h_uint32(), h_uint32(), NULL));  // 64 bits
+H_RULE(xmt_ts, h_sequence(h_uint32(), h_uint32(), NULL));  // 64 bits
 ```
 
 All four timestamps follow the same pattern. You could extract this into a reusable rule:
 
 ```c
-H_RULE(ntp_timestamp, h_sequence(h_uint32(), h_int32(), NULL));
+H_RULE(ntp_timestamp, h_sequence(h_uint32(), h_uint32(), NULL));
 ```
 
 The current code keeps them separate for clarity, but both approaches work.
@@ -135,10 +135,10 @@ From [`ntp.c`](../examples/ntp/ntp.c):
 H_RULE(root_delay, h_sequence(h_int16(), h_int16(), NULL)); // 32 bits
 H_RULE(root_disp, h_sequence(h_int16(), h_int16(), NULL));  // 32 bits
 H_RULE(ref_id, h_uint32());                                 // 32 bits
-H_RULE(ref_ts, h_sequence(h_uint32(), h_int32(), NULL));    // 64 bits
-H_RULE(org_ts, h_sequence(h_uint32(), h_int32(), NULL));    // 64 bits
-H_RULE(rec_ts, h_sequence(h_uint32(), h_int32(), NULL));    // 64 bits
-H_RULE(xmt_ts, h_sequence(h_uint32(), h_int32(), NULL));    // 64 bits
+H_RULE(ref_ts, h_sequence(h_uint32(), h_uint32(), NULL));    // 64 bits
+H_RULE(org_ts, h_sequence(h_uint32(), h_uint32(), NULL));    // 64 bits
+H_RULE(rec_ts, h_sequence(h_uint32(), h_uint32(), NULL));    // 64 bits
+H_RULE(xmt_ts, h_sequence(h_uint32(), h_uint32(), NULL));    // 64 bits
 
 H_RULE(essential_fields,
        h_sequence(header, root_delay, root_disp, ref_id,
