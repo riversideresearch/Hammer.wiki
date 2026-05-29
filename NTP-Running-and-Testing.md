@@ -4,11 +4,20 @@ How to build, run, and test the NTP parser with both real captured packets and h
 
 ## Building
 
+From the Hammer repository root, build the checkout-local library first:
+
 ```bash
+scons examples
+```
+
+Then build the NTP example:
+
+```bash
+cd examples/ntp
 make
 ```
 
-This produces the `ntp_parser` executable. See [Getting Started](Getting-Started) for prerequisites.
+This produces the `ntp_parser` executable. If `../../build/opt/src` is not present, the Makefile falls back to `pkg-config libhammer`. See [Getting Started](Getting-Started) for prerequisites.
 
 To clean and rebuild:
 

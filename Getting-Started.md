@@ -7,7 +7,7 @@ Install the Hammer parser combinator library and verify your setup. Once done, y
 | Tool | Why |
 |------|-----|
 | **GCC** (or any C compiler) | Compiles parsers written with Hammer |
-| **pkg-config** | Locates the Hammer library during build |
+| **pkg-config** | Locates an installed Hammer library when not using the checkout-local build |
 | **make** | Most examples use Makefiles |
 | **SCons** | Required to build Hammer from source |
 
@@ -28,12 +28,19 @@ sudo apt install scons
 ```bash
 git clone https://github.com/riversideresearch/hammer.git
 cd hammer
-scons
+scons examples
+```
+
+This builds Hammer plus the SCons-managed examples under `build/opt/`. The standalone protocol examples in `examples/dns`, `examples/ntp`, and `examples/tftp` can link against this checkout-local build directly.
+
+### 3. Optional: install Hammer system-wide
+
+Install Hammer only if you want to compile code outside the checkout with `pkg-config libhammer`:
+
+```bash
 sudo scons install
 sudo ldconfig    # refresh the dynamic linker cache (Linux only)
 ```
-
-### 3. Verify the installation
 
 Hammer installs a pkg-config file. Check that it's found:
 
@@ -62,7 +69,7 @@ Every C file that uses Hammer needs these headers:
 
 ## Compiling with Hammer
 
-Use `pkg-config` to get the right compiler and linker flags:
+For code outside the Hammer checkout, use `pkg-config` to get the right compiler and linker flags:
 
 ```bash
 gcc -g $(pkg-config --cflags libhammer) -o my_parser my_parser.c $(pkg-config --libs libhammer)

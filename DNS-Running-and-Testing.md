@@ -40,13 +40,20 @@ The test suite is intentionally split into:
 
 ## Step 1: Build the Parser
 
-From the project root:
+From the Hammer repository root, build the checkout-local library first:
 
 ```bash
+scons examples
+```
+
+Then build the DNS example:
+
+```bash
+cd examples/dns
 make
 ```
 
-This should produce the `dnsparser` executable in the project root.
+This should produce the `dns_parser` executable in `examples/dns`. If `../../build/opt/src` is not present, the Makefile falls back to `pkg-config libhammer`.
 
 ---
 
@@ -56,10 +63,10 @@ Manual testing is the fastest way to debug one specific failure.
 
 ### Run a known-good packet
 
-From the project root:
+From `examples/dns`:
 
 ```bash
-./dnsparser tests/good_packets/1q_pass.bin
+./dns_parser tests/good_packets/1q_pass.bin
 ```
 
 Expected output:
@@ -71,7 +78,7 @@ Packet Passed
 ### Run a known-bad packet
 
 ```bash
-./dnsparser tests/bad_packets/truncated_header.bin
+./dns_parser tests/bad_packets/truncated_header.bin
 ```
 
 Expected output:
@@ -178,7 +185,7 @@ Bad packets are designed to trigger specific invariants, such as:
 Common causes:
 
 - You didn't run `make` first
-- You're running from the wrong working directory (the script assumes it's run inside `tests/` and looks for `../dnsparser`)
+- You're running from the wrong working directory (the script assumes it's run inside `tests/` and looks for `../dns_parser`)
 
 ---
 
@@ -187,7 +194,7 @@ Common causes:
 | Task | Command |
 |------|---------|
 | Build | `make` |
-| Run one packet | `./dnsparser tests/good_packets/<file>.bin` |
+| Run one packet | `./dns_parser tests/good_packets/<file>.bin` |
 | Run all tests | `cd tests && python3 runtests.py` |
 
 When everything is correct, all good packets are accepted and all bad packets are rejected - giving you a repeatable regression suite for future parser changes.

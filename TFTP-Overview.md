@@ -2,7 +2,7 @@ This example builds a complete parser for **TFTP packets (RFC 1350)** using Hamm
 
 TFTP is a simpler protocol than NTP or DNS, making it a great starting point for learning Hammer's core combinators.
 
-> **Prerequisites:** Make sure you've completed [Getting Started](Getting-Started) and have Hammer installed.
+> **Prerequisites:** Make sure you've completed [Getting Started](Getting-Started) and have either built Hammer in the checkout with `scons examples` or installed Hammer system-wide.
 
 ---
 
@@ -81,11 +81,20 @@ examples/tftp/
 
 ## Building
 
+From the Hammer repository root, build the checkout-local library first:
+
 ```bash
+scons examples
+```
+
+Then build the TFTP example:
+
+```bash
+cd examples/tftp
 make
 ```
 
-This produces the `tftp` executable. The Makefile links against Hammer with `-lhammer`.
+This produces the `tftp` executable. The Makefile first looks for a checkout-local Hammer library at `../../build/opt/src`. If that library is not present, it falls back to `pkg-config libhammer`.
 
 ## Quick Test
 

@@ -25,13 +25,20 @@ Test cases are defined in `tests.c` as byte arrays representing valid and invali
 
 ## Step 1: Build the Parser
 
-From the project root:
+From the Hammer repository root, build the checkout-local library first:
 
 ```bash
+scons examples
+```
+
+Then build the TFTP example:
+
+```bash
+cd examples/tftp
 make
 ```
 
-This produces the `tftp` executable.
+This produces the `tftp` executable. If `../../build/opt/src` is not present, the Makefile falls back to `pkg-config libhammer`.
 
 ---
 

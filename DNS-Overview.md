@@ -2,7 +2,7 @@ This example builds a complete structural validator for **DNS packets (RFC 1035)
 
 Unlike many DNS implementations, this example focuses strictly on **validation**, not semantic extraction. If the packet is structurally correct, it passes. If any invariant is violated, parsing fails.
 
-> **Prerequisites:** Make sure you've completed [Getting Started](Getting-Started) and have Hammer installed.
+> **Prerequisites:** Make sure you've completed [Getting Started](Getting-Started) and have either built Hammer in the checkout with `scons examples` or installed Hammer system-wide.
 
 ---
 
@@ -115,35 +115,25 @@ examples/dns/
 
 ## Building
 
+From the Hammer repository root, build the checkout-local library first:
+
 ```bash
+scons examples
+```
+
+Then build the DNS example:
+
+```bash
+cd examples/dns
 make
 ```
-The Makefile uses `pkg-config` to find Hammer and builds a static library plus the CLI executable:
-```makefile
-CC = gcc
-CFLAGS = -g -Wall -I. $(shell pkg-config --cflags libhammer)
-LDFLAGS = $(shell pkg-config --libs libhammer)
 
-TARGET = dns_parser
-SRCS = main.c dns.c
-OBJS = $(SRCS:.c=.o)
-
-all: $(TARGET)
-
-$(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
-
-%.o: %.c dns.h
-	$(CC) $(CFLAGS) -c $< -o $@
-
-clean:
-	rm -f $(OBJS) $(TARGET)
-```
+This produces the `dns_parser` executable. The Makefile first looks for a checkout-local Hammer library at `../../build/opt/src`. If that library is not present, it falls back to `pkg-config libhammer`.
 
 ## Quick Test
 Run the parser against a known-good packet:
 ```bash
-./dnsparser tests/good_packets/1q_pass.bin
+./dns_parser tests/good_packets/1q_pass.bin
 ```
 Expected output:
 ```
@@ -151,7 +141,7 @@ Packet Passed
 ```
 Run against a malformed packet:
 ```bash
-./dnsparser tests/bad_packets/truncated_header.bin
+./dns_parser tests/bad_packets/truncated_header.bin
 ```
 Expected output:
 ```

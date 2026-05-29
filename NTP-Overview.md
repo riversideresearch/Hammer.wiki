@@ -1,6 +1,6 @@
 This example builds a complete parser for NTP packets (RFC 5905) using Hammer. By the end you'll have a working validator that accepts or rejects raw NTP packets, and you'll have used most of Hammer's key combinators along the way.
 
-> **Prerequisites:** Make sure you've completed [Getting Started](Getting-Started) and have Hammer installed.
+> **Prerequisites:** Make sure you've completed [Getting Started](Getting-Started) and have either built Hammer in the checkout with `scons examples` or installed Hammer system-wide.
 
 ---
 
@@ -101,24 +101,20 @@ examples/ntp/
 
 ## Building
 
+From the Hammer repository root, build the checkout-local library first:
+
 ```bash
+scons examples
+```
+
+Then build the NTP example:
+
+```bash
+cd examples/ntp
 make
 ```
 
-This produces the `ntp_parser` executable. The Makefile uses `pkg-config` to find Hammer:
-
-```makefile
-CC = gcc
-CFLAGS = -g $(shell pkg-config --cflags libhammer)
-LDFLAGS = $(shell pkg-config --libs libhammer)
-TARGET = ntp_parser
-SRC = main.c
-
-all: $(TARGET)
-
-$(TARGET): $(SRC)
-	$(CC) $(CFLAGS) -o $(TARGET) $(SRC) $(LDFLAGS)
-```
+This produces the `ntp_parser` executable. The Makefile first looks for a checkout-local Hammer library at `../../build/opt/src`. If that library is not present, it falls back to `pkg-config libhammer`.
 
 ## Quick Smoke Test
 
