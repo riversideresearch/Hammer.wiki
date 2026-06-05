@@ -17,10 +17,10 @@ Install the Hammer parser combinator library and verify your setup. Once done, y
 
 Hammer must be built from source. It is not in most system package managers (yet).
 
-### 1. Install SCons
+### 1. Install GCC and SCons
 
 ```bash
-sudo apt install scons
+sudo apt install gcc scons
 ```
 
 ### 2. Clone and build Hammer
