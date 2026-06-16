@@ -270,7 +270,7 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_seq_index_path(tok, i, ..., -1)` | Nested access by index path | - |
 | `h_seq_snoc(seq_tok, elem_tok)` | Append one element to a sequence | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
 | `h_seq_append(seq_tok, other_seq_tok)` | Append many elements from another sequence | - |
-| `h_seq_remove(seq_tok, n)` | Remove `n` many elements from a sequence | - |
+| `h_seq_remove(seq_tok, n)` | Remove `n` elements from a sequence | - |
 | `h_seq_flatten(arena, tok)` | Flatten nested sequences into a single sequence | - |
 
 ### Token constructors
