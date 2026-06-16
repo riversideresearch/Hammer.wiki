@@ -55,13 +55,13 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `H_ASSERT_UINT(tok)` | Assert `TT_UINT` | - |
 | `H_ASSERT_DOUBLE(tok)` | Assert `TT_DOUBLE` | - |
 | `H_ASSERT_FLOAT(tok)` | Assert `TT_FLOAT` | - |
-| `H_CAST(TYP, tok)` | Assert Custom type `TT_##TYP`, then return `(TYP*)tok->user` | - |
-| `H_CAST_SEQ(tok)` | Assert sequence, then return `tok->seq` | - |
-| `H_CAST_BYTES(tok)` | Assert bytes, then return `tok->bytes` | - |
-| `H_CAST_SINT(tok)` | Assert sint, then return `tok->sint` | - |
-| `H_CAST_UINT(tok)` | Assert uint, then return `tok->uint` | - |
-| `H_CAST_DOUBLE(tok)` | Assert double, then return `tok->dbl` | - |
-| `H_CAST_FLOAT(tok)` | Assert float, then return `tok->flt` | - |
+| `H_CAST(TYP, tok)` | Assert Custom type `TT_##TYP`, then return `(TYP*)tok->token_data.user` | - |
+| `H_CAST_SEQ(tok)` | Assert sequence, then return `tok->token_data.seq` | - |
+| `H_CAST_BYTES(tok)` | Assert bytes, then return `tok->token_data.bytes` | - |
+| `H_CAST_SINT(tok)` | Assert sint, then return `tok->token_data.sint` | - |
+| `H_CAST_UINT(tok)` | Assert uint, then return `tok->token_data.uint` | - |
+| `H_CAST_DOUBLE(tok)` | Assert double, then return `tok->token_data.dbl` | - |
+| `H_CAST_FLOAT(tok)` | Assert float, then return `tok->token_data.flt` | - |
 | `H_INDEX_TOKEN(seq, ...)` | Nested index access via `h_seq_index_path`. Terminates path with `-1` internally | - |
 | `H_INDEX(TYP, seq, ...)` | `H_CAST(TYP, H_INDEX_TOKEN(seq, ...))` Nested sequence access | - |
 | `H_INDEX_SEQ(seq, ...)` | Nested access returning sequence pointer | - |
@@ -119,6 +119,8 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_sequence(a, b, ..., NULL)` | Parse `a`, `b`, ... in order; result is a `TT_SEQUENCE` | [NTP: Header](NTP-Parsing-the-Header#step-4-combine-fields-with-h_sequence) |
 | `h_many(p)` | Parse `p` **zero** or more times; result is a `TT_SEQUENCE` | [NTP: Extensions](NTP-Extension-Fields-and-MAC#repeating-extension-fields-with-h_many) |
 | `h_many1(p)` | Parse `p` **one** or more times; result is a `TT_SEQUENCE` | [DNS: Body](DNS-Parsing-the-Body#step-3-defining-a-dns-name) |
+| `h_many_cap(p, n)` | Parse `p` **zero** or more times up till `n`; result is a `TT_SEQUENCE` |
+| `h_many1_cap(p, n)` | Parse `p` **one** or more times up till `n`; result is a `TT_SEQUENCE` |
 | `h_repeat_n(p, n)` | Parse `p` exactly `n` times; result is a `TT_SEQUENCE` | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#step-2-grouping-hex-pairs-with-h_repeat_n) |
 | `h_sepBy(p, sep)` | Zero or more `p` separated by `sep`; results of `sep` are discarded | - |
 | `h_sepBy1(p, sep)` | One or more `p` separated by `sep`; results of `sep` are discarded | - |
@@ -250,14 +252,14 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 |-----|-------------|---------------|
 | `result->ast` | Root `HParsedToken *` of a parse result | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
 | `token->token_type` | The `HTokenType` discriminant indicating which union field is valid | [Hammer Fundamentals](Hammer-Fundamentals#parse-results-in-detail) |
-| `token->bytes.token` | Pointer to byte data in a `TT_BYTES` token | - |
-| `token->bytes.len` | Length of byte data in a `TT_BYTES` token | - |
-| `token->sint` | Signed integer value of a token | - |
-| `token->uint` | Unsigned integer value of a token | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
-| `token->dbl` | Value for `TT_DOUBLE` | - |
-| `token->flt` | Value for `TT_FLOAT` | - |
-| `token->seq->used` | Number of elements in a sequence token | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
-| `token->seq->elements[i]` | Element pointers (raw) | - |
+| `token->token_data.bytes.token` | Pointer to byte data in a `TT_BYTES` token | - |
+| `token->token_data.bytes.len` | Length of byte data in a `TT_BYTES` token | - |
+| `token->token_data.sint` | Signed integer value of a token | - |
+| `token->token_data.uint` | Unsigned integer value of a token | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
+| `token->token_data.dbl` | Value for `TT_DOUBLE` | - |
+| `token->token_data.flt` | Value for `TT_FLOAT` | - |
+| `token->token_data.seq->used` | Number of elements in a sequence token | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
+| `token->token_data.seq->elements[i]` | Element pointers (raw) | - |
 
 ### Sequence helpers
 | API | Description | Example Usage |
@@ -268,6 +270,7 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_seq_index_path(tok, i, ..., -1)` | Nested access by index path | - |
 | `h_seq_snoc(seq_tok, elem_tok)` | Append one element to a sequence | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#walking-the-parse-tree) |
 | `h_seq_append(seq_tok, other_seq_tok)` | Append many elements from another sequence | - |
+| `h_seq_remove(seq_tok, n)` | Remove `n` many elements from a sequence | - |
 | `h_seq_flatten(arena, tok)` | Flatten nested sequences into a single sequence | - |
 
 ### Token constructors
