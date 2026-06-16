@@ -4,7 +4,6 @@
 
 1. [Getting Started](Getting-Started)
 2. [Hammer Fundamentals](Hammer-Fundamentals)
-3. [What makes Hammer, Hammer? (WIP)](What makes Hammer, Hammer? (WIP))
 
 **Protocol Examples**
 
