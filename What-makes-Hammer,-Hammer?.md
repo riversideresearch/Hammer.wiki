@@ -49,3 +49,8 @@ Designed under a mandate for provable safety, strict input validation, and resil
 
 ### Language bindings  
 Hammer has language bindings in c++, go, java, and python, letting you seamlessly use its parser‑combinators across multiple programming environments.
+
+## Next Steps
+
+1
+2. **[Hammer Fundamentals](Hammer-Fundamentals)** - Understand the core concepts.
