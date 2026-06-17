@@ -17,7 +17,7 @@ Hammer’s was developed as an open‑source declarative secure parser‑constru
      * Get rid of parsers that guess, probe, or partially interpret input using ad‑hoc heuristics and replace them with precise, grammar‑driven parsers.
 
 ---
-Make it obvious when you don’t adhere to these! 
+##### Make it obvious when you don’t adhere to these! 
 ## Advantages of Hammer
 
 ### Thread safe and reentrant 
