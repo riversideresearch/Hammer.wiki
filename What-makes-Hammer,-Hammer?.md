@@ -18,6 +18,7 @@ Hammer’s was developed as an open‑source declarative secure parser‑constru
 
 ---
 ##### Make it obvious when you don’t adhere to these! 
+---
 ## Advantages of Hammer
 
 ### Thread safe and reentrant 
