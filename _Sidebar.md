@@ -2,9 +2,9 @@
 
 **Learn Hammer**
 
-1. [Getting Started](Getting-Started)
-2. [Hammer Fundamentals](Hammer-Fundamentals)
-3. [What makes Hammer, Hammer?](https://github.com/Lurk390/hammer-wiki/wiki/What-makes-Hammer,-Hammer%3F)
+1. [What makes Hammer, Hammer?](https://github.com/Lurk390/hammer-wiki/wiki/What-makes-Hammer,-Hammer%3F)
+2. [Getting Started](Getting-Started)
+3. [Hammer Fundamentals](Hammer-Fundamentals)
 
 **Protocol Examples**
 
