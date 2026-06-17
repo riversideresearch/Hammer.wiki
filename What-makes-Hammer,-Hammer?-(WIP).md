@@ -1,5 +1,5 @@
 ## History
-Hammer’s was developed as an open‑source declarative secure parser‑construction toolkit in C as part of DARPA’s SafeDocs program, whose mission was to create high‑assurance, formally grounded parsers for complex electronic data formats. SafeDocs emphasized reducing ambiguity, simplifying real‑world formats, and auto‑generating verified parsers, and Hammer emerged as one of the program’s official tools.
+Hammer’s was developed as an open‑source declarative secure parser‑construction toolkit in C as part of [DARPA’s SafeDocs](https://www.darpa.mil/news/2023/safedocs) program, whose mission was to create high‑assurance, formally grounded parsers for complex electronic data formats. SafeDocs emphasized reducing ambiguity, simplifying real‑world formats, and auto‑generating verified parsers, and Hammer emerged as one of the program’s official tools.
 
 ## Tenants:
 
