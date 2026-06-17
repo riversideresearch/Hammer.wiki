@@ -4,7 +4,7 @@
 
 1. [Getting Started](Getting-Started)
 2. [Hammer Fundamentals](Hammer-Fundamentals)
-3. [What makes Hammer, Hammer? (WIP)](https://github.com/Lurk390/hammer-wiki/wiki/What-makes-Hammer,-Hammer%3F-(WIP))
+3. [What makes Hammer, Hammer?](https://github.com/Lurk390/hammer-wiki/wiki/What-makes-Hammer,-Hammer%3F)
 
 **Protocol Examples**
 
