@@ -3,7 +3,7 @@ Hammer’s was developed as an open‑source declarative secure parser‑constru
 
 ## Tenants:
 
-* Full recognition before processing 
+* [Full recognition before processing](https://langsec.org/occupy/) 
 * Reduce parsing machine complexity to lowest possible level 
 * Reduce language complexity when possible 
 * Eliminate complex buggy parsers 
