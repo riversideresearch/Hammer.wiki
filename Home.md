@@ -6,10 +6,11 @@ This wiki teaches you how to use the [Hammer](https://github.com/riversideresear
 
 If you're new to Hammer, go through these in order:
 
-1. [Getting Started](Getting-Started) - Install Hammer and verify your setup.
-2. [Hammer Fundamentals](Hammer-Fundamentals) - Core concepts: `HParser`, `H_RULE`, data types, combinators.
-3. Pick an example (start with [NTP](NTP-Overview)) and follow it page by page.
-4. Keep the [Quick Reference](Hammer-Quick-Reference) open as a companion.
+1. [What makes Hammer, Hammer?](https://github.com/Lurk390/hammer-wiki/wiki/What-makes-Hammer,-Hammer%3F) - See the reason to use Hammer.
+2. [Getting Started](Getting-Started) - Install Hammer and verify your setup.
+3. [Hammer Fundamentals](Hammer-Fundamentals) - Core concepts: `HParser`, `H_RULE`, data types, combinators.
+4. Pick an example (start with [NTP](NTP-Overview)) and follow it page by page.
+5. Keep the [Quick Reference](Hammer-Quick-Reference) open as a companion.
 
 If you already know the basics, jump straight to an example or use the [Quick Reference](Hammer-Quick-Reference) to look up specific functions. For testing and extending Hammer, see [Unit Testing](Unit-Testing) and [Extending Hammer](Extending-Hammer).
 
