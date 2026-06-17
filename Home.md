@@ -6,7 +6,7 @@ This wiki teaches you how to use the [Hammer](https://github.com/riversideresear
 
 If you're new to Hammer, go through these in order:
 
-1. [What makes Hammer, Hammer?](https://github.com/Lurk390/hammer-wiki/wiki/What-makes-Hammer,-Hammer%3F) - See the reason to use Hammer.
+1. [What makes Hammer, Hammer?](What-makes-Hammer,-Hammer%3F) - Understand why Hammer is useful for secure parsing.
 2. [Getting Started](Getting-Started) - Install Hammer and verify your setup.
 3. [Hammer Fundamentals](Hammer-Fundamentals) - Core concepts: `HParser`, `H_RULE`, data types, combinators.
 4. Pick an example (start with [NTP](NTP-Overview)) and follow it page by page.
