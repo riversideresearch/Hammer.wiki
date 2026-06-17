@@ -3,17 +3,17 @@ Hammer’s was developed as an open‑source declarative secure parser‑constru
 
 ## Tenants:
 
-* [Full recognition before processing](https://langsec.org/occupy/) 
+* #### [Full recognition before processing](https://langsec.org/occupy/) 
      * A program must completely and unambiguously recognize the entire input according to a formal grammar before performing any actions on it
-* Reduce parsing machine complexity to lowest possible level 
+* #### Reduce parsing machine complexity to lowest possible level 
      * Designing your parser so its state machine is as simple, deterministic, and minimal as possible, which reduces bugs, shrinks the attack surface, and makes correctness easier to reason about.
-* Reduce language complexity when possible 
+* #### Reduce language complexity when possible 
      * Intentionally simplifying the input language itself so the parser becomes safer, easier to reason about, and less vulnerable to malformed or adversarial inputs.
-* Eliminate complex buggy parsers 
+* #### Eliminate complex buggy parsers 
      * Replacing overly complicated, error‑prone parsing logic with simple, formally grounded parsers that are easier to verify, harder to break, and far more resilient to malformed or malicious inputs.
-* Ensure all endpoints have equivalent parsers 
+* #### Ensure all endpoints have equivalent parsers 
      * Every system that consumes the same data format must use the same formally defined parser so they interpret inputs identically, eliminating inconsistencies and preventing divergent behavior across clients, servers, or services.
-* Eliminate shotgun parsers 
+* #### Eliminate shotgun parsers 
      * Get rid of parsers that guess, probe, or partially interpret input using ad‑hoc heuristics and replace them with precise, grammar‑driven parsers.
 
 ---
