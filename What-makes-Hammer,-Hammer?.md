@@ -54,6 +54,5 @@ Hammer has language bindings in c++, go, java, and python, letting you seamlessl
 
 ## Next Steps
 
-1  **[Getting Started](https://github.com/Lurk390/hammer-wiki/wiki/Getting-Started)** - Install Hammer and verify your setup.
-
+1. **[Getting Started](https://github.com/Lurk390/hammer-wiki/wiki/Getting-Started)** - Install Hammer and verify your setup.
 2. **[Hammer Fundamentals](Hammer-Fundamentals)** - Understand the core concepts.
