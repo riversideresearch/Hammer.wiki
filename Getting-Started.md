@@ -56,6 +56,8 @@ You should see output like:
 
 If this fails, make sure `scons install` completed without errors and that `/usr/local/lib/pkgconfig` is in your `PKG_CONFIG_PATH`.
 
+> **Note:** Hammer supports RTEMS 5 on SPARC targets, including a static (no-heap) memory mode for embedded systems. If you're building for RTEMS, see [Using RTEMS](Using-RTEMS) instead of the instructions above.
+
 ---
 
 ## Including Hammer in Your Code

@@ -12,7 +12,7 @@ If you're new to Hammer, go through these in order:
 4. Pick an example (start with [NTP](NTP-Overview)) and follow it page by page.
 5. Keep the [Quick Reference](Hammer-Quick-Reference) open as a companion.
 
-If you already know the basics, jump straight to an example or use the [Quick Reference](Hammer-Quick-Reference) to look up specific functions. For testing and extending Hammer, see [Unit Testing](Unit-Testing) and [Extending Hammer](Extending-Hammer).
+If you already know the basics, jump straight to an example or use the [Quick Reference](Hammer-Quick-Reference) to look up specific functions. For testing, extending, or building Hammer for embedded systems like RTEMS, see [Unit Testing](Unit-Testing), [Extending Hammer](Extending-Hammer), and [Using RTEMS](Using-RTEMS).
 
 ---
 
