@@ -81,6 +81,9 @@ HParser *rCode  = h_bits(4, false);
 | `signed` | `bool` | Whether to interpret the extracted bits as signed |
 
 For DNS flags, every sub-field is naturally unsigned, so `signed` should be `false`.
+`h_bits` returns a 64-bit integer token; it is best suited for sub-byte and other
+integer fields up to 64 bits. For wider fields, use `h_bytes()` or split the
+field into smaller integer parsers.
 
 ---
 

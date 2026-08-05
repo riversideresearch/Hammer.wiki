@@ -40,6 +40,9 @@ The first byte contains three fields that together occupy 8 bits: LI (2), VN (3)
 | `signed` | `bool` | Whether to interpret the bits as a signed value |
 
 Hammer reads bits **MSB-first** (most significant bit first), so reading 2 bits followed by 3 bits followed by 3 bits correctly splits the first byte.
+`h_bits` returns a 64-bit integer token; it is best suited for sub-byte and other
+integer fields up to 64 bits. For wider fields, use `h_bytes()` or split the
+field into smaller integer parsers.
 
 ```c
 h_bits(2, false)   // Read 2 bits -> values 0-3

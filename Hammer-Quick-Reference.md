@@ -98,7 +98,7 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 
 | Function | Bits | Signed | Example Usage |
 |----------|------|--------|---------------|
-| `h_bits(n, signed)` | *n* | configurable | [NTP: Header](NTP-Parsing-the-Header#step-1-sub-byte-fields-with-h_bits) - LI (2 bits), VN (3 bits), Mode (3 bits) |
+| `h_bits(n, signed)` | *n* | configurable | Parses into a 64-bit integer token; use `n <= 64` to preserve value. [NTP: Header](NTP-Parsing-the-Header#step-1-sub-byte-fields-with-h_bits) - LI (2 bits), VN (3 bits), Mode (3 bits) |
 | `h_bytes(len)` | `len*8` | - | `TT_BYTES` | - |
 | `h_int8()` | 8 | yes | [NTP: Header](NTP-Parsing-the-Header#step-3-define-each-header-field) - Poll, Precision |
 | `h_uint8()` | 8 | no | [NTP: Header](NTP-Parsing-the-Header#step-3-define-each-header-field) - Stratum |

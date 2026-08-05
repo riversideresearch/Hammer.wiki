@@ -66,9 +66,9 @@ We use `H_RULE` throughout this wiki.
 
 Hammer provides parsers for standard integer types. Each one consumes the appropriate number of bits from the input.
 
-| Parser              | Bits | Signed?      | Notes                                                       |
-| ------------------- | ---- | ------------ | ----------------------------------------------------------- |
-| `h_bits(n, signed)` | *n*  | configurable | Parse exactly *n* bits. The `signed` parameter is a `bool`. |
+| Parser              | Bits | Signed?      | Notes                                                                                  |
+| ------------------- | ---- | ------------ | -------------------------------------------------------------------------------------- |
+| `h_bits(n, signed)` | *n*  | configurable | Parse exactly *n* bits into a 64-bit integer token. Use `n <= 64` to preserve value. |
 | `h_int8()`          | 8    | yes          |                                                             |
 | `h_uint8()`         | 8    | no           |                                                             |
 | `h_int16()`         | 16   | yes          |                                                             |
@@ -87,6 +87,11 @@ H_RULE(leap, h_bits(2, false));    // Parse exactly 2 bits (unsigned)
 ```
 
 See these in practice in the [NTP Header example](NTP-Parsing-the-Header).
+
+`h_bits` always consumes the requested number of bits, but its result is stored as
+`TT_UINT` or `TT_SINT`, so values wider than 64 bits retain only the low 64 bits.
+Use `h_bytes()` or split the field into smaller integer parsers when parsing
+wider protocol fields.
 
 ---
 
