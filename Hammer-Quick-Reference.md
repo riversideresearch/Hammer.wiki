@@ -108,6 +108,10 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_uint32()` | 32 | no | [NTP: Data Fields](NTP-Parsing-Data-Fields#reference-identifier-32-bit) - Reference ID, timestamp halves, Key ID |
 | `h_int64()` | 64 | yes | [NTP: Extensions](NTP-Extension-Fields-and-MAC#the-mac-message-authentication-code) - Message Digest |
 | `h_uint64()` | 64 | no | - |
+| `h_float16()` | 16 | yes | - |
+| `h_float32()` | 32 | yes | - |
+| `h_float64()` | 64 | yes | - |
+
 ---
 
 ## Combinators
@@ -133,11 +137,13 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | Function | Description | Example Usage |
 |----------|-------------|---------------|
 | `h_choice(a, b, ..., NULL)` | Try parsers in order; return first success | [NTP: Assembling](NTP-Assembling-the-Parser#choosing-between-types-with-h_choice) |
+| `h_dispatch(discriminator, opcode_map, default)` | Given a dictionary-like `OpcodeMap` of parsers linked with opcodes, apply the parser linked to the opcode read by the `discriminator` parser; apply `default` parser if opcode doesn't match to a parser. | - |
 | `h_optional(p)` | Apply `p`; if it fails, succeed with `TT_NONE` instead. Never fails | - |
 | `h_int_range(p, lo, hi)` | Parse with `p`; fail if value is outside `[lo, hi]` | [NTP: Header](NTP-Parsing-the-Header#step-2-value-constraints-with-h_int_range) |
+| `h_float_range(p, lo, hi)` | Parse with `p`; fail if value is outside `[lo, hi]` | - |
 | `h_attr_bool(p, pred, data)` | Parse with `p`; fail unless `pred(result, data)` returns true | [Hammer Fundamentals](Hammer-Fundamentals#custom-validation-with-h_attr_bool) |
-| `h_butnot(p1, p2)` | Succeed if `p1` matches and `p2` fails, or `p1`'s result is at least as long as `p2`'s | - |
-| `h_difference(p1, p2)` | Succeed if `p1` matches and `p2` fails, or `p1`'s result is shorter than `p2`'s | - |
+| `h_butnot(p1, p2)` | Succeed if `p1` matches and `p2` fails, or `p1`'s result is longer than `p2`'s | - |
+| `h_difference(p1, p2)` | Succeed if `p1` matches and `p2` fails, or `p1`'s result is at least as long as `p2`'s | - |
 | `h_xor(p1, p2)` | Succeed if **exactly one** of `p1` or `p2` succeeds | - |
 
 ### Structural (Discarding Results)
@@ -185,6 +191,8 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_free_value(name)` | Retrieve stored value and free the binding | [NTP: Extensions](NTP-Extension-Fields-and-MAC#step-3-retrieve-the-length-with-h_free_value) |
 | `h_length_value(len_p, val_p)` | Parse `len_p` for a count *n*, then parse `val_p` *n* times | [NTP: Extensions](NTP-Extension-Fields-and-MAC#step-5-read-variable-length-data-with-h_length_value) |
 | `h_action(p, fn, data)` | Parse with `p`; transform result with C function `fn` | [NTP: Extensions](NTP-Extension-Fields-and-MAC#step-4-transform-the-length-with-h_action) |
+| `h_action_stash(p, fn, data, collection)` | Parse with `p`; wait to transform result with C function `fn` until `h_action_apply` with `collection` is called | - |
+| `h_action_apply(p, collection)` | Parse with `p`; run matching stashed actions within `p` that share `collection` | - |
 | `h_bind(p, k, env)` | Monadic bind for HParsers. Run p and call result x. Then run k(x, env). Fail if p fails or if k(env, x) fails or if k(env,x) is NULL. | - |
 | `h_indirect()` | Create a forward-declared parser for recursive grammars | [Hammer Fundamentals](Hammer-Fundamentals#indirect-binding-for-recursive-grammars) |
 | `h_bind_indirect(indirect, p)` | Bind a parser created with `h_indirect()` to an actual parser `p` | [Hammer Fundamentals](Hammer-Fundamentals#indirect-binding-for-recursive-grammars) |
@@ -212,17 +220,31 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_parse_chunk(s, input, length)` | Feed a chunk; returns `true` if parser `s` is done (needs no more input) | - |
 | `h_parse_finish(s)` | Finish incremental parse; signals end-of-input; returns `HParseResult*` or `NULL` | - |
 
-### Result lifecycle
+### lifecycle
 | Function | Description | Docs |
 |----------|-------------|------|
 | `h_parse_result_free(result)` | Free an `HParseResult` when done | [DNS: Assembling](DNS-Assembling-the-Parser#5-cleanup) |
+| `h_parser_free(parser)` | Free an `HParser` dynamically | - |
+| `h_parse_diagnostic_free(diagnostic)` | Free an `HParseDiagnostic` when done | - |
 
 ### Debug printing / formatting
 | Function | Description | Docs |
 |----------|-------------|------|
 | `h_pprint(stream, tok, indent, delta)` | Pretty-print an `HParsedToken` tree to a `FILE *` stream | [Running and Testing](NTP-Running-and-Testing#debugging-tips) |
+| `h_pprint_ast_indexed(stream, tok, indent)` | Pretty-print  an `HParsedToken` abstract syntax tree with proper indexing | - |
 | `h_pprintln(stream, tok)` | Pretty-print an `HParsedToken` to the given output. Print a trailing newline | - |
-| `h_write_result_unamb(tok)` | Pretty-print an `HParsedToken` in an unambiguous form. Returns string that must be freed | - |
+| `h_write_result_unamb(tok)` | Pretty-print an `HParsedToken` in an unambiguous form. Returns string that must be freed | - |2
+
+### Error reporting
+| Function | Description | Docs |
+|----------|-------------|------|
+| `h_parse_debug(parser, input, length, diagnostic, show)` | like `h_parse()`, but collects an HParseDiagnostic `diagnostic` to collect failure info, when `show` is set to true it will print to stdout | - |
+| `h_parse_diagnostic_fprint(stream, diagnostic)` | Print a `diagnostic` to the given output. | - |
+| `h_parse_diagnostic_fprint_with_input` | combines `h_parse_debug` and `h_parse_diagnostic_fprint` | - |
+| `h_parse_diagnostic_free(diagnostic)` | Free the given `HParseDiagnostic` | - |
+| `h_parser_set_label(p,label)` | apply `label` to parser `p` to show as the name in debug diagnostics | - |
+| `h_parser_set_error_message(p, message)` | apply `message` to parser `p` to show as the error in debug diagnostics | - |
+| `h_parse_diagnostic_trace_fprint(diagnostic, length)` | Print a `diagnostic`'s complete execution trace. | - |
 
 ---
 
