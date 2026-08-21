@@ -236,6 +236,7 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_write_result_unamb(tok)` | Pretty-print an `HParsedToken` in an unambiguous form. Returns string that must be freed | - |2
 
 ### Error reporting
+Add `#include <hammer/hammer_auto_source.h>` after `#include <hammer/hammer.h>` to change all the combinators to macros that wrap the source location for the error report.
 | Function | Description | Docs |
 |----------|-------------|------|
 | `h_parse_debug(parser, input, length, diagnostic, show)` | like `h_parse()`, but collects an HParseDiagnostic `diagnostic` to collect failure info, when `show` is set to true it will print to stdout | - |
