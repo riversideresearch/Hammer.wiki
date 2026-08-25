@@ -220,7 +220,7 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_parse_chunk(s, input, length)` | Feed a chunk; returns `true` if parser `s` is done (needs no more input) | - |
 | `h_parse_finish(s)` | Finish incremental parse; signals end-of-input; returns `HParseResult*` or `NULL` | - |
 
-### lifecycle
+### Lifecycle
 | Function | Description | Docs |
 |----------|-------------|------|
 | `h_parse_result_free(result)` | Free an `HParseResult` when done | [DNS: Assembling](DNS-Assembling-the-Parser#5-cleanup) |
