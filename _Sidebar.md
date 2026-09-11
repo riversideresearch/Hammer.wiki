@@ -41,6 +41,7 @@
 **References**
 
 - [Hammer Quick Reference](Hammer-Quick-Reference)
+- [Parsing Backends](Parsing-Backends)
 - [Unit Testing](Unit-Testing)
 - [Using RTEMS](Using-RTEMS)
 - [Extending Hammer](Extending-Hammer)
