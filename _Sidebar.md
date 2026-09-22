@@ -5,6 +5,7 @@
 1. [What makes Hammer, Hammer?](What-makes-Hammer,-Hammer%3F)
 2. [Getting Started](Getting-Started)
 3. [Hammer Fundamentals](Hammer-Fundamentals)
+4. [Frequently Asked Questions](Frequently-Asked-Questions)
 
 **Protocol Examples**
 
