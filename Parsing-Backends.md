@@ -47,6 +47,7 @@ Legend:
 | `h_bytes` | Yes | Yes | Yes | Yes | Yes | Desugars to a charset. |
 | `h_sequence` | Yes | If children | If children | If children | If children | Grammar shape can still affect LL/LALR compilation. |
 | `h_choice` | Yes | If children | If children | If children | If children | LL may require larger `k`; LALR may report conflicts. |
+| `h_dispatch` | Yes | No | No | No | No | Branch selection depends on parsed input. |
 | `h_many` | Yes | If child | If children | If children | If children | Regex supports regular repetition; CFG repetition desugars to recursion. |
 | `h_many1` | Yes | If child | If children | If children | If children | Built from `h_many` plus the repeated parser. |
 | `h_repeat_n` | Yes | If child | If children | If children | If children | Fixed repetition. |
