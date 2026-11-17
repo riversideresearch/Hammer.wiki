@@ -181,6 +181,7 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 |----------|-------------|
 | `h_epsilon_p()` | Consume no input, always succeed. Result is non-`NULL` but AST is `NULL` |
 | `h_nothing_p()` | Always fail. Useful for stubbing out parsers during development |
+| `h_take_rest()` | Capture all remaining final byte-aligned input as `TT_BYTES`. It accepts empty input and consumes the remaining input. A following `h_end_p()` is redundant. Keep the input buffer valid until you free a direct parse result. Streaming parsing stores a copy in the result. |
 
 ### Data-Dependent & State/Continuation
 

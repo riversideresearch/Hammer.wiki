@@ -136,7 +136,7 @@ When `h_parse()` succeeds, the result contains an abstract syntax tree (AST) mad
 | Type | Union Field | Returned By |
 |------|-------------|-------------|
 | `TT_NONE` | *(none)* | `h_end_p`, `h_optional` (on failure), `h_epsilon_p` |
-| `TT_BYTES` | `.bytes.token`, `.bytes.len` | `h_token` |
+| `TT_BYTES` | `.bytes.token`, `.bytes.len` | `h_token`, `h_take_rest` |
 | `TT_SINT` | `.sint` | `h_int8`, `h_int16`, `h_int32`, `h_int64`, `h_bits(n, true)` |
 | `TT_UINT` | `.uint` | `h_uint8`, `h_uint16`, `h_uint32`, `h_uint64`, `h_bits(n, false)`, `h_ch`, `h_ch_range`, `h_in`, `h_not_in` |
 | `TT_SEQUENCE` | `.seq` | `h_sequence`, `h_many`, `h_many1`, `h_repeat_n`, `h_sepBy`, `h_sepBy1` |

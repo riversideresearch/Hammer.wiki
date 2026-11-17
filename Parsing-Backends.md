@@ -45,6 +45,7 @@ Legend:
 | `h_float_range` | Yes | If child | If child | If child | If child | Can handle float parser wrapped in a higher parser. |
 | `h_int_range` | Yes |  If child  | If children | If children | If children | Can handle whole byte int parser wrapped in a higher parser. |
 | `h_bytes` | Yes | Yes | Yes | Yes | Yes | Desugars to a charset. |
+| `h_take_rest` | Yes | Yes | No | No | No | Captures final, byte-aligned remaining input as `TT_BYTES`. It is terminal. Regex has no chunked parsing API. |
 | `h_sequence` | Yes | If children | If children | If children | If children | Grammar shape can still affect LL/LALR compilation. |
 | `h_choice` | Yes | If children | If children | If children | If children | LL may require larger `k`; LALR may report conflicts. |
 | `h_dispatch` | Yes | No | No | No | No | Branch selection depends on parsed input. |
