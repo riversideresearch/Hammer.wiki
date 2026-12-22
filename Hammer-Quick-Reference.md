@@ -126,6 +126,8 @@ Cheat sheet of every Hammer function and macro used in this wiki's examples, org
 | `h_many_cap(p, n)` | Parse `p` **zero** or more times up till `n`; result is a `TT_SEQUENCE` |
 | `h_many1_cap(p, n)` | Parse `p` **one** or more times up till `n`; result is a `TT_SEQUENCE` |
 | `h_repeat_n(p, n)` | Parse `p` exactly `n` times; result is a `TT_SEQUENCE` | [NTP: Hex Preprocessing](NTP-Hex-Input-Preprocessing#step-2-grouping-hex-pairs-with-h_repeat_n) |
+| `h_bytes_in(charset, n)` | Parse `n` bytes, validating that they are in the charset; result is `TT_BYTES`. | - |
+| `h_skip_zeros(n)` | Parse `n` bits, validating that each is zero; returns empty AST.
 | `h_sepBy(p, sep)` | Zero or more `p` separated by `sep`; results of `sep` are discarded | - |
 | `h_sepBy1(p, sep)` | One or more `p` separated by `sep`; results of `sep` are discarded | - |
 | `h_permutation(a, b, ..., NULL)` | Match all parsers exactly once in any order; returns results in **argument order** | - |
