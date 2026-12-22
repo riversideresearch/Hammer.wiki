@@ -36,8 +36,10 @@ Legend:
 | `h_ch_range` | Yes | Yes | Yes | Yes | Yes | Desugars to a charset. |
 | `h_in` | Yes | Yes | Yes | Yes | Yes | Charset terminal. |
 | `h_not_in` | Yes | Yes | Yes | Yes | Yes | Complement charset terminal. |
+| `h_bytes_in` | Yes | Yes | Yes | Yes | Yes | Desugars to a charset. |
+| `h_skip_zeros` | Yes | if n%8==0 | n%8==0| n%8==0 | n%8==0| Desugars to a charset. |
 | `h_token`, `h_literal` | Yes | Yes | Yes | Yes | Yes | Fixed byte string. |
-| `h_bits` | Yes | Limited | Limited | Limited | Limited | Result is a 64-bit integer token; wider parses consume the requested bits but retain only the low 64 bits. Regex and CFG paths only handle whole-byte bit lengths. |
+| `h_bits` | Yes | if n%8==0 | n%8==0| n%8==0 | n%8==0| Result is a 64-bit integer token; wider parses consume the requested bits but retain only the low 64 bits. Regex and CFG paths only handle whole-byte bit lengths. |
 | `h_int8`, `h_uint8` | Yes | Yes | Yes | Yes | Yes | Whole-byte integer parser. |
 | `h_int16`, `h_uint16` | Yes | Yes | Yes | Yes | Yes | Whole-byte integer parser. |
 | `h_int32`, `h_uint32` | Yes | Yes | Yes | Yes | Yes | Whole-byte integer parser. |
